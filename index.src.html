@@ -629,7 +629,7 @@
           <div style="position: absolute; left: 17px; top: {{ tlDropTop }}; width: 12px; height: 12px; border-radius: 50%; background: #5B9CFF; box-shadow: 0 0 0 5px rgba(91,156,255,0.18), 0 0 18px rgba(91,156,255,0.8); opacity: {{ tlDropOpacity }}; transition: top 0.12s linear, opacity 0.3s;"></div>
           <sc-for list="{{ processSteps }}" as="step" hint-placeholder-count="4">
             <div style="position: relative; display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 24px; align-items: start; opacity: {{ step.op }}; transition: opacity 0.5s ease;">
-              <div data-tl-node="1" style="width: 46px; height: 46px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid {{ step.bc }}; background: {{ step.bg }}; color: {{ step.fg }}; box-shadow: {{ step.glow }}; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 500; position: relative; z-index: 1; transition: all 0.5s ease;">{{ step.num }}</div>
+              <div data-tl-node="1" style="width: 46px; height: 46px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid {{ step.bc }}; background: {{ step.bg }}; color: {{ step.fg }}; box-shadow: {{ step.glow }}; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; transition: all 0.5s ease;"><img src="{{ step.icon }}" alt="" aria-hidden="true" style="width: 22px; height: 22px; display: block;"></div>
               <div style="padding-top: 2px; transform: translateX({{ step.shift }}); transition: transform 0.5s ease;">
                 <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -0.01em; margin-bottom: 8px;">{{ step.title }}</div>
                 <div style="font-size: 14.5px; line-height: 1.65; color: var(--muted); max-width: 440px;">{{ step.body }}</div>
@@ -1155,6 +1155,9 @@ class Component extends DCLogic {
       sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',
       snow: '<path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11"/>',
       shield: '<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/>',
+      ruler: '<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',
+      plan: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/>',
+      check: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
       dome: '<path d="M3 18h18"/><path d="M4 18a8 8 0 0 1 16 0"/>'
     };
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="' + color + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + (paths[name] || '') + '</svg>';
@@ -1405,7 +1408,7 @@ class Component extends DCLogic {
         { num: '04', title: 'Átadás és beüzemelés', body: 'A vízkezelést Önnel együtt állítjuk be élesben, hogy az első naptól kezdve értse, mit hogyan kezel.' }
       ].map((st, i) => {
         const on = i < this.state.tlActive;
-        return { ...st, op: on ? 1 : 0.42, shift: on ? '0px' : '10px', bc: on ? '#5B9CFF' : 'var(--border)', bg: on ? '#2b7bff' : 'var(--bg)', fg: on ? '#fff' : 'var(--muted)', glow: on ? '0 0 0 6px rgba(91,156,255,0.16), 0 0 22px rgba(91,156,255,0.5)' : 'none' };
+        return { ...st, icon: this.iconUri(['ruler', 'plan', 'wrench', 'check'][i], on ? '#ffffff' : '#8a8a86'), op: on ? 1 : 0.42, shift: on ? '0px' : '10px', bc: on ? '#5B9CFF' : 'var(--border)', bg: on ? '#2b7bff' : 'var(--bg)', fg: on ? '#fff' : 'var(--muted)', glow: on ? '0 0 0 6px rgba(91,156,255,0.16), 0 0 22px rgba(91,156,255,0.5)' : 'none' };
       }),
       tlSpanPx: this.state.tlSpan + 'px',
       tlFillPx: this.state.tlFill + 'px',
