@@ -623,12 +623,17 @@
         <div style="flex: 0 0 auto; width: min(100%, 300px); aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; border: 1px solid var(--border); background: #0B0B0C; box-shadow: 0 24px 60px rgba(0,0,0,0.35);">
           <video src="assets/media/munkafolyamat.mp4" poster="assets/media/munkafolyamat-poster.jpg" controls="{{ true }}" sc-camel-plays-inline="{{ true }}" preload="none" aria-label="Egy medence kivitelezése a medencetesttől a kész medencéig" style="width: 100%; height: 100%; display: block; object-fit: cover;"></video>
         </div>
-        <div style="flex: 1 1 420px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); grid-auto-rows: 1fr; gap: 18px;">
+        <div id="process-tl" style="flex: 1 1 420px; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 34px; padding: 4px 0;">
+          <div style="position: absolute; left: 22px; top: 27px; width: 2px; height: {{ tlSpanPx }}; background: var(--border); border-radius: 2px;"></div>
+          <div style="position: absolute; left: 21px; top: 27px; width: 4px; height: {{ tlFillPx }}; background: linear-gradient(180deg, #2b7bff, #5B9CFF); border-radius: 4px; box-shadow: 0 0 14px rgba(91,156,255,0.55); transition: height 0.12s linear;"></div>
+          <div style="position: absolute; left: 17px; top: {{ tlDropTop }}; width: 12px; height: 12px; border-radius: 50%; background: #5B9CFF; box-shadow: 0 0 0 5px rgba(91,156,255,0.18), 0 0 18px rgba(91,156,255,0.8); opacity: {{ tlDropOpacity }}; transition: top 0.12s linear, opacity 0.3s;"></div>
           <sc-for list="{{ processSteps }}" as="step" hint-placeholder-count="4">
-            <div style="background: var(--surface); border: 1px solid var(--border); border-left: 2px solid var(--accent); border-radius: 14px; padding: 26px;">
-              <div style="font-family: 'IBM Plex Mono', monospace; color: var(--accent); font-size: 22px; font-weight: 500; margin-bottom: 14px;">{{ step.num }}</div>
-              <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 16.5px; margin-bottom: 8px;">{{ step.title }}</div>
-              <div style="font-size: 14px; line-height: 1.6; color: var(--muted);">{{ step.body }}</div>
+            <div style="position: relative; display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 24px; align-items: start; opacity: {{ step.op }}; transition: opacity 0.5s ease;">
+              <div data-tl-node="1" style="width: 46px; height: 46px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid {{ step.bc }}; background: {{ step.bg }}; color: {{ step.fg }}; box-shadow: {{ step.glow }}; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 500; position: relative; z-index: 1; transition: all 0.5s ease;">{{ step.num }}</div>
+              <div style="padding-top: 2px; transform: translateX({{ step.shift }}); transition: transform 0.5s ease;">
+                <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -0.01em; margin-bottom: 8px;">{{ step.title }}</div>
+                <div style="font-size: 14.5px; line-height: 1.65; color: var(--muted); max-width: 440px;">{{ step.body }}</div>
+              </div>
             </div>
           </sc-for>
         </div>
@@ -996,6 +1001,9 @@
 class Component extends DCLogic {
   state = {
     scrolled: false,
+    tlSpan: 0,
+    tlFill: 0,
+    tlActive: 0,
     windowWidth: 1200,
     activeSection: 'cover',
     faqOpen: 0,
@@ -1040,6 +1048,7 @@ class Component extends DCLogic {
   componentDidMount() {
     this._onScroll = () => {
       this.setState({ scrolled: window.scrollY > 12 });
+      this.updateTimeline();
       let active = this.sections[0].id;
       for (const s of this.sections) {
         const el = document.getElementById(s.id);
@@ -1047,11 +1056,23 @@ class Component extends DCLogic {
       }
       if (active !== this.state.activeSection) this.setState({ activeSection: active });
     };
-    this._onResize = () => { this.setState({ windowWidth: window.innerWidth }); this.measureCard(); };
+    this._onResize = () => { this.setState({ windowWidth: window.innerWidth }); this.measureCard(); this.updateTimeline(); };
     window.addEventListener('scroll', this._onScroll);
     window.addEventListener('resize', this._onResize);
     this._onResize();
     this.measureCard();
+  }
+  updateTimeline() {
+    const nodes = document.querySelectorAll('[data-tl-node]');
+    if (nodes.length < 2) return;
+    const c = Array.from(nodes).map(n => { const r = n.getBoundingClientRect(); return r.top + r.height / 2; });
+    const mark = window.innerHeight * 0.55;
+    const span = Math.round(c[c.length - 1] - c[0]);
+    const fill = Math.round(Math.max(0, Math.min(span, mark - c[0])));
+    const active = c.filter(y => y <= mark).length;
+    if (span !== this.state.tlSpan || fill !== this.state.tlFill || active !== this.state.tlActive) {
+      this.setState({ tlSpan: span, tlFill: fill, tlActive: active });
+    }
   }
   measureCard() {
     requestAnimationFrame(() => {
@@ -1382,7 +1403,14 @@ class Component extends DCLogic {
         { num: '02', title: 'Gépészeti és kiviteli terv', body: 'Méretezett szűrés, keringés és automatizálás, az Ön medencéjéhez igazítva — írásban, számokkal.' },
         { num: '03', title: 'Kivitelezés', body: 'Földmunka, szerkezet, gépészet, fóliázás — egy csapattal, végig.' },
         { num: '04', title: 'Átadás és beüzemelés', body: 'A vízkezelést Önnel együtt állítjuk be élesben, hogy az első naptól kezdve értse, mit hogyan kezel.' }
-      ],
+      ].map((st, i) => {
+        const on = i < this.state.tlActive;
+        return { ...st, op: on ? 1 : 0.42, shift: on ? '0px' : '10px', bc: on ? '#5B9CFF' : 'var(--border)', bg: on ? '#2b7bff' : 'var(--bg)', fg: on ? '#fff' : 'var(--muted)', glow: on ? '0 0 0 6px rgba(91,156,255,0.16), 0 0 22px rgba(91,156,255,0.5)' : 'none' };
+      }),
+      tlSpanPx: this.state.tlSpan + 'px',
+      tlFillPx: this.state.tlFill + 'px',
+      tlDropTop: (this.state.tlFill + 21) + 'px',
+      tlDropOpacity: this.state.tlFill > 0 && this.state.tlFill < this.state.tlSpan ? 1 : 0,
 
       isResultStep,
       isChoiceStep: !!q && q.kind === 'choice',
