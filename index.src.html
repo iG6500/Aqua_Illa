@@ -619,26 +619,19 @@
       </div>
       <h2 style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 2.6rem); letter-spacing: -0.01em; margin: 0 0 32px;">Így dolgozunk, a felméréstől az átadásig</h2>
 
-      <div style="display: grid; grid-template-columns: minmax(0,1fr) 140px; gap: 16px; margin-bottom: 20px;">
-        <div style="position: relative; aspect-ratio: 21/9; border-radius: 18px; overflow: hidden; background: repeating-linear-gradient(120deg, #1A1A1D, #1A1A1D 14px, #151517 14px, #151517 28px); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;">
-          <button style="width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid #5B9CFF; background: rgba(11,11,12,0.5); color: var(--accent); font-size: 18px; cursor: pointer;" style-hover="background:var(--accent);color:#0B0B0C">▶</button>
-          <span style="position: absolute; bottom: 14px; left: 18px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted);">videó helye — bemutató kivitelezésről</span>
+      <div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 24px;">
+        <div style="flex: 0 0 auto; width: min(100%, 300px); aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; border: 1px solid var(--border); background: #0B0B0C; box-shadow: 0 24px 60px rgba(0,0,0,0.35);">
+          <video src="assets/media/munkafolyamat.mp4" poster="assets/media/munkafolyamat-poster.jpg" controls="{{ true }}" sc-camel-plays-inline="{{ true }}" preload="none" aria-label="Egy medence kivitelezése a medencetesttől a kész medencéig" style="width: 100%; height: 100%; display: block; object-fit: cover;"></video>
         </div>
-        <div style="display: grid; grid-template-rows: repeat(3, 1fr); gap: 8px;">
-          <sc-for list="{{ filmstrip }}" as="thumb" hint-placeholder-count="3">
-            <div style="border-radius: 10px; background: {{ thumb.bg }}; border: 1px solid var(--border);"></div>
+        <div style="flex: 1 1 420px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); grid-auto-rows: 1fr; gap: 18px;">
+          <sc-for list="{{ processSteps }}" as="step" hint-placeholder-count="4">
+            <div style="background: var(--surface); border: 1px solid var(--border); border-left: 2px solid var(--accent); border-radius: 14px; padding: 26px;">
+              <div style="font-family: 'IBM Plex Mono', monospace; color: var(--accent); font-size: 22px; font-weight: 500; margin-bottom: 14px;">{{ step.num }}</div>
+              <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 16.5px; margin-bottom: 8px;">{{ step.title }}</div>
+              <div style="font-size: 14px; line-height: 1.6; color: var(--muted);">{{ step.body }}</div>
+            </div>
           </sc-for>
         </div>
-      </div>
-
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;">
-        <sc-for list="{{ processSteps }}" as="step" hint-placeholder-count="4">
-          <div style="background: var(--surface); border: 1px solid var(--border); border-left: 2px solid var(--accent); border-radius: 14px; padding: 26px;">
-            <div style="font-family: 'IBM Plex Mono', monospace; color: var(--accent); font-size: 22px; font-weight: 500; margin-bottom: 14px;">{{ step.num }}</div>
-            <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 16.5px; margin-bottom: 8px;">{{ step.title }}</div>
-            <div style="font-size: 14px; line-height: 1.6; color: var(--muted);">{{ step.body }}</div>
-          </div>
-        </sc-for>
       </div>
     </section>
 
@@ -648,16 +641,6 @@
       </div>
       <h2 style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 2.6rem); letter-spacing: -0.01em; margin: 0 0 32px;">Nemrég készült munkáink</h2>
 
-      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 36px 56px; margin-bottom: 48px;">
-        <div style="flex: 0 0 auto; width: min(100%, 300px); aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; border: 1px solid var(--border); background: #0B0B0C; box-shadow: 0 24px 60px rgba(0,0,0,0.35);">
-          <video src="assets/media/munkafolyamat.mp4" poster="assets/media/munkafolyamat-poster.jpg" controls="{{ true }}" sc-camel-plays-inline="{{ true }}" preload="none" aria-label="Egy medence kivitelezése a medencetesttől a kész medencéig" style="width: 100%; height: 100%; display: block; object-fit: cover;"></video>
-        </div>
-        <div style="flex: 1 1 280px; max-width: 460px;">
-          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px;">Videó</div>
-          <h3 style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 1.5rem; letter-spacing: -0.01em; margin: 0 0 14px;">Az üres medencetesttől a kész medencéig</h3>
-          <p style="margin: 0; font-size: 15px; line-height: 1.7; color: var(--muted);">Egy valódi kivitelezés lépésről lépésre: a medencetesttől a belső burkolásig, egészen a kész, vízzel teli medencéig.</p>
-        </div>
-      </div>
 
       <div style="position: relative; left: 50%; right: 50%; margin-left: -50vw; margin-right: -50vw; width: 100vw; display: flex; height: 60vh; min-height: 340px;">
         <sc-for list="{{ referenceCards }}" as="ref" hint-placeholder-count="4">
