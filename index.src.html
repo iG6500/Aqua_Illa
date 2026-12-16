@@ -642,11 +642,11 @@
       <h2 style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 2.6rem); letter-spacing: -0.01em; margin: 0 0 32px;">Nemrég készült munkáink</h2>
 
 
-      <div style="position: relative; left: 50%; right: 50%; margin-left: -50vw; margin-right: -50vw; width: 100vw; display: flex; height: 60vh; min-height: 340px;">
+      <div style="display: flex; flex-wrap: wrap; width: 100%; gap: 14px; border-radius: 16px; overflow: hidden;">
         <sc-for list="{{ referenceCards }}" as="ref" hint-placeholder-count="4">
-          <div style="flex: 1; position: relative; overflow: hidden; border-right: 1px solid var(--border); background: {{ ref.bg }};">
+          <div style="flex: 1 1 240px; height: 380px; position: relative; overflow: hidden; border-radius: 14px; border: 1px solid var(--border); background: {{ ref.bg }};">
             <div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11,11,12,0.9) 0%, rgba(11,11,12,0.15) 60%);"></div>
-            <span style="position: absolute; top: 18px; right: 18px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--muted); background: rgba(11,11,12,0.5); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border);">kép helye</span>
+            <sc-if value="{{ ref.placeholder }}"><span style="position: absolute; top: 18px; right: 18px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--muted); background: rgba(11,11,12,0.5); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border);">kép helye</span></sc-if>
             <div style="position: absolute; left: 20px; right: 16px; bottom: 22px; display: flex; align-items: flex-start; gap: 10px;">
               <span style="width: 20px; height: 20px; border-radius: 50%; border: 3px solid #5B9CFF; flex-shrink: 0; margin-top: 2px;"></span>
               <span style="font-size: 13px; line-height: 1.5; color: var(--ink); font-weight: 500;">{{ ref.caption }}</span>
@@ -1191,11 +1191,11 @@ class Component extends DCLogic {
   ];
 
   referenceCards = [
-    { caption: 'Kertes családi ház, Baja — 32 m², automata vízkezelés' },
-    { caption: 'Új építésű ház, Kecskemét — 45 m², hőszivattyús rendszer' },
-    { caption: 'Felújítás, Bácsalmás — elavult gépészet cseréje' },
-    { caption: 'Beltéri medence, Baja környéke — okos automatizálás' }
-  ].map((r, i) => ({ ...r, bg: this.bgs[i] }));
+    { caption: 'Medence felújítás — Baja', image: 'assets/media/ref-baja-felujitas.jpg', alt: 'Felújított medence Baján: kék mozaikburkolat, a szegélykő fektetése folyamatban' },
+    { caption: 'Újabb referencia hamarosan' },
+    { caption: 'Újabb referencia hamarosan' },
+    { caption: 'Újabb referencia hamarosan' }
+  ].map((r, i) => ({ ...r, placeholder: !r.image, bg: r.image ? 'url(' + r.image + ') center / cover no-repeat' : this.bgs[i] }));
 
   filmstrip = [0, 1, 2].map(i => ({ bg: this.bgs[i] }));
 
