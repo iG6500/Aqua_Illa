@@ -648,6 +648,17 @@
       </div>
       <h2 style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 2.6rem); letter-spacing: -0.01em; margin: 0 0 32px;">Nemrég készült munkáink</h2>
 
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 36px 56px; margin-bottom: 48px;">
+        <div style="flex: 0 0 auto; width: min(100%, 300px); aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; border: 1px solid var(--border); background: #0B0B0C; box-shadow: 0 24px 60px rgba(0,0,0,0.35);">
+          <video src="assets/media/munkafolyamat.mp4" poster="assets/media/munkafolyamat-poster.jpg" controls="{{ true }}" sc-camel-plays-inline="{{ true }}" preload="none" aria-label="Egy medence kivitelezése a medencetesttől a kész medencéig" style="width: 100%; height: 100%; display: block; object-fit: cover;"></video>
+        </div>
+        <div style="flex: 1 1 280px; max-width: 460px;">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px;">Videó</div>
+          <h3 style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 1.5rem; letter-spacing: -0.01em; margin: 0 0 14px;">Az üres medencetesttől a kész medencéig</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 1.7; color: var(--muted);">Egy valódi kivitelezés lépésről lépésre: a medencetesttől a belső burkolásig, egészen a kész, vízzel teli medencéig.</p>
+        </div>
+      </div>
+
       <div style="position: relative; left: 50%; right: 50%; margin-left: -50vw; margin-right: -50vw; width: 100vw; display: flex; height: 60vh; min-height: 340px;">
         <sc-for list="{{ referenceCards }}" as="ref" hint-placeholder-count="4">
           <div style="flex: 1; position: relative; overflow: hidden; border-right: 1px solid var(--border); background: {{ ref.bg }};">
