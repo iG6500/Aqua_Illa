@@ -712,6 +712,7 @@
               <button sc-camel-on-click="{{ submitCallback }}" disabled="{{ cbBusy }}" style="flex: 1 0 auto; background: var(--accent); color: #0B0B0C; border: none; font-weight: 700; font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; padding: 13px 24px; border-radius: 999px; cursor: pointer;" style-hover="background:var(--accent-strong)">{{ cbLabel }}</button>
             </div>
             <div role="status" style="font-size: 12.5px; line-height: 1.5; margin-top: 8px; color: {{ cbNoteColor }};">{{ cbNote }}</div>
+            <div style="font-size: 12.5px; margin-top: 2px;"><a href="adatkezeles/" style="color: var(--muted);" style-hover="color:var(--accent)">Adatkezelési tájékoztató</a></div>
           </div>
         </sc-if>
         <sc-if value="{{ cbSent }}" hint-placeholder-val="{{ false }}">
@@ -845,7 +846,7 @@
                   <button sc-camel-on-click="{{ submitContactForm }}" disabled="{{ submitDisabled }}" style="background: var(--accent); color: #0B0B0C; border: none; font-weight: 700; font-size: 14.5px; padding: 12px 24px; border-radius: 999px; cursor: pointer; opacity: {{ submitOpacity }};" style-hover="background:var(--accent-strong)">{{ submitLabel }}</button>
                   <button sc-camel-on-click="{{ closeContactForm }}" style="background: none; border: 1px solid var(--border); color: var(--ink); font-size: 14px; padding: 12px 20px; border-radius: 999px; cursor: pointer; font-family: 'IBM Plex Sans', sans-serif;">Vissza</button>
                 </div>
-                <div style="font-size: 12px; line-height: 1.55; color: var(--muted); margin-top: 14px;">A megadott adatokat kizárólag az ajánlatadáshoz használjuk fel.</div>
+                <div style="font-size: 12px; line-height: 1.55; color: var(--muted); margin-top: 14px;">A megadott adatokat kizárólag az ajánlatadáshoz használjuk fel. <a href="adatkezeles/" style="color: var(--muted);" style-hover="color:var(--accent)">Adatkezelési tájékoztató</a></div>
               </div>
             </sc-if>
             <sc-if value="{{ contactSent }}" hint-placeholder-val="{{ false }}">
@@ -922,6 +923,7 @@
                 <div style="font-size: 13px; line-height: 1.5; color: #E5726F; margin-bottom: 14px;">{{ msgError }}</div>
               </sc-if>
               <button sc-camel-on-click="{{ submitMessage }}" disabled="{{ msgBtnDisabled }}" style="width: 100%; background: var(--accent); color: #0B0B0C; border: none; font-weight: 700; font-size: 15px; padding: 15px 22px; border-radius: 999px; cursor: pointer; box-shadow: 0 0 30px rgba(91,156,255,0.3);" style-hover="background:var(--accent-strong);transform:translateY(-1px)">{{ msgBtnLabel }}</button>
+              <div style="font-size: 12.5px; line-height: 1.5; color: var(--muted); margin-top: 12px;">Az adatait csak a válaszhoz használjuk. <a href="adatkezeles/" style="color: var(--muted);" style-hover="color:var(--accent)">Adatkezelési tájékoztató</a></div>
             </sc-if>
             <sc-if value="{{ msgSent }}" hint-placeholder-val="{{ false }}">
               <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px 0; animation: expandIn 0.4s ease both;">
@@ -1044,6 +1046,7 @@
 
       <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 22px 0 30px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted);">
         <div>© Aqua Illa — Illa Italia Kft., Baja. Minden jog fenntartva.</div>
+        <a href="adatkezeles/" style="color: var(--muted);" style-hover="color:var(--accent)">Adatkezelési tájékoztató</a>
         <a href="#cover" style="font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); text-decoration: none;" style-hover="color:var(--accent)">Vissza a tetejére ↑</a>
       </div>
     </div>
@@ -1126,18 +1129,16 @@ class Component extends DCLogic {
     requestAnimationFrame(() => {
       this._onResize();
     });
-    // Másik oldalról #horgonnyal érkezve a betűtípusok betöltése után, a végleges
-    // elrendezéshez igazítjuk a görgetést — hacsak a látogató közben nem mozdult el.
-    if (location.hash.length > 1) {
-      let moved = false;
-      const mark = () => { moved = true; };
-      ['wheel', 'touchstart', 'keydown'].forEach(t => window.addEventListener(t, mark, { passive: true, once: true }));
-      const align = () => requestAnimationFrame(() => {
-        const target = !moved && document.querySelector('#dc-root [id="' + CSS.escape(location.hash.slice(1)) + '"]');
-        if (target) target.scrollIntoView({ behavior: 'instant' });
-      });
-      align();
-      if (document.fonts) document.fonts.ready.then(align);
+    // Másik oldalról #horgonnyal érkezve: amíg az elrendezés beáll (betűk, képek), a célhoz
+    // igazítjuk a görgetést — legfeljebb 4 mp-ig, és csak amíg a látogató hozzá nem nyúl.
+    const target = location.hash.length > 1 && document.querySelector('#dc-root [id="' + CSS.escape(location.hash.slice(1)) + '"]');
+    if (target && window.ResizeObserver) {
+      const watch = new ResizeObserver(() => target.scrollIntoView({ behavior: 'instant' }));
+      const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+      const stop = () => { watch.disconnect(); inputs.forEach(t => window.removeEventListener(t, stop)); };
+      inputs.forEach(t => window.addEventListener(t, stop, { passive: true }));
+      watch.observe(target.parentElement); // maga a #dc-root rögzített magasságú
+      setTimeout(stop, 4000);
     }
     // A borítóvideó csak a teljes betöltés után, takarékos módban és mozgáscsökkentésnél egyáltalán nem töltődik.
     const saveData = navigator.connection && navigator.connection.saveData;

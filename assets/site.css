@@ -70,3 +70,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 @media(max-width:800px){.hero{padding:34px 0 48px}.hero .wrap,.cols{grid-template-columns:minmax(0,1fr)}.hero .wrap{gap:32px}section{padding:46px 0}.shots{grid-template-columns:minmax(0,1fr)}.shots img{aspect-ratio:3/2}}
 @media(max-width:420px){.wrap{padding:0 18px}.btn.sm{padding:0 14px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero .wrap.legal{grid-template-columns:minmax(0,820px)}
+.legal+section{border-top:0}
+ul{padding-left:20px;margin:0 0 16px}li{margin-bottom:8px}
+section h3{margin-top:26px}.rows h3,.links~h3{margin-top:0}
+.table+p{margin-top:22px}
+.note{font-size:13px;margin:4px 0 0}
+@media(max-width:800px){.stack{min-width:0}.stack thead{display:none}.stack tr{display:block;padding:16px 0;border-top:1px solid var(--border)}.stack th,.stack td{display:block;border:0;padding:0 0 8px}.stack th{font-size:17px}.stack td::before{content:attr(data-l) ': ';color:var(--ink)}}

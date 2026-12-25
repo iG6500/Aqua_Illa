@@ -8,6 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const Icons = require('../assets/icons.js');
 const { connectSrc } = require('./csp');
+const privacy = require('./privacy');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://www.aquailla.hu';
@@ -122,14 +123,24 @@ function page(p) {
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Főoldal', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: p.name, item: url }] },
     { '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }
   ] };
+  return shell({ ...p, url, calc, ld, robots: 'index, follow, max-image-preview:large' }, `<div class="hero"><div class="wrap"><div><nav class="crumb" aria-label="Morzsamenü"><a href="/">Főoldal</a> / ${esc(p.name)}</nav><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p><div class="cta"><a class="btn" href="#visszahivas">Kérek visszahívást</a><a class="btn line" href="${calc}">Mennyibe kerülne?</a></div></div><figure>${img(p.image, true)}<figcaption>${esc(p.image[2])}</figcaption></figure></div></div>
+${p.body.map(block).join('\n')}
+<section class="call" id="visszahivas"><div class="wrap cols"><div><h2>Beszéljük meg</h2><p class="muted">Adja meg a telefonszámát, és visszahívjuk. Ha most is ráér, hívjon minket: <a href="tel:+36308442694">${TEL}</a></p></div>
+<form data-callback novalidate><div data-row><input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="tel" name="tel" aria-label="Telefonszám" placeholder="+36 30 123 4567" autocomplete="tel" maxlength="40"><button class="btn" type="submit">Kérek visszahívást</button></div><p data-msg role="status">A számot csak a visszahíváshoz használjuk.</p><p class="note"><a href="/adatkezeles/">Adatkezelési tájékoztató</a></p><noscript><p>Az űrlaphoz JavaScript kell. Kérjük, hívjon minket telefonon.</p></noscript></form></div></section>
+<section><div class="wrap cols"><h2>Gyakori kérdések</h2><div>${p.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div></section>
+<section><div class="wrap"><h3>További szolgáltatásaink</h3><div class="links">${PAGES.filter(o => o !== p).map(o => `<a href="/${o.slug}/">${esc(o.name)}</a>`).join('')}<a href="/#referenciak">Referenciák</a></div></div></section>`);
+}
+
+function shell(p, main) {
+  const { url, calc, ld, robots } = p;
   const csp = `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; ${connectSrc}; base-uri 'none'; form-action 'none'`;
   return `<!DOCTYPE html>
-<!-- Generált fájl: a scripts/pages.js-ben szerkeszd. -->
+<!-- Generált fájl: a scripts/pages.js-ben (adatkezelés: scripts/privacy.js) szerkeszd. -->
 <html lang="hu"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${csp}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.description)}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="${robots}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0B0B0C">
 <link rel="canonical" href="${url}">
@@ -139,19 +150,14 @@ function page(p) {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="apple-touch-icon" href="/assets/favicon-192.png">
 <link rel="stylesheet" href="/assets/site.css">
-<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
-<script src="/assets/site.js" defer></script>
+${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+` : ''}<script src="/assets/site.js" defer></script>
 </head><body>
 <header class="top"><div class="wrap"><a href="/"><img src="/assets/media/aquailla-lockup-negativ.svg" alt="Aqua Illa főoldal" width="88" height="27"></a><nav aria-label="Gyors elérés"><a class="btn sm line" href="tel:+36308442694">Hívás</a><a class="btn sm" href="${calc}">Árkalkulátor</a></nav></div></header>
 <main>
-<div class="hero"><div class="wrap"><div><nav class="crumb" aria-label="Morzsamenü"><a href="/">Főoldal</a> / ${esc(p.name)}</nav><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p><div class="cta"><a class="btn" href="#visszahivas">Kérek visszahívást</a><a class="btn line" href="${calc}">Mennyibe kerülne?</a></div></div><figure>${img(p.image, true)}<figcaption>${esc(p.image[2])}</figcaption></figure></div></div>
-${p.body.map(block).join('\n')}
-<section class="call" id="visszahivas"><div class="wrap cols"><div><h2>Beszéljük meg</h2><p class="muted">Adja meg a telefonszámát, és visszahívjuk. Ha most is ráér, hívjon minket: <a href="tel:+36308442694">${TEL}</a></p></div>
-<form data-callback novalidate><div data-row><input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="tel" name="tel" aria-label="Telefonszám" placeholder="+36 30 123 4567" autocomplete="tel" maxlength="40"><button class="btn" type="submit">Kérek visszahívást</button></div><p data-msg role="status">A számot csak a visszahíváshoz használjuk.</p><noscript><p>Az űrlaphoz JavaScript kell. Kérjük, hívjon minket telefonon.</p></noscript></form></div></section>
-<section><div class="wrap cols"><h2>Gyakori kérdések</h2><div>${p.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div></section>
-<section><div class="wrap"><h3>További szolgáltatásaink</h3><div class="links">${PAGES.filter(o => o !== p).map(o => `<a href="/${o.slug}/">${esc(o.name)}</a>`).join('')}<a href="/#referenciak">Referenciák</a></div></div></section>
+${main}
 </main>
-<footer><div class="wrap"><span>© Aqua Illa — Illa Italia Kft., Baja</span><span><a href="tel:+36308442694">${TEL}</a> · <a href="mailto:illaitalia2021@gmail.com">illaitalia2021@gmail.com</a></span></div></footer>
+<footer><div class="wrap"><span>© Aqua Illa — Illa Italia Kft., Baja</span><span><a href="tel:+36308442694">${TEL}</a> · <a href="mailto:illaitalia2021@gmail.com">illaitalia2021@gmail.com</a> · <a href="/adatkezeles/">Adatkezelés</a></span></div></footer>
 </body></html>
 `;
 }
@@ -162,6 +168,9 @@ for (const p of PAGES) {
   fs.mkdirSync(path.join(ROOT, p.slug), { recursive: true });
   fs.writeFileSync(path.join(ROOT, p.slug, 'index.html'), page(p));
 }
+fs.mkdirSync(path.join(ROOT, privacy.slug), { recursive: true });
+fs.writeFileSync(path.join(ROOT, privacy.slug, 'index.html'), shell({ ...privacy, url: `${SITE}/${privacy.slug}/`, calc: '/#configurator', robots: 'noindex, follow' }, privacy.main));
+if (privacy.missing.length) console.warn('FIGYELEM: az adatkezelési tájékoztatóból hiányzik (scripts/privacy.js): ' + privacy.missing.join(', '));
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${['', ...PAGES.map(p => p.slug + '/')].map(u => `  <url><loc>${SITE}/${u}</loc><lastmod>${UPDATED}</lastmod></url>`).join('\n')}

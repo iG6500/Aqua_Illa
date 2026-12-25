@@ -46,6 +46,7 @@ jobs:
           grep -q '<h1' _site/index.html
           grep -q 'id="prerender"' _site/index.html
           grep -q 'Content-Security-Policy' _site/index.html
+          test -f _site/adatkezeles/index.html
           test -f _site/folias-medence-epites-baja/index.html
           grep -q 'Mely településeken vállalnak munkát' _site/index.html
 
