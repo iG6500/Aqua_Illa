@@ -10,6 +10,7 @@
  *
  * Használat:  npm install && npm run build
  */
+const crypto = require('crypto');
 const fs = require('fs');
 const http = require('http');
 const path = require('path');
@@ -18,7 +19,7 @@ const { chromium } = require('playwright-core');
 const ROOT = path.join(__dirname, '..');
 const SRC = path.join(ROOT, 'index.src.html');
 const OUT = path.join(ROOT, 'index.html');
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.mp4': 'video/mp4', '.json': 'application/json', '.xml': 'application/xml', '.txt': 'text/plain' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp', '.mp4': 'video/mp4', '.json': 'application/json', '.xml': 'application/xml', '.txt': 'text/plain' };
 
 // A kirenderelt oldal viewportja: 980 px alatt nincs oldalsó sín, mobilbarát elrendezés.
 const VIEWPORT = { width: 820, height: 1000 };
@@ -39,6 +40,29 @@ const SWAP_SCRIPT = `<script>
   window.addEventListener('load', swap);
 })();
 </script>`;
+
+// Tartalombiztonsági szabály: csak a saját fájlok és a hash-elt beágyazott scriptek futhatnak,
+// adat kizárólag a Formspree felé mehet ki. ('unsafe-eval' a dc futtatókörnyezethez kell.)
+function addCsp(html) {
+  const hashes = [];
+  for (const m of html.matchAll(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/g)) {
+    if (/\b(src|type)=/.test(m[1] || '')) continue;
+    hashes.push("'sha256-" + crypto.createHash('sha256').update(m[2], 'utf8').digest('base64') + "'");
+  }
+  const csp = [
+    "default-src 'none'",
+    "script-src 'self' 'unsafe-eval' " + hashes.join(' '),
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data:",
+    "media-src 'self'",
+    "font-src 'self'",
+    "connect-src 'self' https://formspree.io",
+    "base-uri 'none'",
+    "form-action 'none'"
+  ].join('; ');
+  return html.replace(/<html([^>]*)><head>/, (m) => m + '<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="' + csp + '">')
+    .replace('\n<meta charset="utf-8">', '');
+}
 
 function serve() {
   return new Promise(resolve => {
@@ -80,7 +104,9 @@ function serve() {
     const head = '<!--prerender:start-->' + css + SWAP_SCRIPT + '<!--prerender:end-->';
     const body = '<!--prerender:start--><div id="prerender" data-prerender>' + html + '</div><!--prerender:end-->';
     if (!src.includes('</head>') || !src.includes('<x-dc>')) throw new Error('Hiányzik a </head> vagy az <x-dc> az index.src.html-ből.');
-    src = src.replace('</head>', head + '\n</head>').replace('<x-dc>', body + '\n<x-dc>');
+    src = src.replace('</head>', () => head + '\n</head>').replace('<x-dc>', () => body + '\n<x-dc>');
+    src = addCsp(src);
+    if (!src.includes('Content-Security-Policy')) throw new Error('A CSP nem került be az oldalba.');
     fs.writeFileSync(OUT, src);
     console.log('index.html legenerálva (' + Math.round(src.length / 1024) + ' KB, prerender: ' + Math.round(html.length / 1024) + ' KB)');
   } finally {

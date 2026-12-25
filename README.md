@@ -34,3 +34,9 @@ A repóban lévő `index.html` tartalék: ha a Pages forrása „Deploy from a b
 ## Hogyan működik az előrenderelés
 
 A `scripts/prerender.js` böngészőben megnyitja az `index.src.html`-t, kiolvassa a kirenderelt DOM-ot, és `#prerender` tárolóként beágyazza az `index.html`-be. JavaScript nélkül (keresők, lassú kapcsolat) ez látszik. JavaScripttel a futó alkalmazás átveszi a helyét, és a statikus másolat azonnal eltűnik.
+
+## Biztonság és sebesség
+
+- A build Content-Security-Policy-t tesz az `index.html`-be: csak a saját fájlok futhatnak, adat csak a Formspree felé mehet. Külső szolgáltatás (pl. statisztika, térkép) bekötésekor a `scripts/prerender.js` `addCsp` függvényét is bővíteni kell.
+- A sablonban a képek és videók `sc-camel-src`-t használnak `src` helyett, hogy a böngésző ne töltse le őket feleslegesen a nyers sablonból.
+- A borítóvideó az oldal teljes betöltése után indul; legyen 2 MB alatt.

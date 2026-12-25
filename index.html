@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="hu"><head><script>window.__resources = {"logoNeg":"assets/media/aquailla-lockup-negativ.svg","logoPrim":"assets/media/aquailla-lockup-elsodleges.svg","https://unpkg.com/react@18.3.1/umd/react.production.min.js":"assets/vendor/react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"assets/vendor/react-dom.production.min.js"};</script>
-<meta charset="utf-8">
+<html lang="hu"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-eval' 'sha256-UNmOE3zqYaFsJDzZgF4V3lvsk0qSxsmvhFcKuZR+OX8=' 'sha256-ZbwHexXQ/KxuW6Svz8UQ7swDuKg9twKPNTjdfHNwXNs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://formspree.io; base-uri 'none'; form-action 'none'"><script>window.__resources = {"logoNeg":"assets/media/aquailla-lockup-negativ.svg","logoPrim":"assets/media/aquailla-lockup-elsodleges.svg","https://unpkg.com/react@18.3.1/umd/react.production.min.js":"assets/vendor/react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"assets/vendor/react-dom.production.min.js"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Medencegépészet és kivitelezés Baján | Aqua Illa</title>
 <meta name="description" content="Medencegépészet, vízkezelés és medenceépítés Baján és 100 km-es körzetében: helyszíni felméréstől az átadásig. Kérjen online tájékozódó árbecslést!">
@@ -135,7 +134,10 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/favicon-192.png">
-<script src="assets/support.js"></script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" as="script" href="assets/vendor/react.production.min.js">
+<link rel="preload" as="script" href="assets/vendor/react-dom.production.min.js">
+<script src="assets/support.js" defer></script>
 <!--prerender:start--><style data-prerender>x-dc{display:none}
 
     .sc-placeholder{background:color-mix(in srgb,currentColor 8%,transparent);
@@ -588,6 +590,17 @@ html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}
   @keyframes expandIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
   @keyframes rippleOut { from { transform: scale(1); opacity: 0.7; } to { transform: scale(4); opacity: 0; } }
   @keyframes successPop { 0% { transform: scale(0.4); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
+  .contact-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(280px, 440px); gap: 28px; align-items: stretch; }
+  .only-sm { display: none !important; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 760px) {
+    .contact-grid { grid-template-columns: minmax(0,1fr); }
+    .hide-sm { display: none !important; }
+    .only-sm { display: flex !important; }
+    input, textarea { font-size: 16px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style><script>
 (function () {
   var mo;
@@ -611,189 +624,194 @@ html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}
     <div data-dc-tpl="5" style="display: flex; align-items: center;">
       <img data-dc-tpl="6" src="assets/media/aquailla-lockup-negativ.svg" alt="Aqua Illa" style="height: 27px; width: auto; display: block;">
     </div>
-    <nav data-dc-tpl="7" style="display: flex; align-items: center; gap: 26px; flex-wrap: wrap;">
-      <a data-dc-tpl="8" href="#why" class="scp0" style="color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500;">Miért a gépészet</a>
-      <a data-dc-tpl="9" href="#folyamat" class="scp0" style="color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500;">Folyamat</a>
+    <nav data-dc-tpl="7" style="display: flex; align-items: center; gap: clamp(10px, 2.4vw, 26px);">
+      <a data-dc-tpl="8" class="hide-sm scp0" href="#why" style="color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500;">Miért a gépészet</a>
+      <a data-dc-tpl="9" class="hide-sm scp0" href="#folyamat" style="color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500;">Folyamat</a>
       <a data-dc-tpl="10" href="#configurator" class="scp1" style="background: transparent; color: var(--accent); text-decoration: none; font-size: 13.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 10px 20px; border-radius: 999px; border: 1px solid var(--accent); white-space: nowrap;">Ajánlatkérés</a>
-      <button data-dc-tpl="11" aria-label="Téma váltása" class="scp2" style="width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: none; color: var(--ink); cursor: pointer; font-size: 15px; display: flex; align-items: center; justify-content: center;"><span class="sc-interp">☀</span></button>
+      <a data-dc-tpl="11" class="only-sm" href="tel:+36308442694" aria-label="Hívás: +36 30 844 2694" style="width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--accent); align-items: center; justify-content: center; flex-shrink: 0;"><svg data-dc-tpl="12" width="16" height="16" viewBox="0 0 24 24" fill="none"><path data-dc-tpl="13" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="#5B9CFF" stroke-width="1.6"></path></svg></a>
+      <button data-dc-tpl="14" aria-label="Téma váltása" class="scp2" style="width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: none; color: var(--ink); cursor: pointer; font-size: 15px; display: flex; align-items: center; justify-content: center;"><span class="sc-interp">☀</span></button>
     </nav>
   </header>
 
   
 
-  <section data-dc-tpl="18" id="cover" style="position: relative; min-height: 92vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 60px 24px; background: rgb(11, 11, 12); overflow: hidden;">
+  <section data-dc-tpl="21" id="cover" style="position: relative; min-height: 92vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 60px 24px; background: linear-gradient(170deg, rgb(31, 127, 159), rgb(45, 157, 176)); overflow: hidden;">
     
-    <div data-dc-tpl="20" style="position: absolute; inset: 0px; background: linear-gradient(135deg, rgba(11, 26, 46, 0.6) 0%, rgba(18, 48, 72, 0.5) 45%, rgba(14, 61, 58, 0.6) 100%);"></div>
-    <div data-dc-tpl="21" style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px;">
-      <img data-dc-tpl="22" src="assets/media/aquailla-lockup-negativ.svg" alt="Aqua Illa" style="height: 52px; width: auto;">
-      <h1 data-dc-tpl="23" style="margin: 0px; font-family: &quot;IBM Plex Mono&quot;, monospace; font-weight: 400; font-size: 12px; letter-spacing: 0.05em; color: rgb(216, 216, 210); text-transform: uppercase; text-align: center;">Medencegépészet és kivitelezés Baján és környékén</h1>
+    <div data-dc-tpl="23" style="position: absolute; inset: 0px; background: linear-gradient(135deg, rgba(11, 26, 46, 0.6) 0%, rgba(18, 48, 72, 0.5) 45%, rgba(14, 61, 58, 0.6) 100%);"></div>
+    <div data-dc-tpl="24" style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px;">
+      <img data-dc-tpl="25" src="assets/media/aquailla-lockup-negativ.svg" alt="Aqua Illa" style="height: 52px; width: auto;">
+      <h1 data-dc-tpl="26" style="margin: 0px; font-family: &quot;IBM Plex Mono&quot;, monospace; font-weight: 400; font-size: 12px; letter-spacing: 0.05em; color: rgb(216, 216, 210); text-transform: uppercase; text-align: center;">Medencegépészet és kivitelezés Baján és környékén</h1>
     </div>
-    <button data-dc-tpl="24" class="scp3" style="position: relative; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(91, 156, 255, 0.5); background: none; color: var(--accent); cursor: pointer; font-size: 16px; animation: 2s ease-in-out 0s infinite normal none running bounce;">↓</button>
+    <button data-dc-tpl="27" aria-label="Tovább a tartalomra" class="scp3" style="position: relative; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(91, 156, 255, 0.5); background: none; color: var(--accent); cursor: pointer; font-size: 16px; animation: 2s ease-in-out 0s infinite normal none running bounce;">↓</button>
   </section>
 
   
 
-  <main data-dc-tpl="25" style="max-width: 1160px; margin: 0px auto; padding: 0px 24px; transition: padding 0.2s;">
+  <main data-dc-tpl="28" style="max-width: 1160px; margin: 0px auto; padding: 0px 24px; transition: padding 0.2s;">
 
-    <section data-dc-tpl="26" id="why" style="padding: 100px 0px 70px;">
-      <div data-dc-tpl="27" style="display: flex; align-items: center; gap: 8px; font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px;">
-        <span data-dc-tpl="28" style="color: var(--accent);">02</span> — miért ez a legfontosabb</div>
-      <h2 data-dc-tpl="29" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 2.6rem); letter-spacing: -0.01em; margin: 0px 0px 16px; max-width: 620px;">A medence nem a fóliánál kezdődik</h2>
-      <p data-dc-tpl="30" style="font-size: 15.5px; line-height: 1.65; color: var(--muted); max-width: 620px; margin: 0px 0px 44px;">A legtöbb ajánlat a formáról és a fólia színéről szól. Fontos dolog a szemnek. <br data-dc-tpl="31">Mi onnan indulunk, ami a víz alatt történik, mert ott dől el, meddig marad öröm a medencéje. Fontos dolog a pénztárcának.</p>
+    <section data-dc-tpl="29" id="why" style="padding: 100px 0px 70px;">
+      <div data-dc-tpl="30" style="display: flex; align-items: center; gap: 8px; font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px;">
+        <span data-dc-tpl="31" style="color: var(--accent);">02</span> — miért ez a legfontosabb</div>
+      <h2 data-dc-tpl="32" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 2.6rem); letter-spacing: -0.01em; margin: 0px 0px 16px; max-width: 620px;">A medence nem a fóliánál kezdődik</h2>
+      <p data-dc-tpl="33" style="font-size: 15.5px; line-height: 1.65; color: var(--muted); max-width: 620px; margin: 0px 0px 44px;">A legtöbb ajánlat a formáról és a fólia színéről szól. Fontos dolog a szemnek. <br data-dc-tpl="34">Mi onnan indulunk, ami a víz alatt történik, mert ott dől el, meddig marad öröm a medencéje. Fontos dolog a pénztárcának.</p>
 
-      <div data-dc-tpl="32" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px;">
-        <div data-dc-tpl="33" class="scp4" style="background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px; transition: 0.25s;">
-          <svg data-dc-tpl="34" viewBox="0 0 24 24" width="22" height="22" fill="none" style="margin-bottom: 18px;"><path data-dc-tpl="35" d="M12 3C12 3 5 11 5 15.5C5 19.09 8.13 22 12 22C15.87 22 19 19.09 19 15.5C19 11 12 3 12 3Z" stroke="#5B9CFF" stroke-width="1.6"></path></svg>
-          <div data-dc-tpl="36" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 17px; margin-bottom: 8px;">Vízminőség</div>
-          <div data-dc-tpl="37" style="font-size: 14px; line-height: 1.6; color: var(--muted);">A szűrés és a keringés méretezése dönti el, tiszta marad-e a víz kánikulában is — nem a beleöntött vegyszer mennyisége.</div>
+      <div data-dc-tpl="35" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px;">
+        <div data-dc-tpl="36" class="scp4" style="background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px; transition: 0.25s;">
+          <svg data-dc-tpl="37" viewBox="0 0 24 24" width="22" height="22" fill="none" style="margin-bottom: 18px;"><path data-dc-tpl="38" d="M12 3C12 3 5 11 5 15.5C5 19.09 8.13 22 12 22C15.87 22 19 19.09 19 15.5C19 11 12 3 12 3Z" stroke="#5B9CFF" stroke-width="1.6"></path></svg>
+          <div data-dc-tpl="39" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 17px; margin-bottom: 8px;">Vízminőség</div>
+          <div data-dc-tpl="40" style="font-size: 14px; line-height: 1.6; color: var(--muted);">A szűrés és a keringés méretezése dönti el, tiszta marad-e a víz kánikulában is — nem a beleöntött vegyszer mennyisége.</div>
         </div>
-        <div data-dc-tpl="38" class="scp4" style="background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px; transition: 0.25s;">
-          <svg data-dc-tpl="39" viewBox="0 0 24 24" width="22" height="22" fill="none" style="margin-bottom: 18px;"><circle data-dc-tpl="40" cx="12" cy="13" r="8" stroke="#5B9CFF" stroke-width="1.6"></circle><path data-dc-tpl="41" d="M12 13L15 9M4 13H2M22 13H20M12 5V3" stroke="#5B9CFF" stroke-width="1.6" stroke-linecap="round"></path></svg>
-          <div data-dc-tpl="42" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 17px; margin-bottom: 8px;">Üzemeltetési költség</div>
-          <div data-dc-tpl="43" style="font-size: 14px; line-height: 1.6; color: var(--muted);">Egy jól méretezett szivattyú és automata vízkezelés évekre csökkenti a rezsit — ez a tervezésnél dől el, nem utólag.</div>
+        <div data-dc-tpl="41" class="scp4" style="background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px; transition: 0.25s;">
+          <svg data-dc-tpl="42" viewBox="0 0 24 24" width="22" height="22" fill="none" style="margin-bottom: 18px;"><circle data-dc-tpl="43" cx="12" cy="13" r="8" stroke="#5B9CFF" stroke-width="1.6"></circle><path data-dc-tpl="44" d="M12 13L15 9M4 13H2M22 13H20M12 5V3" stroke="#5B9CFF" stroke-width="1.6" stroke-linecap="round"></path></svg>
+          <div data-dc-tpl="45" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 17px; margin-bottom: 8px;">Üzemeltetési költség</div>
+          <div data-dc-tpl="46" style="font-size: 14px; line-height: 1.6; color: var(--muted);">Egy jól méretezett szivattyú és automata vízkezelés évekre csökkenti a rezsit — ez a tervezésnél dől el, nem utólag.</div>
         </div>
-        <div data-dc-tpl="44" class="scp4" style="background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px; transition: 0.25s;">
-          <svg data-dc-tpl="45" viewBox="0 0 24 24" width="22" height="22" fill="none" style="margin-bottom: 18px;"><path data-dc-tpl="46" d="M12 3L19 6V11C19 16 16 19.5 12 21C8 19.5 5 16 5 11V6L12 3Z" stroke="#5B9CFF" stroke-width="1.6"></path><path data-dc-tpl="47" d="M9 12L11 14L15 10" stroke="#5B9CFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-          <div data-dc-tpl="48" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 17px; margin-bottom: 8px;">Élettartam</div>
-          <div data-dc-tpl="49" style="font-size: 14px; line-height: 1.6; color: var(--muted);">A gépészeti hibák 3–5 év múlva jönnek elő, drágán. Ezt előre kiszámoljuk — nem utólag javítjuk.</div>
-        </div>
-      </div>
-    </section>
-
-    <section data-dc-tpl="50" id="folyamat" style="padding: 70px 0px;">
-      <div data-dc-tpl="51" style="display: flex; align-items: center; gap: 8px; font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px;">
-        <span data-dc-tpl="52" style="color: var(--accent);">03</span> — Folyamat
-      </div>
-      <h2 data-dc-tpl="53" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 2.6rem); letter-spacing: -0.01em; margin: 0px 0px 32px;">Így dolgozunk, a felméréstől az átadásig</h2>
-
-      <div data-dc-tpl="54" style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 24px;">
-        <div data-dc-tpl="55" style="flex: 0 0 auto; width: min(100%, 300px); aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; border: 1px solid var(--border); background: rgb(11, 11, 12); box-shadow: rgba(0, 0, 0, 0.35) 0px 24px 60px;">
-          
-        </div>
-        <div data-dc-tpl="57" id="process-tl" style="flex: 1 1 420px; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 34px; padding: 4px 0px;">
-          <div data-dc-tpl="58" style="position: absolute; left: 22px; top: 27px; width: 2px; height: 324px; background: var(--border); border-radius: 2px;"></div>
-          <div data-dc-tpl="59" style="position: absolute; left: 21px; top: 27px; width: 4px; height: 0px; background: linear-gradient(rgb(43, 123, 255), rgb(91, 156, 255)); border-radius: 4px; box-shadow: rgba(91, 156, 255, 0.55) 0px 0px 14px; transition: height 0.12s linear;"></div>
-          <div data-dc-tpl="60" style="position: absolute; left: 17px; top: 21px; width: 12px; height: 12px; border-radius: 50%; background: rgb(91, 156, 255); box-shadow: rgba(91, 156, 255, 0.18) 0px 0px 0px 5px, rgba(91, 156, 255, 0.8) 0px 0px 18px; opacity: 0; transition: top 0.12s linear, opacity 0.3s;"></div>
-          
-            <div data-dc-tpl="62" style="position: relative; display: grid; grid-template-columns: 46px minmax(0px, 1fr); gap: 24px; align-items: start; opacity: 0.42; transition: opacity 0.5s;">
-              <div data-dc-tpl="63" data-tl-node="1" style="width: 46px; height: 46px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--border); background: var(--bg); color: var(--muted); box-shadow: none; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; transition: 0.5s;"><img data-dc-tpl="64" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%238a8a86%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2017L17%203l4%204L7%2021z%22%2F%3E%3Cpath%20d%3D%22M7%2013l2%202M10%2010l2%202M13%207l2%202%22%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true" style="width: 22px; height: 22px; display: block;"></div>
-              <div data-dc-tpl="65" style="padding-top: 2px; transform: translateX(10px); transition: transform 0.5s;">
-                <div data-dc-tpl="66" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -0.01em; margin-bottom: 8px;"><span class="sc-interp">Helyszíni felmérés</span></div>
-                <div data-dc-tpl="67" style="font-size: 14.5px; line-height: 1.65; color: var(--muted); max-width: 440px;"><span class="sc-interp">Talaj, közművek, a kert vagy a helyiség adottságai — helyben nézzük meg, nem alaprajzról találgatjuk.</span></div>
-              </div>
-            </div>
-          
-            <div data-dc-tpl="62" style="position: relative; display: grid; grid-template-columns: 46px minmax(0px, 1fr); gap: 24px; align-items: start; opacity: 0.42; transition: opacity 0.5s;">
-              <div data-dc-tpl="63" data-tl-node="1" style="width: 46px; height: 46px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--border); background: var(--bg); color: var(--muted); box-shadow: none; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; transition: 0.5s;"><img data-dc-tpl="64" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%238a8a86%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%2216%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M8%208h8M8%2012h8M8%2016h4%22%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true" style="width: 22px; height: 22px; display: block;"></div>
-              <div data-dc-tpl="65" style="padding-top: 2px; transform: translateX(10px); transition: transform 0.5s;">
-                <div data-dc-tpl="66" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -0.01em; margin-bottom: 8px;"><span class="sc-interp">Gépészeti és kiviteli terv</span></div>
-                <div data-dc-tpl="67" style="font-size: 14.5px; line-height: 1.65; color: var(--muted); max-width: 440px;"><span class="sc-interp">Méretezett szűrés, keringés és automatizálás, az Ön medencéjéhez igazítva — írásban, számokkal.</span></div>
-              </div>
-            </div>
-          
-            <div data-dc-tpl="62" style="position: relative; display: grid; grid-template-columns: 46px minmax(0px, 1fr); gap: 24px; align-items: start; opacity: 0.42; transition: opacity 0.5s;">
-              <div data-dc-tpl="63" data-tl-node="1" style="width: 46px; height: 46px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--border); background: var(--bg); color: var(--muted); box-shadow: none; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; transition: 0.5s;"><img data-dc-tpl="64" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%238a8a86%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14.7%206.3a4%204%200%200%200-5.4%205.4L3%2018l3%203%206.3-6.3a4%204%200%200%200%205.4-5.4l-2.7%202.7-2.3-.7-.7-2.3z%22%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true" style="width: 22px; height: 22px; display: block;"></div>
-              <div data-dc-tpl="65" style="padding-top: 2px; transform: translateX(10px); transition: transform 0.5s;">
-                <div data-dc-tpl="66" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -0.01em; margin-bottom: 8px;"><span class="sc-interp">Kivitelezés</span></div>
-                <div data-dc-tpl="67" style="font-size: 14.5px; line-height: 1.65; color: var(--muted); max-width: 440px;"><span class="sc-interp">Földmunka, szerkezet, gépészet, fóliázás — egy csapattal, végig.</span></div>
-              </div>
-            </div>
-          
-            <div data-dc-tpl="62" style="position: relative; display: grid; grid-template-columns: 46px minmax(0px, 1fr); gap: 24px; align-items: start; opacity: 0.42; transition: opacity 0.5s;">
-              <div data-dc-tpl="63" data-tl-node="1" style="width: 46px; height: 46px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--border); background: var(--bg); color: var(--muted); box-shadow: none; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; transition: 0.5s;"><img data-dc-tpl="64" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%238a8a86%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M8%2012.5l3%203%205-6%22%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true" style="width: 22px; height: 22px; display: block;"></div>
-              <div data-dc-tpl="65" style="padding-top: 2px; transform: translateX(10px); transition: transform 0.5s;">
-                <div data-dc-tpl="66" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -0.01em; margin-bottom: 8px;"><span class="sc-interp">Átadás és beüzemelés</span></div>
-                <div data-dc-tpl="67" style="font-size: 14.5px; line-height: 1.65; color: var(--muted); max-width: 440px;"><span class="sc-interp">A vízkezelést Önnel együtt állítjuk be élesben, hogy az első naptól kezdve értse, mit hogyan kezel.</span></div>
-              </div>
-            </div>
-          
+        <div data-dc-tpl="47" class="scp4" style="background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px; transition: 0.25s;">
+          <svg data-dc-tpl="48" viewBox="0 0 24 24" width="22" height="22" fill="none" style="margin-bottom: 18px;"><path data-dc-tpl="49" d="M12 3L19 6V11C19 16 16 19.5 12 21C8 19.5 5 16 5 11V6L12 3Z" stroke="#5B9CFF" stroke-width="1.6"></path><path data-dc-tpl="50" d="M9 12L11 14L15 10" stroke="#5B9CFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <div data-dc-tpl="51" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 17px; margin-bottom: 8px;">Élettartam</div>
+          <div data-dc-tpl="52" style="font-size: 14px; line-height: 1.6; color: var(--muted);">A gépészeti hibák 3–5 év múlva jönnek elő, drágán. Ezt előre kiszámoljuk — nem utólag javítjuk.</div>
         </div>
       </div>
     </section>
 
-    <section data-dc-tpl="68" id="referenciak" style="padding: 70px 0px;">
-      <div data-dc-tpl="69" style="display: flex; align-items: center; gap: 8px; font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px;">
-        <span data-dc-tpl="70" style="color: var(--accent);">04</span> — Referenciák
+    <section data-dc-tpl="53" id="folyamat" style="padding: 70px 0px;">
+      <div data-dc-tpl="54" style="display: flex; align-items: center; gap: 8px; font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px;">
+        <span data-dc-tpl="55" style="color: var(--accent);">03</span> — Folyamat
       </div>
-      <h2 data-dc-tpl="71" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 2.6rem); letter-spacing: -0.01em; margin: 0px 0px 32px;">Nemrég készült munkáink</h2>
+      <h2 data-dc-tpl="56" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 2.6rem); letter-spacing: -0.01em; margin: 0px 0px 32px;">Így dolgozunk, a felméréstől az átadásig</h2>
+
+      <div data-dc-tpl="57" style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 24px;">
+        <div data-dc-tpl="58" style="flex: 0 0 auto; width: min(100%, 300px); aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; border: 1px solid var(--border); background: rgb(11, 11, 12); box-shadow: rgba(0, 0, 0, 0.35) 0px 24px 60px;">
+          
+        </div>
+        <div data-dc-tpl="60" id="process-tl" style="flex: 1 1 420px; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 34px; padding: 4px 0px;">
+          <div data-dc-tpl="61" style="position: absolute; left: 22px; top: 27px; width: 2px; height: 318px; background: var(--border); border-radius: 2px;"></div>
+          <div data-dc-tpl="62" id="tl-water" style="position: absolute; left: 21px; top: 27px; width: 4px; height: 318px; transform: scaleY(0); transform-origin: center top; background: linear-gradient(rgb(43, 123, 255), rgb(91, 156, 255)); border-radius: 4px; box-shadow: rgba(91, 156, 255, 0.55) 0px 0px 14px; transition: transform 0.12s linear;"></div>
+          <div data-dc-tpl="63" id="tl-drop" style="position: absolute; left: 17px; top: 21px; width: 12px; height: 12px; border-radius: 50%; background: rgb(91, 156, 255); box-shadow: rgba(91, 156, 255, 0.18) 0px 0px 0px 5px, rgba(91, 156, 255, 0.8) 0px 0px 18px; opacity: 0; transition: transform 0.12s linear, opacity 0.3s; transform: translateY(0px);"></div>
+          
+            <div data-dc-tpl="65" style="position: relative; display: grid; grid-template-columns: 46px minmax(0px, 1fr); gap: 24px; align-items: start; opacity: 0.42; transition: opacity 0.5s;">
+              <div data-dc-tpl="66" data-tl-node="1" style="width: 46px; height: 46px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--border); background: var(--bg); color: var(--muted); box-shadow: none; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; transition: 0.5s;"><img data-dc-tpl="67" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%238a8a86%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2017L17%203l4%204L7%2021z%22%2F%3E%3Cpath%20d%3D%22M7%2013l2%202M10%2010l2%202M13%207l2%202%22%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true" style="width: 22px; height: 22px; display: block;"></div>
+              <div data-dc-tpl="68" style="padding-top: 2px; transform: translateX(10px); transition: transform 0.5s;">
+                <div data-dc-tpl="69" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -0.01em; margin-bottom: 8px;"><span class="sc-interp">Helyszíni felmérés</span></div>
+                <div data-dc-tpl="70" style="font-size: 14.5px; line-height: 1.65; color: var(--muted); max-width: 440px;"><span class="sc-interp">Talaj, közművek, a kert vagy a helyiség adottságai — helyben nézzük meg, nem alaprajzról találgatjuk.</span></div>
+              </div>
+            </div>
+          
+            <div data-dc-tpl="65" style="position: relative; display: grid; grid-template-columns: 46px minmax(0px, 1fr); gap: 24px; align-items: start; opacity: 0.42; transition: opacity 0.5s;">
+              <div data-dc-tpl="66" data-tl-node="1" style="width: 46px; height: 46px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--border); background: var(--bg); color: var(--muted); box-shadow: none; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; transition: 0.5s;"><img data-dc-tpl="67" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%238a8a86%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%2216%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M8%208h8M8%2012h8M8%2016h4%22%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true" style="width: 22px; height: 22px; display: block;"></div>
+              <div data-dc-tpl="68" style="padding-top: 2px; transform: translateX(10px); transition: transform 0.5s;">
+                <div data-dc-tpl="69" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -0.01em; margin-bottom: 8px;"><span class="sc-interp">Gépészeti és kiviteli terv</span></div>
+                <div data-dc-tpl="70" style="font-size: 14.5px; line-height: 1.65; color: var(--muted); max-width: 440px;"><span class="sc-interp">Méretezett szűrés, keringés és automatizálás, az Ön medencéjéhez igazítva — írásban, számokkal.</span></div>
+              </div>
+            </div>
+          
+            <div data-dc-tpl="65" style="position: relative; display: grid; grid-template-columns: 46px minmax(0px, 1fr); gap: 24px; align-items: start; opacity: 0.42; transition: opacity 0.5s;">
+              <div data-dc-tpl="66" data-tl-node="1" style="width: 46px; height: 46px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--border); background: var(--bg); color: var(--muted); box-shadow: none; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; transition: 0.5s;"><img data-dc-tpl="67" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%238a8a86%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14.7%206.3a4%204%200%200%200-5.4%205.4L3%2018l3%203%206.3-6.3a4%204%200%200%200%205.4-5.4l-2.7%202.7-2.3-.7-.7-2.3z%22%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true" style="width: 22px; height: 22px; display: block;"></div>
+              <div data-dc-tpl="68" style="padding-top: 2px; transform: translateX(10px); transition: transform 0.5s;">
+                <div data-dc-tpl="69" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -0.01em; margin-bottom: 8px;"><span class="sc-interp">Kivitelezés</span></div>
+                <div data-dc-tpl="70" style="font-size: 14.5px; line-height: 1.65; color: var(--muted); max-width: 440px;"><span class="sc-interp">Földmunka, szerkezet, gépészet, fóliázás — egy csapattal, végig.</span></div>
+              </div>
+            </div>
+          
+            <div data-dc-tpl="65" style="position: relative; display: grid; grid-template-columns: 46px minmax(0px, 1fr); gap: 24px; align-items: start; opacity: 0.42; transition: opacity 0.5s;">
+              <div data-dc-tpl="66" data-tl-node="1" style="width: 46px; height: 46px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--border); background: var(--bg); color: var(--muted); box-shadow: none; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; transition: 0.5s;"><img data-dc-tpl="67" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%238a8a86%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M8%2012.5l3%203%205-6%22%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true" style="width: 22px; height: 22px; display: block;"></div>
+              <div data-dc-tpl="68" style="padding-top: 2px; transform: translateX(10px); transition: transform 0.5s;">
+                <div data-dc-tpl="69" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -0.01em; margin-bottom: 8px;"><span class="sc-interp">Átadás és beüzemelés</span></div>
+                <div data-dc-tpl="70" style="font-size: 14.5px; line-height: 1.65; color: var(--muted); max-width: 440px;"><span class="sc-interp">A vízkezelést Önnel együtt állítjuk be élesben, hogy az első naptól kezdve értse, mit hogyan kezel.</span></div>
+              </div>
+            </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <section data-dc-tpl="71" id="referenciak" style="padding: 70px 0px;">
+      <div data-dc-tpl="72" style="display: flex; align-items: center; gap: 8px; font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px;">
+        <span data-dc-tpl="73" style="color: var(--accent);">04</span> — Referenciák
+      </div>
+      <h2 data-dc-tpl="74" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 2.6rem); letter-spacing: -0.01em; margin: 0px 0px 32px;">Nemrég készült munkáink</h2>
 
 
-      <div data-dc-tpl="72" style="display: flex; flex-wrap: wrap; width: 100vw; max-width: 100vw; margin-left: calc(-1 * (24px + (0.5 * (100vw - min(1160px, 100vw)))));">
+      <div data-dc-tpl="75" style="display: flex; flex-wrap: wrap; width: 100vw; max-width: 100vw; margin-left: calc(-1 * (24px + (0.5 * (100vw - min(1160px, 100vw)))));">
         
-          <div data-dc-tpl="74" style="flex: 1 1 260px; height: clamp(340px, 60vh, 560px); position: relative; overflow: hidden; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: url(&quot;assets/media/ref-baja-felujitas.jpg&quot;) center center / cover no-repeat;">
-            <div data-dc-tpl="75" style="position: absolute; inset: 0px; background: linear-gradient(0deg, rgba(11, 11, 12, 0.9) 0%, rgba(11, 11, 12, 0.15) 60%);"></div>
+          <div data-dc-tpl="77" class="" style="flex: 1 1 260px; height: clamp(340px, 60vh, 560px); position: relative; overflow: hidden; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: repeating-linear-gradient(120deg, rgb(22, 34, 44), rgb(22, 34, 44) 12px, rgb(14, 22, 28) 12px, rgb(14, 22, 28) 24px);">
+            <img data-dc-tpl="79" src="assets/media/ref-baja-felujitas.webp" alt="Felújított fóliás medence Baján: kék mintás fólia, a szegélykő fektetése folyamatban" loading="lazy" decoding="async" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover;">
+            <div data-dc-tpl="80" style="position: absolute; inset: 0px; background: linear-gradient(0deg, rgba(11, 11, 12, 0.9) 0%, rgba(11, 11, 12, 0.15) 60%);"></div>
             
-            <div data-dc-tpl="78" style="position: absolute; left: 20px; right: 16px; bottom: 22px; display: flex; align-items: flex-start; gap: 10px;">
-              <span data-dc-tpl="79" style="width: 20px; height: 20px; border-radius: 50%; border: 3px solid rgb(91, 156, 255); flex-shrink: 0; margin-top: 2px;"></span>
-              <span data-dc-tpl="80" style="font-size: 13px; line-height: 1.5; color: var(--ink); font-weight: 500;"><span class="sc-interp">Medence felújítás — Baja</span></span>
+            <div data-dc-tpl="83" style="position: absolute; left: 20px; right: 16px; bottom: 22px; display: flex; align-items: flex-start; gap: 10px;">
+              <span data-dc-tpl="84" style="width: 20px; height: 20px; border-radius: 50%; border: 3px solid rgb(91, 156, 255); flex-shrink: 0; margin-top: 2px;"></span>
+              <span data-dc-tpl="85" style="font-size: 13px; line-height: 1.5; color: var(--ink); font-weight: 500;"><span class="sc-interp">Medence felújítás — Baja</span></span>
             </div>
           </div>
         
-          <div data-dc-tpl="74" style="flex: 1 1 260px; height: clamp(340px, 60vh, 560px); position: relative; overflow: hidden; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: repeating-linear-gradient(120deg, rgb(26, 26, 29), rgb(26, 26, 29) 12px, rgb(16, 16, 18) 12px, rgb(16, 16, 18) 24px);">
-            <div data-dc-tpl="75" style="position: absolute; inset: 0px; background: linear-gradient(0deg, rgba(11, 11, 12, 0.9) 0%, rgba(11, 11, 12, 0.15) 60%);"></div>
-            <span data-dc-tpl="77" style="position: absolute; top: 18px; right: 18px; font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 10.5px; color: var(--muted); background: rgba(11, 11, 12, 0.5); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border);">kép helye</span>
-            <div data-dc-tpl="78" style="position: absolute; left: 20px; right: 16px; bottom: 22px; display: flex; align-items: flex-start; gap: 10px;">
-              <span data-dc-tpl="79" style="width: 20px; height: 20px; border-radius: 50%; border: 3px solid rgb(91, 156, 255); flex-shrink: 0; margin-top: 2px;"></span>
-              <span data-dc-tpl="80" style="font-size: 13px; line-height: 1.5; color: var(--ink); font-weight: 500;"><span class="sc-interp">Újabb referencia hamarosan</span></span>
+          <div data-dc-tpl="77" class="hide-sm" style="flex: 1 1 260px; height: clamp(340px, 60vh, 560px); position: relative; overflow: hidden; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: repeating-linear-gradient(120deg, rgb(26, 26, 29), rgb(26, 26, 29) 12px, rgb(16, 16, 18) 12px, rgb(16, 16, 18) 24px);">
+            
+            <div data-dc-tpl="80" style="position: absolute; inset: 0px; background: linear-gradient(0deg, rgba(11, 11, 12, 0.9) 0%, rgba(11, 11, 12, 0.15) 60%);"></div>
+            <span data-dc-tpl="82" style="position: absolute; top: 18px; right: 18px; font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 10.5px; color: var(--muted); background: rgba(11, 11, 12, 0.5); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border);">kép helye</span>
+            <div data-dc-tpl="83" style="position: absolute; left: 20px; right: 16px; bottom: 22px; display: flex; align-items: flex-start; gap: 10px;">
+              <span data-dc-tpl="84" style="width: 20px; height: 20px; border-radius: 50%; border: 3px solid rgb(91, 156, 255); flex-shrink: 0; margin-top: 2px;"></span>
+              <span data-dc-tpl="85" style="font-size: 13px; line-height: 1.5; color: var(--ink); font-weight: 500;"><span class="sc-interp">Újabb referencia hamarosan</span></span>
             </div>
           </div>
         
-          <div data-dc-tpl="74" style="flex: 1 1 260px; height: clamp(340px, 60vh, 560px); position: relative; overflow: hidden; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: repeating-linear-gradient(120deg, rgb(20, 32, 31), rgb(20, 32, 31) 12px, rgb(12, 20, 19) 12px, rgb(12, 20, 19) 24px);">
-            <div data-dc-tpl="75" style="position: absolute; inset: 0px; background: linear-gradient(0deg, rgba(11, 11, 12, 0.9) 0%, rgba(11, 11, 12, 0.15) 60%);"></div>
-            <span data-dc-tpl="77" style="position: absolute; top: 18px; right: 18px; font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 10.5px; color: var(--muted); background: rgba(11, 11, 12, 0.5); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border);">kép helye</span>
-            <div data-dc-tpl="78" style="position: absolute; left: 20px; right: 16px; bottom: 22px; display: flex; align-items: flex-start; gap: 10px;">
-              <span data-dc-tpl="79" style="width: 20px; height: 20px; border-radius: 50%; border: 3px solid rgb(91, 156, 255); flex-shrink: 0; margin-top: 2px;"></span>
-              <span data-dc-tpl="80" style="font-size: 13px; line-height: 1.5; color: var(--ink); font-weight: 500;"><span class="sc-interp">Újabb referencia hamarosan</span></span>
+          <div data-dc-tpl="77" class="hide-sm" style="flex: 1 1 260px; height: clamp(340px, 60vh, 560px); position: relative; overflow: hidden; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: repeating-linear-gradient(120deg, rgb(20, 32, 31), rgb(20, 32, 31) 12px, rgb(12, 20, 19) 12px, rgb(12, 20, 19) 24px);">
+            
+            <div data-dc-tpl="80" style="position: absolute; inset: 0px; background: linear-gradient(0deg, rgba(11, 11, 12, 0.9) 0%, rgba(11, 11, 12, 0.15) 60%);"></div>
+            <span data-dc-tpl="82" style="position: absolute; top: 18px; right: 18px; font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 10.5px; color: var(--muted); background: rgba(11, 11, 12, 0.5); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border);">kép helye</span>
+            <div data-dc-tpl="83" style="position: absolute; left: 20px; right: 16px; bottom: 22px; display: flex; align-items: flex-start; gap: 10px;">
+              <span data-dc-tpl="84" style="width: 20px; height: 20px; border-radius: 50%; border: 3px solid rgb(91, 156, 255); flex-shrink: 0; margin-top: 2px;"></span>
+              <span data-dc-tpl="85" style="font-size: 13px; line-height: 1.5; color: var(--ink); font-weight: 500;"><span class="sc-interp">Újabb referencia hamarosan</span></span>
             </div>
           </div>
         
-          <div data-dc-tpl="74" style="flex: 1 1 260px; height: clamp(340px, 60vh, 560px); position: relative; overflow: hidden; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: repeating-linear-gradient(120deg, rgb(28, 26, 36), rgb(28, 26, 36) 12px, rgb(18, 16, 22) 12px, rgb(18, 16, 22) 24px);">
-            <div data-dc-tpl="75" style="position: absolute; inset: 0px; background: linear-gradient(0deg, rgba(11, 11, 12, 0.9) 0%, rgba(11, 11, 12, 0.15) 60%);"></div>
-            <span data-dc-tpl="77" style="position: absolute; top: 18px; right: 18px; font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 10.5px; color: var(--muted); background: rgba(11, 11, 12, 0.5); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border);">kép helye</span>
-            <div data-dc-tpl="78" style="position: absolute; left: 20px; right: 16px; bottom: 22px; display: flex; align-items: flex-start; gap: 10px;">
-              <span data-dc-tpl="79" style="width: 20px; height: 20px; border-radius: 50%; border: 3px solid rgb(91, 156, 255); flex-shrink: 0; margin-top: 2px;"></span>
-              <span data-dc-tpl="80" style="font-size: 13px; line-height: 1.5; color: var(--ink); font-weight: 500;"><span class="sc-interp">Újabb referencia hamarosan</span></span>
+          <div data-dc-tpl="77" class="hide-sm" style="flex: 1 1 260px; height: clamp(340px, 60vh, 560px); position: relative; overflow: hidden; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: repeating-linear-gradient(120deg, rgb(28, 26, 36), rgb(28, 26, 36) 12px, rgb(18, 16, 22) 12px, rgb(18, 16, 22) 24px);">
+            
+            <div data-dc-tpl="80" style="position: absolute; inset: 0px; background: linear-gradient(0deg, rgba(11, 11, 12, 0.9) 0%, rgba(11, 11, 12, 0.15) 60%);"></div>
+            <span data-dc-tpl="82" style="position: absolute; top: 18px; right: 18px; font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 10.5px; color: var(--muted); background: rgba(11, 11, 12, 0.5); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border);">kép helye</span>
+            <div data-dc-tpl="83" style="position: absolute; left: 20px; right: 16px; bottom: 22px; display: flex; align-items: flex-start; gap: 10px;">
+              <span data-dc-tpl="84" style="width: 20px; height: 20px; border-radius: 50%; border: 3px solid rgb(91, 156, 255); flex-shrink: 0; margin-top: 2px;"></span>
+              <span data-dc-tpl="85" style="font-size: 13px; line-height: 1.5; color: var(--ink); font-weight: 500;"><span class="sc-interp">Újabb referencia hamarosan</span></span>
             </div>
           </div>
         
       </div>
     </section>
 
-    <section data-dc-tpl="81" id="configurator" style="margin: 70px -24px; padding: 80px 24px; background: var(--surface); position: relative; overflow: hidden;">
-      <div data-dc-tpl="82" style="position: absolute; top: -160px; right: -160px; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(91, 156, 255, 0.14), transparent 70%);"></div>
+    <section data-dc-tpl="86" id="configurator" style="margin: 70px -24px; padding: 80px 24px; background: var(--surface); position: relative; overflow: hidden;">
+      <div data-dc-tpl="87" style="position: absolute; top: -160px; right: -160px; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(91, 156, 255, 0.14), transparent 70%);"></div>
       
-    <div data-dc-tpl="83" style="max-width: 1112px; margin: 0px auto; position: relative;">
-      <div data-dc-tpl="84" style="max-width: 640px; margin-bottom: 40px;">
-        <div data-dc-tpl="85" style="display: flex; align-items: center; gap: 8px; font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px;">
-          <span data-dc-tpl="86" style="color: var(--accent);">05</span> — Gépészeti konfigurátor
+    <div data-dc-tpl="88" style="max-width: 1112px; margin: 0px auto; position: relative;">
+      <div data-dc-tpl="89" style="max-width: 640px; margin-bottom: 40px;">
+        <div data-dc-tpl="90" style="display: flex; align-items: center; gap: 8px; font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px;">
+          <span data-dc-tpl="91" style="color: var(--accent);">05</span> — Gépészeti konfigurátor
         </div>
-        <h2 data-dc-tpl="87" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 2.6rem); letter-spacing: -0.01em; margin: 0px 0px 16px;">Nézze meg, nagyjából mibe kerülne az Ön medencéje</h2>
-        <p data-dc-tpl="88" style="font-size: 15.5px; line-height: 1.65; color: var(--muted); margin: 0px;">Nyolc rövid lépés. A végén egy tájékozódó sávot kap — a pontos árajánlatot mindig helyszíni felmérés után adjuk.</p>
+        <h2 data-dc-tpl="92" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 2.6rem); letter-spacing: -0.01em; margin: 0px 0px 16px;">Nézze meg, nagyjából mibe kerülne az Ön medencéje</h2>
+        <p data-dc-tpl="93" style="font-size: 15.5px; line-height: 1.65; color: var(--muted); margin: 0px;">Nyolc rövid lépés. A végén egy tájékozódó sávot kap — a pontos árajánlatot mindig helyszíni felmérés után adjuk.</p>
       </div>
 
-      <div data-dc-tpl="89" style="display: grid; grid-template-columns: minmax(0px, 1fr); gap: 28px; align-items: start;">
+      <div data-dc-tpl="94" style="display: grid; grid-template-columns: minmax(0px, 1fr); gap: 28px; align-items: start;">
         
 
-        <div data-dc-tpl="96" style="background: var(--surface); border-radius: 24px; border: 1px solid rgba(91, 156, 255, 0.35); box-shadow: rgba(0, 0, 0, 0.55) 0px 30px 70px, rgba(91, 156, 255, 0.12) 0px 0px 60px; overflow: hidden; height: 341px; transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);">
-        <div data-dc-tpl="97" id="config-card-measure" style="padding: 38px;">
+        <div data-dc-tpl="101" style="background: var(--surface); border-radius: 24px; border: 1px solid rgba(91, 156, 255, 0.35); box-shadow: rgba(0, 0, 0, 0.55) 0px 30px 70px, rgba(91, 156, 255, 0.12) 0px 0px 60px; overflow: hidden; height: 343px; transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);">
+        <div data-dc-tpl="102" id="config-card-measure" style="padding: clamp(22px, 6vw, 38px);">
           
-            <div data-dc-tpl="99" style="font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 12px; color: var(--muted); margin-bottom: 8px;"><span class="sc-interp">1 / 8</span></div>
-            <div data-dc-tpl="100" style="width: 100%; height: 4px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 22px;">
-              <div data-dc-tpl="101" style="height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.35s; width: 13%;"></div>
+            <div data-dc-tpl="104" style="font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 12px; color: var(--muted); margin-bottom: 8px;"><span class="sc-interp">1 / 8</span></div>
+            <div data-dc-tpl="105" style="width: 100%; height: 4px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 22px;">
+              <div data-dc-tpl="106" style="height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.35s; width: 13%;"></div>
             </div>
-            <div data-dc-tpl="102" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 20px;"><span class="sc-interp">Hol épülne a medence?</span></div>
+            <div data-dc-tpl="107" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 20px;"><span class="sc-interp">Hol épülne a medence?</span></div>
 
             
-              <div data-dc-tpl="104" style="display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 12px; margin-bottom: 22px;">
+              <div data-dc-tpl="109" style="display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 12px; margin-bottom: 22px;">
                 
-                  <button data-dc-tpl="106" class="scp5" style="display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 22px; min-height: 120px; text-align: left; padding: 18px; border-radius: 16px; border: 1.5px solid var(--border); background: transparent; color: var(--ink); font-size: 14.5px; font-weight: 500; line-height: 1.35; font-family: &quot;IBM Plex Sans&quot;, sans-serif; cursor: pointer; transition: 0.15s;">
-                    <img data-dc-tpl="107" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%235B9CFF%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%229%22%20r%3D%223.5%22%2F%3E%3Cpath%20d%3D%22M12%202v2M12%2014v2M5%209H3M21%209h-2M7%204l1.4%201.4M16.6%204l-1.4%201.4%22%2F%3E%3Cpath%20d%3D%22M3%2020c3-2%206-2%209%200s6%202%209%200%22%2F%3E%3C%2Fsvg%3E" alt="" style="width: 38px; height: 38px; display: block;">
-                    <span data-dc-tpl="108"><span class="sc-interp">Kertben (kültér)</span></span>
+                  <button data-dc-tpl="111" class="scp5" style="display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 22px; min-height: 120px; text-align: left; padding: 18px; border-radius: 16px; border: 1.5px solid var(--border); background: transparent; color: var(--ink); font-size: 14.5px; font-weight: 500; line-height: 1.35; font-family: &quot;IBM Plex Sans&quot;, sans-serif; cursor: pointer; transition: 0.15s;">
+                    <img data-dc-tpl="112" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%235B9CFF%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%229%22%20r%3D%223.5%22%2F%3E%3Cpath%20d%3D%22M12%202v2M12%2014v2M5%209H3M21%209h-2M7%204l1.4%201.4M16.6%204l-1.4%201.4%22%2F%3E%3Cpath%20d%3D%22M3%2020c3-2%206-2%209%200s6%202%209%200%22%2F%3E%3C%2Fsvg%3E" alt="" style="width: 38px; height: 38px; display: block;">
+                    <span data-dc-tpl="113"><span class="sc-interp">Kertben (kültér)</span></span>
                   </button>
                 
-                  <button data-dc-tpl="106" class="scp5" style="display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 22px; min-height: 120px; text-align: left; padding: 18px; border-radius: 16px; border: 1.5px solid var(--border); background: transparent; color: var(--ink); font-size: 14.5px; font-weight: 500; line-height: 1.35; font-family: &quot;IBM Plex Sans&quot;, sans-serif; cursor: pointer; transition: 0.15s;">
-                    <img data-dc-tpl="107" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%235B9CFF%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2011l9-7%209%207%22%2F%3E%3Cpath%20d%3D%22M5%2010v10h14V10%22%2F%3E%3Cpath%20d%3D%22M10%2020v-6h4v6%22%2F%3E%3C%2Fsvg%3E" alt="" style="width: 38px; height: 38px; display: block;">
-                    <span data-dc-tpl="108"><span class="sc-interp">Beltérben</span></span>
+                  <button data-dc-tpl="111" class="scp5" style="display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 22px; min-height: 120px; text-align: left; padding: 18px; border-radius: 16px; border: 1.5px solid var(--border); background: transparent; color: var(--ink); font-size: 14.5px; font-weight: 500; line-height: 1.35; font-family: &quot;IBM Plex Sans&quot;, sans-serif; cursor: pointer; transition: 0.15s;">
+                    <img data-dc-tpl="112" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%235B9CFF%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2011l9-7%209%207%22%2F%3E%3Cpath%20d%3D%22M5%2010v10h14V10%22%2F%3E%3Cpath%20d%3D%22M10%2020v-6h4v6%22%2F%3E%3C%2Fsvg%3E" alt="" style="width: 38px; height: 38px; display: block;">
+                    <span data-dc-tpl="113"><span class="sc-interp">Beltérben</span></span>
                   </button>
                 
               </div>
@@ -804,7 +822,7 @@ html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}
             
 
             
-              <button data-dc-tpl="139" disabled="" style="background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; color: var(--muted); font-size: 14px; cursor: pointer; padding: 8px 4px; font-family: &quot;IBM Plex Sans&quot;, sans-serif; opacity: 0.35;">Vissza</button>
+              <button data-dc-tpl="144" disabled="" style="background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; color: var(--muted); font-size: 14px; cursor: pointer; padding: 8px 4px; font-family: &quot;IBM Plex Sans&quot;, sans-serif; opacity: 0.35;">Vissza</button>
             
           
           
@@ -814,149 +832,150 @@ html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}
     </div>
     </section>
 
-    <section data-dc-tpl="193" id="faq" style="padding: 70px 0px;">
-      <div data-dc-tpl="194" style="display: flex; align-items: center; gap: 8px; font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px;">
-        <span data-dc-tpl="195" style="color: var(--accent);">06</span> — Gyakori kérdések
+    <section data-dc-tpl="199" id="faq" style="padding: 70px 0px;">
+      <div data-dc-tpl="200" style="display: flex; align-items: center; gap: 8px; font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px;">
+        <span data-dc-tpl="201" style="color: var(--accent);">06</span> — Gyakori kérdések
       </div>
-      <h2 data-dc-tpl="196" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 2.6rem); letter-spacing: -0.01em; margin: 0px 0px 32px;">Amit érdemes előre tudni</h2>
+      <h2 data-dc-tpl="202" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 2.6rem); letter-spacing: -0.01em; margin: 0px 0px 32px;">Amit érdemes előre tudni</h2>
 
-      <div data-dc-tpl="197" style="display: flex; flex-direction: column; gap: 10px;">
+      <div data-dc-tpl="203" style="display: flex; flex-direction: column; gap: 10px;">
         
-          <div data-dc-tpl="199" style="border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface);">
-            <button data-dc-tpl="200" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; text-align: left; font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-weight: 600; font-size: 15px; color: var(--ink); cursor: pointer;">
+          <div data-dc-tpl="205" style="border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface);">
+            <button data-dc-tpl="206" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; text-align: left; font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-weight: 600; font-size: 15px; color: var(--ink); cursor: pointer;">
               <span class="sc-interp">Miért nem elég, ha "szép" a medence?</span>
-              <span data-dc-tpl="201" style="flex-shrink: 0; transform: rotate(180deg); transition: transform 0.2s; color: var(--accent);">⌄</span>
+              <span data-dc-tpl="207" style="flex-shrink: 0; transform: rotate(180deg); transition: transform 0.2s; color: var(--accent);">⌄</span>
             </button>
-            <div data-dc-tpl="202" style="max-height: 200px; overflow: hidden; transition: max-height 0.25s;">
-              <div data-dc-tpl="203" style="padding: 0px 20px 18px; font-size: 14.5px; line-height: 1.65; color: var(--muted);"><span class="sc-interp">A megjelenés a fóliáról és a formáról szól, de a víz minőségét, az üzemeltetés költségét és a gépészet élettartamát a felszín alatt meghozott döntések határozzák meg.</span></div>
+            <div data-dc-tpl="208" style="max-height: 200px; overflow: hidden; transition: max-height 0.25s;">
+              <div data-dc-tpl="209" style="padding: 0px 20px 18px; font-size: 14.5px; line-height: 1.65; color: var(--muted);"><span class="sc-interp">A megjelenés a fóliáról és a formáról szól, de a víz minőségét, az üzemeltetés költségét és a gépészet élettartamát a felszín alatt meghozott döntések határozzák meg.</span></div>
             </div>
           </div>
         
-          <div data-dc-tpl="199" style="border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface);">
-            <button data-dc-tpl="200" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; text-align: left; font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-weight: 600; font-size: 15px; color: var(--ink); cursor: pointer;">
+          <div data-dc-tpl="205" style="border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface);">
+            <button data-dc-tpl="206" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; text-align: left; font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-weight: 600; font-size: 15px; color: var(--ink); cursor: pointer;">
               <span class="sc-interp">Mennyi idő alatt készül el egy medence?</span>
-              <span data-dc-tpl="201" style="flex-shrink: 0; transform: rotate(0deg); transition: transform 0.2s; color: var(--accent);">⌄</span>
+              <span data-dc-tpl="207" style="flex-shrink: 0; transform: rotate(0deg); transition: transform 0.2s; color: var(--accent);">⌄</span>
             </button>
-            <div data-dc-tpl="202" style="max-height: 0px; overflow: hidden; transition: max-height 0.25s;">
-              <div data-dc-tpl="203" style="padding: 0px 20px 18px; font-size: 14.5px; line-height: 1.65; color: var(--muted);"><span class="sc-interp">Ez a méretétől, a helyszíni adottságoktól és a választott gépészettől függ — a pontos ütemezést a helyszíni felmérés után adjuk meg.</span></div>
+            <div data-dc-tpl="208" style="max-height: 0px; overflow: hidden; transition: max-height 0.25s;">
+              <div data-dc-tpl="209" style="padding: 0px 20px 18px; font-size: 14.5px; line-height: 1.65; color: var(--muted);"><span class="sc-interp">Ez a méretétől, a helyszíni adottságoktól és a választott gépészettől függ — a pontos ütemezést a helyszíni felmérés után adjuk meg.</span></div>
             </div>
           </div>
         
-          <div data-dc-tpl="199" style="border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface);">
-            <button data-dc-tpl="200" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; text-align: left; font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-weight: 600; font-size: 15px; color: var(--ink); cursor: pointer;">
+          <div data-dc-tpl="205" style="border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface);">
+            <button data-dc-tpl="206" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; text-align: left; font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-weight: 600; font-size: 15px; color: var(--ink); cursor: pointer;">
               <span class="sc-interp">Csak új építésnél segítenek, vagy felújításnál is?</span>
-              <span data-dc-tpl="201" style="flex-shrink: 0; transform: rotate(0deg); transition: transform 0.2s; color: var(--accent);">⌄</span>
+              <span data-dc-tpl="207" style="flex-shrink: 0; transform: rotate(0deg); transition: transform 0.2s; color: var(--accent);">⌄</span>
             </button>
-            <div data-dc-tpl="202" style="max-height: 0px; overflow: hidden; transition: max-height 0.25s;">
-              <div data-dc-tpl="203" style="padding: 0px 20px 18px; font-size: 14.5px; line-height: 1.65; color: var(--muted);"><span class="sc-interp">Mindkettőben. Új építésnél a teljes gépészeti tervezéstől kezdjük, felújításnál a meglévő rendszer felmérésével és a hibás elemek cseréjével.</span></div>
+            <div data-dc-tpl="208" style="max-height: 0px; overflow: hidden; transition: max-height 0.25s;">
+              <div data-dc-tpl="209" style="padding: 0px 20px 18px; font-size: 14.5px; line-height: 1.65; color: var(--muted);"><span class="sc-interp">Mindkettőben. Új építésnél a teljes gépészeti tervezéstől kezdjük, felújításnál a meglévő rendszer felmérésével és a hibás elemek cseréjével.</span></div>
             </div>
           </div>
         
-          <div data-dc-tpl="199" style="border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface);">
-            <button data-dc-tpl="200" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; text-align: left; font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-weight: 600; font-size: 15px; color: var(--ink); cursor: pointer;">
+          <div data-dc-tpl="205" style="border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface);">
+            <button data-dc-tpl="206" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; text-align: left; font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-weight: 600; font-size: 15px; color: var(--ink); cursor: pointer;">
               <span class="sc-interp">Mennyi garanciát vállalnak a gépészetre?</span>
-              <span data-dc-tpl="201" style="flex-shrink: 0; transform: rotate(0deg); transition: transform 0.2s; color: var(--accent);">⌄</span>
+              <span data-dc-tpl="207" style="flex-shrink: 0; transform: rotate(0deg); transition: transform 0.2s; color: var(--accent);">⌄</span>
             </button>
-            <div data-dc-tpl="202" style="max-height: 0px; overflow: hidden; transition: max-height 0.25s;">
-              <div data-dc-tpl="203" style="padding: 0px 20px 18px; font-size: 14.5px; line-height: 1.65; color: var(--muted);"><span class="sc-interp">A vállalt garancia a beépített elemektől és a kivitelezés körétől függ — ezt írásban, a szerződésben rögzítjük minden projektnél.</span></div>
+            <div data-dc-tpl="208" style="max-height: 0px; overflow: hidden; transition: max-height 0.25s;">
+              <div data-dc-tpl="209" style="padding: 0px 20px 18px; font-size: 14.5px; line-height: 1.65; color: var(--muted);"><span class="sc-interp">A vállalt garancia a beépített elemektől és a kivitelezés körétől függ — ezt írásban, a szerződésben rögzítjük minden projektnél.</span></div>
             </div>
           </div>
         
-          <div data-dc-tpl="199" style="border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface);">
-            <button data-dc-tpl="200" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; text-align: left; font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-weight: 600; font-size: 15px; color: var(--ink); cursor: pointer;">
+          <div data-dc-tpl="205" style="border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface);">
+            <button data-dc-tpl="206" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; text-align: left; font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-weight: 600; font-size: 15px; color: var(--ink); cursor: pointer;">
               <span class="sc-interp">Mennyibe kerül egy medence gépészete?</span>
-              <span data-dc-tpl="201" style="flex-shrink: 0; transform: rotate(0deg); transition: transform 0.2s; color: var(--accent);">⌄</span>
+              <span data-dc-tpl="207" style="flex-shrink: 0; transform: rotate(0deg); transition: transform 0.2s; color: var(--accent);">⌄</span>
             </button>
-            <div data-dc-tpl="202" style="max-height: 0px; overflow: hidden; transition: max-height 0.25s;">
-              <div data-dc-tpl="203" style="padding: 0px 20px 18px; font-size: 14.5px; line-height: 1.65; color: var(--muted);"><span class="sc-interp">Az ár a medence méretétől, a vízkezelés módjától és a választott extráktól függ. Az oldalon lévő konfigurátorral néhány lépésben tájékozódó sávot kaphat, a pontos árat helyszíni felmérés után adjuk meg.</span></div>
+            <div data-dc-tpl="208" style="max-height: 0px; overflow: hidden; transition: max-height 0.25s;">
+              <div data-dc-tpl="209" style="padding: 0px 20px 18px; font-size: 14.5px; line-height: 1.65; color: var(--muted);"><span class="sc-interp">Az ár a medence méretétől, a vízkezelés módjától és a választott extráktól függ. Az oldalon lévő konfigurátorral néhány lépésben tájékozódó sávot kaphat, a pontos árat helyszíni felmérés után adjuk meg.</span></div>
             </div>
           </div>
         
-          <div data-dc-tpl="199" style="border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface);">
-            <button data-dc-tpl="200" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; text-align: left; font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-weight: 600; font-size: 15px; color: var(--ink); cursor: pointer;">
+          <div data-dc-tpl="205" style="border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface);">
+            <button data-dc-tpl="206" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; text-align: left; font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-weight: 600; font-size: 15px; color: var(--ink); cursor: pointer;">
               <span class="sc-interp">Mely településeken vállalnak munkát?</span>
-              <span data-dc-tpl="201" style="flex-shrink: 0; transform: rotate(0deg); transition: transform 0.2s; color: var(--accent);">⌄</span>
+              <span data-dc-tpl="207" style="flex-shrink: 0; transform: rotate(0deg); transition: transform 0.2s; color: var(--accent);">⌄</span>
             </button>
-            <div data-dc-tpl="202" style="max-height: 0px; overflow: hidden; transition: max-height 0.25s;">
-              <div data-dc-tpl="203" style="padding: 0px 20px 18px; font-size: 14.5px; line-height: 1.65; color: var(--muted);"><span class="sc-interp">Baja központtal körülbelül 100 km-es körzetben dolgozunk — többek között Mohács, Kalocsa, Szekszárd, Paks, Kiskunhalas, Kecskemét, Szeged és Pécs környékén. Ha nem biztos benne, hogy az Ön települése beleesik, kérdezzen bátran.</span></div>
+            <div data-dc-tpl="208" style="max-height: 0px; overflow: hidden; transition: max-height 0.25s;">
+              <div data-dc-tpl="209" style="padding: 0px 20px 18px; font-size: 14.5px; line-height: 1.65; color: var(--muted);"><span class="sc-interp">Baja központtal körülbelül 100 km-es körzetben dolgozunk — többek között Mohács, Kalocsa, Szekszárd, Paks, Kiskunhalas, Kecskemét, Szeged és Pécs környékén. Ha nem biztos benne, hogy az Ön települése beleesik, kérdezzen bátran.</span></div>
             </div>
           </div>
         
       </div>
     </section>
 
-    <section data-dc-tpl="204" id="terulet" style="position: relative; margin: 70px -24px; padding: 90px 24px 100px; overflow: hidden;">
-      <div data-dc-tpl="205" style="position: relative; max-width: 1112px; margin: 0px auto;">
-        <div data-dc-tpl="206" style="display: flex; align-items: center; gap: 8px; font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px;">
-          <span data-dc-tpl="207" style="color: var(--accent);">07</span> — Kiszállási terület és kapcsolat
+    <section data-dc-tpl="210" id="terulet" style="position: relative; margin: 70px -24px; padding: 90px 24px 100px; overflow: hidden;">
+      <div data-dc-tpl="211" style="position: relative; max-width: 1112px; margin: 0px auto;">
+        <div data-dc-tpl="212" style="display: flex; align-items: center; gap: 8px; font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px;">
+          <span data-dc-tpl="213" style="color: var(--accent);">07</span> — Kiszállási terület és kapcsolat
         </div>
-        <h2 data-dc-tpl="208" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 2.6rem); letter-spacing: -0.01em; margin: 0px 0px 16px; max-width: 640px;">Baja körül 100 kilométeres körben</h2>
-        <p data-dc-tpl="209" style="font-size: 15.5px; line-height: 1.65; color: var(--muted); margin: 0px 0px 44px; max-width: 640px;">Pécstől Szegedig és Kecskemétig dolgozunk, hogy a felmérés, a kivitelezés és az utókövetés is valóban személyes tudjon maradni.</p>
+        <h2 data-dc-tpl="214" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 2.6rem); letter-spacing: -0.01em; margin: 0px 0px 16px; max-width: 640px;">Baja körül 100 kilométeres körben</h2>
+        <p data-dc-tpl="215" style="font-size: 15.5px; line-height: 1.65; color: var(--muted); margin: 0px 0px 44px; max-width: 640px;">Pécstől Szegedig és Kecskemétig dolgozunk, hogy a felmérés, a kivitelezés és az utókövetés is valóban személyes tudjon maradni.</p>
 
-        <div data-dc-tpl="210" style="display: grid; grid-template-columns: minmax(0px, 1fr) minmax(280px, 440px); gap: 28px; align-items: stretch;">
-          <div data-dc-tpl="211" style="background: var(--surface); border-radius: 24px; border: 1px solid rgba(91, 156, 255, 0.3); box-shadow: rgba(0, 0, 0, 0.5) 0px 30px 70px, rgba(91, 156, 255, 0.1) 0px 0px 50px; padding: 40px; display: flex; flex-direction: column;">
-            <div data-dc-tpl="212" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 6px;">Írjon nekünk</div>
-            <div data-dc-tpl="213" style="font-size: 13.5px; color: var(--muted); margin-bottom: 26px;">Néhány sorban vázolja a projektet — visszajelzünk, mielőtt időpontot egyeztetnénk.</div>
+        <div data-dc-tpl="216" class="contact-grid">
+          <div data-dc-tpl="217" style="background: var(--surface); border-radius: 24px; border: 1px solid rgba(91, 156, 255, 0.3); box-shadow: rgba(0, 0, 0, 0.5) 0px 30px 70px, rgba(91, 156, 255, 0.1) 0px 0px 50px; padding: clamp(24px, 6vw, 40px); display: flex; flex-direction: column;">
+            <div data-dc-tpl="218" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 6px;">Írjon nekünk</div>
+            <div data-dc-tpl="219" style="font-size: 13.5px; color: var(--muted); margin-bottom: 26px;">Néhány sorban vázolja a projektet — visszajelzünk, mielőtt időpontot egyeztetnénk.</div>
             
-              <div data-dc-tpl="215" style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px; flex: 1 1 0%;">
-                <input data-dc-tpl="216" placeholder="Név" class="scp6" value="" style="background: rgba(245, 245, 242, 0.04); border: 1.5px solid var(--border); border-radius: 12px; padding: 15px 18px; color: var(--ink); font-size: 14.5px; font-family: &quot;IBM Plex Sans&quot;, sans-serif; outline: none; transition: border-color 0.15s;">
-                <input data-dc-tpl="217" placeholder="E-mail" class="scp6" value="" style="background: rgba(245, 245, 242, 0.04); border: 1.5px solid var(--border); border-radius: 12px; padding: 15px 18px; color: var(--ink); font-size: 14.5px; font-family: &quot;IBM Plex Sans&quot;, sans-serif; outline: none; transition: border-color 0.15s;">
-                <textarea data-dc-tpl="218" placeholder="Üzenet" rows="4" class="scp6" style="background: rgba(245, 245, 242, 0.04); border: 1.5px solid var(--border); border-radius: 12px; padding: 15px 18px; color: var(--ink); font-size: 14.5px; font-family: &quot;IBM Plex Sans&quot;, sans-serif; outline: none; transition: border-color 0.15s; resize: none; flex: 1 1 0%;"></textarea>
+              <div data-dc-tpl="221" style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px; flex: 1 1 0%;">
+                <input data-dc-tpl="222" class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" value="">
+                <input data-dc-tpl="223" name="name" aria-label="Név" autocomplete="name" maxlength="100" placeholder="Név" class="scp6" value="" style="background: rgba(245, 245, 242, 0.04); border: 1.5px solid var(--border); border-radius: 12px; padding: 15px 18px; color: var(--ink); font-size: 14.5px; font-family: &quot;IBM Plex Sans&quot;, sans-serif; outline: none; transition: border-color 0.15s;">
+                <input data-dc-tpl="224" type="email" name="email" aria-label="E-mail" autocomplete="email" maxlength="150" placeholder="E-mail" class="scp6" value="" style="background: rgba(245, 245, 242, 0.04); border: 1.5px solid var(--border); border-radius: 12px; padding: 15px 18px; color: var(--ink); font-size: 14.5px; font-family: &quot;IBM Plex Sans&quot;, sans-serif; outline: none; transition: border-color 0.15s;">
+                <textarea data-dc-tpl="225" aria-label="Üzenet" maxlength="3000" placeholder="Üzenet" rows="4" class="scp6" style="background: rgba(245, 245, 242, 0.04); border: 1.5px solid var(--border); border-radius: 12px; padding: 15px 18px; color: var(--ink); font-size: 14.5px; font-family: &quot;IBM Plex Sans&quot;, sans-serif; outline: none; transition: border-color 0.15s; resize: none; flex: 1 1 0%;"></textarea>
               </div>
               
-              <button data-dc-tpl="221" class="scpa" style="width: 100%; background: var(--accent); color: rgb(11, 11, 12); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; font-weight: 700; font-size: 15px; padding: 15px 22px; border-radius: 999px; cursor: pointer; box-shadow: rgba(91, 156, 255, 0.3) 0px 0px 30px;"><span class="sc-interp">Elküldöm</span></button>
+              <button data-dc-tpl="228" class="scpa" style="width: 100%; background: var(--accent); color: rgb(11, 11, 12); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; font-weight: 700; font-size: 15px; padding: 15px 22px; border-radius: 999px; cursor: pointer; box-shadow: rgba(91, 156, 255, 0.3) 0px 0px 30px;"><span class="sc-interp">Elküldöm</span></button>
             
             
           </div>
 
-          <div data-dc-tpl="228" style="background: var(--surface); border-radius: 24px; border: 1px solid var(--border); padding: 20px; display: flex; flex-direction: column; gap: 18px;">
-            <svg data-dc-tpl="229" viewBox="0 0 400 300" style="width: 100%; height: auto;">
-              <circle data-dc-tpl="230" cx="200" cy="150" r="135" fill="rgba(91,156,255,0.04)" stroke="rgba(91,156,255,0.3)" stroke-width="1.2" stroke-dasharray="4 5"></circle>
-              <circle data-dc-tpl="231" cx="200" cy="150" r="68" fill="rgba(91,156,255,0.05)" stroke="rgba(91,156,255,0.3)" stroke-width="1.2" stroke-dasharray="4 5"></circle>
-              <circle data-dc-tpl="232" cx="200" cy="150" r="34" fill="rgba(91,156,255,0.08)" stroke="rgba(91,156,255,0.4)" stroke-width="1.2"></circle>
-              <circle data-dc-tpl="233" cx="200" cy="150" r="34" fill="none" stroke="#5B9CFF" stroke-width="1.5" vector-effect="non-scaling-stroke" style="transform-box: fill-box; transform-origin: center center; animation: 4.2s ease-out 0s infinite normal none running rippleOut;"></circle>
-              <circle data-dc-tpl="234" cx="200" cy="150" r="34" fill="none" stroke="#5B9CFF" stroke-width="1.5" vector-effect="non-scaling-stroke" style="transform-box: fill-box; transform-origin: center center; animation: 4.2s ease-out 2.1s infinite normal none running rippleOut;"></circle>
-              <text data-dc-tpl="235" x="204" y="280" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5B9CFF">100 km</text>
-              <text data-dc-tpl="236" x="204" y="224" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5B9CFF">50 km</text>
-              <text data-dc-tpl="237" x="204" y="190" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5B9CFF">25 km</text>
-              <circle data-dc-tpl="238" cx="124" cy="166" r="2.5" fill="#A6A6A0"></circle>
-              <text data-dc-tpl="239" x="124" y="158" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#A6A6A0">Pécs</text>
-              <circle data-dc-tpl="240" cx="172" cy="178" r="2.5" fill="#A6A6A0"></circle>
-              <text data-dc-tpl="241" x="172" y="192" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#A6A6A0">Mohács</text>
-              <circle data-dc-tpl="242" cx="200" cy="97" r="2.5" fill="#A6A6A0"></circle>
-              <text data-dc-tpl="243" x="203" y="111" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#A6A6A0">Kalocsa</text>
-              <circle data-dc-tpl="244" cx="239" cy="159" r="2.5" fill="#A6A6A0"></circle>
-              <text data-dc-tpl="245" x="239" y="173" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#A6A6A0">Bácsalmás</text>
-              <circle data-dc-tpl="246" cx="255" cy="112" r="2.5" fill="#A6A6A0"></circle>
-              <text data-dc-tpl="247" x="255" y="126" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#A6A6A0">Kiskunhalas</text>
-              <circle data-dc-tpl="248" cx="277" cy="41" r="2.5" fill="#A6A6A0"></circle>
-              <text data-dc-tpl="249" x="277" y="33" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#A6A6A0">Kecskemét</text>
-              <circle data-dc-tpl="250" cx="324" cy="139" r="2.5" fill="#A6A6A0"></circle>
-              <text data-dc-tpl="251" x="324" y="131" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#A6A6A0">Szeged</text>
-              <circle data-dc-tpl="252" cx="174" cy="125" r="2.5" fill="#A6A6A0"></circle>
-              <text data-dc-tpl="253" x="168" y="128" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#A6A6A0">Szekszárd</text>
-              <circle data-dc-tpl="254" cx="190" cy="84" r="2.5" fill="#A6A6A0"></circle>
-              <text data-dc-tpl="255" x="185" y="87" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#A6A6A0">Paks</text>
-              <circle data-dc-tpl="256" cx="246" cy="90" r="2.5" fill="#A6A6A0"></circle>
-              <text data-dc-tpl="257" x="246" y="82" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#A6A6A0">Soltvadkert</text>
-              <circle data-dc-tpl="258" cx="197" cy="57" r="2.5" fill="#A6A6A0"></circle>
-              <text data-dc-tpl="259" x="197" y="49" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#A6A6A0">Dunaföldvár</text>
-              <circle data-dc-tpl="260" cx="200" cy="150" r="5" fill="#5B9CFF" style="animation: 1.8s ease-in-out 0s infinite normal none running pulseDot;"></circle>
-              <text data-dc-tpl="261" x="200" y="144" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="13" fill="var(--ink)">Baja</text>
+          <div data-dc-tpl="235" style="background: var(--surface); border-radius: 24px; border: 1px solid var(--border); padding: 20px; display: flex; flex-direction: column; gap: 18px;">
+            <svg data-dc-tpl="236" viewBox="0 0 400 300" style="width: 100%; height: auto;">
+              <circle data-dc-tpl="237" cx="200" cy="150" r="135" fill="rgba(91,156,255,0.04)" stroke="rgba(91,156,255,0.3)" stroke-width="1.2" stroke-dasharray="4 5"></circle>
+              <circle data-dc-tpl="238" cx="200" cy="150" r="68" fill="rgba(91,156,255,0.05)" stroke="rgba(91,156,255,0.3)" stroke-width="1.2" stroke-dasharray="4 5"></circle>
+              <circle data-dc-tpl="239" cx="200" cy="150" r="34" fill="rgba(91,156,255,0.08)" stroke="rgba(91,156,255,0.4)" stroke-width="1.2"></circle>
+              <circle data-dc-tpl="240" cx="200" cy="150" r="34" fill="none" stroke="#5B9CFF" stroke-width="1.5" vector-effect="non-scaling-stroke" style="transform-box: fill-box; transform-origin: center center; animation: 4.2s ease-out 0s infinite normal none running rippleOut;"></circle>
+              <circle data-dc-tpl="241" cx="200" cy="150" r="34" fill="none" stroke="#5B9CFF" stroke-width="1.5" vector-effect="non-scaling-stroke" style="transform-box: fill-box; transform-origin: center center; animation: 4.2s ease-out 2.1s infinite normal none running rippleOut;"></circle>
+              <text data-dc-tpl="242" x="204" y="280" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5B9CFF">100 km</text>
+              <text data-dc-tpl="243" x="204" y="224" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5B9CFF">50 km</text>
+              <text data-dc-tpl="244" x="204" y="190" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5B9CFF">25 km</text>
+              <circle data-dc-tpl="245" cx="124" cy="166" r="2.5" fill="#A6A6A0"></circle>
+              <text data-dc-tpl="246" x="124" y="158" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#A6A6A0">Pécs</text>
+              <circle data-dc-tpl="247" cx="172" cy="178" r="2.5" fill="#A6A6A0"></circle>
+              <text data-dc-tpl="248" x="172" y="192" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#A6A6A0">Mohács</text>
+              <circle data-dc-tpl="249" cx="200" cy="97" r="2.5" fill="#A6A6A0"></circle>
+              <text data-dc-tpl="250" x="203" y="111" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#A6A6A0">Kalocsa</text>
+              <circle data-dc-tpl="251" cx="239" cy="159" r="2.5" fill="#A6A6A0"></circle>
+              <text data-dc-tpl="252" x="239" y="173" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#A6A6A0">Bácsalmás</text>
+              <circle data-dc-tpl="253" cx="255" cy="112" r="2.5" fill="#A6A6A0"></circle>
+              <text data-dc-tpl="254" x="255" y="126" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#A6A6A0">Kiskunhalas</text>
+              <circle data-dc-tpl="255" cx="277" cy="41" r="2.5" fill="#A6A6A0"></circle>
+              <text data-dc-tpl="256" x="277" y="33" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#A6A6A0">Kecskemét</text>
+              <circle data-dc-tpl="257" cx="324" cy="139" r="2.5" fill="#A6A6A0"></circle>
+              <text data-dc-tpl="258" x="324" y="131" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#A6A6A0">Szeged</text>
+              <circle data-dc-tpl="259" cx="174" cy="125" r="2.5" fill="#A6A6A0"></circle>
+              <text data-dc-tpl="260" x="168" y="128" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#A6A6A0">Szekszárd</text>
+              <circle data-dc-tpl="261" cx="190" cy="84" r="2.5" fill="#A6A6A0"></circle>
+              <text data-dc-tpl="262" x="185" y="87" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#A6A6A0">Paks</text>
+              <circle data-dc-tpl="263" cx="246" cy="90" r="2.5" fill="#A6A6A0"></circle>
+              <text data-dc-tpl="264" x="246" y="82" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#A6A6A0">Soltvadkert</text>
+              <circle data-dc-tpl="265" cx="197" cy="57" r="2.5" fill="#A6A6A0"></circle>
+              <text data-dc-tpl="266" x="197" y="49" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#A6A6A0">Dunaföldvár</text>
+              <circle data-dc-tpl="267" cx="200" cy="150" r="5" fill="#5B9CFF" style="animation: 1.8s ease-in-out 0s infinite normal none running pulseDot;"></circle>
+              <text data-dc-tpl="268" x="200" y="144" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="13" fill="var(--ink)">Baja</text>
             </svg>
-            <div data-dc-tpl="262" style="height: 1px; background: var(--border);"></div>
-            <div data-dc-tpl="263" style="display: flex; flex-direction: column; gap: 4px; padding: 0px 4px 4px;">
-              <div data-dc-tpl="264" style="display: flex; align-items: center; gap: 12px; padding: 10px 0px;">
-                <span data-dc-tpl="265" style="width: 34px; height: 34px; border-radius: 50%; background: rgba(91, 156, 255, 0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                  <svg data-dc-tpl="266" width="16" height="16" viewBox="0 0 24 24" fill="none"><path data-dc-tpl="267" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="#5B9CFF" stroke-width="1.6"></path></svg>
+            <div data-dc-tpl="269" style="height: 1px; background: var(--border);"></div>
+            <div data-dc-tpl="270" style="display: flex; flex-direction: column; gap: 4px; padding: 0px 4px 4px;">
+              <div data-dc-tpl="271" style="display: flex; align-items: center; gap: 12px; padding: 10px 0px;">
+                <span data-dc-tpl="272" style="width: 34px; height: 34px; border-radius: 50%; background: rgba(91, 156, 255, 0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  <svg data-dc-tpl="273" width="16" height="16" viewBox="0 0 24 24" fill="none"><path data-dc-tpl="274" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="#5B9CFF" stroke-width="1.6"></path></svg>
                 </span>
-                <span data-dc-tpl="268" style="font-size: 14px; color: var(--ink);">+36 30 844 2694</span>
+                <a data-dc-tpl="275" href="tel:+36308442694" class="scp0" style="font-size: 14px; color: var(--ink); text-decoration: none;">+36 30 844 2694</a>
               </div>
-              <div data-dc-tpl="269" style="display: flex; align-items: center; gap: 12px; padding: 10px 0px;">
-                <span data-dc-tpl="270" style="width: 34px; height: 34px; border-radius: 50%; background: rgba(91, 156, 255, 0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                  <svg data-dc-tpl="271" width="16" height="16" viewBox="0 0 24 24" fill="none"><path data-dc-tpl="272" d="M4 4h16v16H4z" stroke="#5B9CFF" stroke-width="1.6"></path><path data-dc-tpl="273" d="M4 6l8 7 8-7" stroke="#5B9CFF" stroke-width="1.6"></path></svg>
+              <div data-dc-tpl="276" style="display: flex; align-items: center; gap: 12px; padding: 10px 0px;">
+                <span data-dc-tpl="277" style="width: 34px; height: 34px; border-radius: 50%; background: rgba(91, 156, 255, 0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  <svg data-dc-tpl="278" width="16" height="16" viewBox="0 0 24 24" fill="none"><path data-dc-tpl="279" d="M4 4h16v16H4z" stroke="#5B9CFF" stroke-width="1.6"></path><path data-dc-tpl="280" d="M4 6l8 7 8-7" stroke="#5B9CFF" stroke-width="1.6"></path></svg>
                 </span>
-                <span data-dc-tpl="274" style="font-size: 14px; color: var(--ink);">illaitalia2021@gmail.com</span>
+                <a data-dc-tpl="281" href="mailto:illaitalia2021@gmail.com" class="scp0" style="font-size: 14px; color: var(--ink); text-decoration: none;">illaitalia2021@gmail.com</a>
               </div>
             </div>
           </div>
@@ -966,53 +985,53 @@ html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}
 
   </main>
 
-  <footer data-dc-tpl="275" id="footer" style="position: relative; margin-top: 40px; background: var(--surface); border-top: 1px solid var(--border); overflow: hidden;">
-    <svg data-dc-tpl="276" viewBox="0 0 1200 24" preserveAspectRatio="none" style="position: absolute; top: 0px; left: 0px; width: 100%; height: 24px; opacity: 0.5;">
-      <path data-dc-tpl="277" d="M0 12 C100 0 200 24 300 12 S500 0 600 12 S800 24 900 12 S1100 0 1200 12" fill="none" stroke="#5B9CFF" stroke-width="1.5" stroke-dasharray="6 7" style="animation: 2.4s linear 0s infinite normal none running flowDash;"></path>
+  <footer data-dc-tpl="282" id="footer" style="position: relative; margin-top: 40px; background: var(--surface); border-top: 1px solid var(--border); overflow: hidden;">
+    <svg data-dc-tpl="283" viewBox="0 0 1200 24" preserveAspectRatio="none" style="position: absolute; top: 0px; left: 0px; width: 100%; height: 24px; opacity: 0.5;">
+      <path data-dc-tpl="284" d="M0 12 C100 0 200 24 300 12 S500 0 600 12 S800 24 900 12 S1100 0 1200 12" fill="none" stroke="#5B9CFF" stroke-width="1.5" stroke-dasharray="6 7" style="animation: 2.4s linear 0s infinite normal none running flowDash;"></path>
     </svg>
-    <svg data-dc-tpl="278" viewBox="0 0 400 400" style="position: absolute; right: -120px; top: -60px; width: 460px; height: 460px; opacity: 0.35; pointer-events: none;">
-      <circle data-dc-tpl="279" cx="200" cy="200" r="60" fill="none" stroke="rgba(91,156,255,0.3)" stroke-width="1.2"></circle>
-      <circle data-dc-tpl="280" cx="200" cy="200" r="120" fill="none" stroke="rgba(91,156,255,0.22)" stroke-width="1.2" stroke-dasharray="4 5"></circle>
-      <circle data-dc-tpl="281" cx="200" cy="200" r="185" fill="none" stroke="rgba(91,156,255,0.14)" stroke-width="1.2" stroke-dasharray="4 5"></circle>
+    <svg data-dc-tpl="285" viewBox="0 0 400 400" style="position: absolute; right: -120px; top: -60px; width: 460px; height: 460px; opacity: 0.35; pointer-events: none;">
+      <circle data-dc-tpl="286" cx="200" cy="200" r="60" fill="none" stroke="rgba(91,156,255,0.3)" stroke-width="1.2"></circle>
+      <circle data-dc-tpl="287" cx="200" cy="200" r="120" fill="none" stroke="rgba(91,156,255,0.22)" stroke-width="1.2" stroke-dasharray="4 5"></circle>
+      <circle data-dc-tpl="288" cx="200" cy="200" r="185" fill="none" stroke="rgba(91,156,255,0.14)" stroke-width="1.2" stroke-dasharray="4 5"></circle>
     </svg>
 
-    <div data-dc-tpl="282" style="position: relative; max-width: 1160px; margin: 0px auto; padding: 72px 24px 0px;">
-      <div data-dc-tpl="283" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px; padding-bottom: 56px; border-bottom: 1px solid var(--border);">
-        <div data-dc-tpl="284" style="max-width: 620px;">
-          <div data-dc-tpl="285" style="font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 11.5px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px;"><span data-dc-tpl="286" style="color: var(--accent);">08</span> — Kezdjük el</div>
-          <div data-dc-tpl="287" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.08; letter-spacing: -0.01em;">A jó medence a felszín alatt dől el.</div>
+    <div data-dc-tpl="289" style="position: relative; max-width: 1160px; margin: 0px auto; padding: 72px 24px 0px;">
+      <div data-dc-tpl="290" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px; padding-bottom: 56px; border-bottom: 1px solid var(--border);">
+        <div data-dc-tpl="291" style="max-width: 620px;">
+          <div data-dc-tpl="292" style="font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 11.5px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px;"><span data-dc-tpl="293" style="color: var(--accent);">08</span> — Kezdjük el</div>
+          <div data-dc-tpl="294" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.08; letter-spacing: -0.01em;">A jó medence a felszín alatt dől el.</div>
         </div>
-        <a data-dc-tpl="288" href="#configurator" class="scpa" style="background: var(--accent); color: rgb(11, 11, 12); text-decoration: none; font-weight: 700; font-size: 15px; padding: 15px 28px; border-radius: 999px; box-shadow: rgba(91, 156, 255, 0.3) 0px 0px 30px; white-space: nowrap;">Ajánlatot kérek →</a>
+        <a data-dc-tpl="295" href="#configurator" class="scpa" style="background: var(--accent); color: rgb(11, 11, 12); text-decoration: none; font-weight: 700; font-size: 15px; padding: 15px 28px; border-radius: 999px; box-shadow: rgba(91, 156, 255, 0.3) 0px 0px 30px; white-space: nowrap;">Ajánlatot kérek →</a>
       </div>
 
-      <div data-dc-tpl="289" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 40px 32px; padding: 52px 0px;">
-        <div data-dc-tpl="290">
-          <img data-dc-tpl="291" src="assets/media/aquailla-lockup-negativ.svg" alt="Aqua Illa" style="height: 30px; width: auto; display: block; margin-bottom: 18px;">
-          <div data-dc-tpl="292" style="font-size: 14px; line-height: 1.65; color: var(--muted); max-width: 280px;">Medencegépészet és kivitelezés Baján és 100 km-es környékén — felméréstől az átadásig.</div>
+      <div data-dc-tpl="296" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 40px 32px; padding: 52px 0px;">
+        <div data-dc-tpl="297">
+          <img data-dc-tpl="298" src="assets/media/aquailla-lockup-negativ.svg" alt="Aqua Illa" style="height: 30px; width: auto; display: block; margin-bottom: 18px;">
+          <div data-dc-tpl="299" style="font-size: 14px; line-height: 1.65; color: var(--muted); max-width: 280px;">Medencegépészet és kivitelezés Baján és 100 km-es környékén — felméréstől az átadásig.</div>
         </div>
-        <div data-dc-tpl="293">
-          <div data-dc-tpl="294" style="font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 11.5px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px;">Az oldalon</div>
-          <div data-dc-tpl="295" style="display: flex; flex-direction: column; gap: 12px;">
-            <a data-dc-tpl="296" href="#why" class="scp0" style="color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.4;">Miért a gépészet</a>
-            <a data-dc-tpl="297" href="#folyamat" class="scp0" style="color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.4;">Folyamat</a>
-            <a data-dc-tpl="298" href="#referenciak" class="scp0" style="color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.4;">Referenciák</a>
-            <a data-dc-tpl="299" href="#configurator" class="scp0" style="color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.4;">Gépészeti konfigurátor</a>
-            <a data-dc-tpl="300" href="#faq" class="scp0" style="color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.4;">Gyakori kérdések</a>
+        <div data-dc-tpl="300">
+          <div data-dc-tpl="301" style="font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 11.5px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px;">Az oldalon</div>
+          <div data-dc-tpl="302" style="display: flex; flex-direction: column; gap: 12px;">
+            <a data-dc-tpl="303" href="#why" class="scp0" style="color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.4;">Miért a gépészet</a>
+            <a data-dc-tpl="304" href="#folyamat" class="scp0" style="color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.4;">Folyamat</a>
+            <a data-dc-tpl="305" href="#referenciak" class="scp0" style="color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.4;">Referenciák</a>
+            <a data-dc-tpl="306" href="#configurator" class="scp0" style="color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.4;">Gépészeti konfigurátor</a>
+            <a data-dc-tpl="307" href="#faq" class="scp0" style="color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.4;">Gyakori kérdések</a>
           </div>
         </div>
-        <div data-dc-tpl="301">
-          <div data-dc-tpl="302" style="font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 11.5px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px;">Kapcsolat</div>
-          <div data-dc-tpl="303" style="display: flex; flex-direction: column; gap: 14px;">
-            <div data-dc-tpl="304" style="display: flex; align-items: center; gap: 12px;"><span data-dc-tpl="305" style="width: 34px; height: 34px; border-radius: 50%; background: rgba(91, 156, 255, 0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><svg data-dc-tpl="306" width="16" height="16" viewBox="0 0 24 24" fill="none"><path data-dc-tpl="307" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="#5B9CFF" stroke-width="1.6"></path></svg></span><a data-dc-tpl="308" href="tel:+36308442694" class="scp0" style="color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.4;">+36 30 844 2694</a></div>
-            <div data-dc-tpl="309" style="display: flex; align-items: center; gap: 12px;"><span data-dc-tpl="310" style="width: 34px; height: 34px; border-radius: 50%; background: rgba(91, 156, 255, 0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><svg data-dc-tpl="311" width="16" height="16" viewBox="0 0 24 24" fill="none"><path data-dc-tpl="312" d="M4 4h16v16H4z" stroke="#5B9CFF" stroke-width="1.6"></path><path data-dc-tpl="313" d="M4 6l8 7 8-7" stroke="#5B9CFF" stroke-width="1.6"></path></svg></span><a data-dc-tpl="314" href="mailto:illaitalia2021@gmail.com" class="scp0" style="color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.4;">illaitalia2021@gmail.com</a></div>
-            <div data-dc-tpl="315" style="display: flex; align-items: center; gap: 12px;"><span data-dc-tpl="316" style="width: 34px; height: 34px; border-radius: 50%; background: rgba(91, 156, 255, 0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><svg data-dc-tpl="317" width="16" height="16" viewBox="0 0 24 24" fill="none"><path data-dc-tpl="318" d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" stroke="#5B9CFF" stroke-width="1.6"></path><circle data-dc-tpl="319" cx="12" cy="10" r="2.5" stroke="#5B9CFF" stroke-width="1.6"></circle></svg></span><span data-dc-tpl="320" style="font-size: 14px; color: var(--ink);">Baja és 100 km-es körzete</span></div>
+        <div data-dc-tpl="308">
+          <div data-dc-tpl="309" style="font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 11.5px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px;">Kapcsolat</div>
+          <div data-dc-tpl="310" style="display: flex; flex-direction: column; gap: 14px;">
+            <div data-dc-tpl="311" style="display: flex; align-items: center; gap: 12px;"><span data-dc-tpl="312" style="width: 34px; height: 34px; border-radius: 50%; background: rgba(91, 156, 255, 0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><svg data-dc-tpl="313" width="16" height="16" viewBox="0 0 24 24" fill="none"><path data-dc-tpl="314" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="#5B9CFF" stroke-width="1.6"></path></svg></span><a data-dc-tpl="315" href="tel:+36308442694" class="scp0" style="color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.4;">+36 30 844 2694</a></div>
+            <div data-dc-tpl="316" style="display: flex; align-items: center; gap: 12px;"><span data-dc-tpl="317" style="width: 34px; height: 34px; border-radius: 50%; background: rgba(91, 156, 255, 0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><svg data-dc-tpl="318" width="16" height="16" viewBox="0 0 24 24" fill="none"><path data-dc-tpl="319" d="M4 4h16v16H4z" stroke="#5B9CFF" stroke-width="1.6"></path><path data-dc-tpl="320" d="M4 6l8 7 8-7" stroke="#5B9CFF" stroke-width="1.6"></path></svg></span><a data-dc-tpl="321" href="mailto:illaitalia2021@gmail.com" class="scp0" style="color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.4;">illaitalia2021@gmail.com</a></div>
+            <div data-dc-tpl="322" style="display: flex; align-items: center; gap: 12px;"><span data-dc-tpl="323" style="width: 34px; height: 34px; border-radius: 50%; background: rgba(91, 156, 255, 0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><svg data-dc-tpl="324" width="16" height="16" viewBox="0 0 24 24" fill="none"><path data-dc-tpl="325" d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" stroke="#5B9CFF" stroke-width="1.6"></path><circle data-dc-tpl="326" cx="12" cy="10" r="2.5" stroke="#5B9CFF" stroke-width="1.6"></circle></svg></span><span data-dc-tpl="327" style="font-size: 14px; color: var(--ink);">Baja és 100 km-es körzete</span></div>
           </div>
         </div>
       </div>
 
-      <div data-dc-tpl="321" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 22px 0px 30px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted);">
-        <div data-dc-tpl="322">© Aqua Illa — Illa Italia Kft., Baja. Minden jog fenntartva.</div>
-        <a data-dc-tpl="323" href="#cover" class="scp0" style="font-family: &quot;IBM Plex Mono&quot;, monospace; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); text-decoration: none;">Vissza a tetejére ↑</a>
+      <div data-dc-tpl="328" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 22px 0px 30px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted);">
+        <div data-dc-tpl="329">© Aqua Illa — Illa Italia Kft., Baja. Minden jog fenntartva.</div>
+        <a data-dc-tpl="330" href="#cover" class="scp0" style="font-family: &quot;IBM Plex Mono&quot;, monospace; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); text-decoration: none;">Vissza a tetejére ↑</a>
       </div>
     </div>
   </footer></div></div></div><!--prerender:end-->
@@ -1424,6 +1443,17 @@ html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}
   @keyframes expandIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
   @keyframes rippleOut { from { transform: scale(1); opacity: 0.7; } to { transform: scale(4); opacity: 0; } }
   @keyframes successPop { 0% { transform: scale(0.4); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
+  .contact-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(280px, 440px); gap: 28px; align-items: stretch; }
+  .only-sm { display: none !important; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 760px) {
+    .contact-grid { grid-template-columns: minmax(0,1fr); }
+    .hide-sm { display: none !important; }
+    .only-sm { display: flex !important; }
+    input, textarea { font-size: 16px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </helmet>
 
@@ -1431,12 +1461,13 @@ html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}
 
   <header style="position: sticky; top: 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; padding: {{ headerPad }}; background: {{ headerBg }}; backdrop-filter: blur(10px); border-bottom: 1px solid {{ headerBorder }}; transition: all 0.3s ease;">
     <div style="display: flex; align-items: center;">
-      <img src="{{ logoLockup }}" alt="Aqua Illa" style="height: 27px; width: auto; display: block;">
+      <img sc-camel-src="{{ logoLockup }}" alt="Aqua Illa" style="height: 27px; width: auto; display: block;">
     </div>
-    <nav style="display: flex; align-items: center; gap: 26px; flex-wrap: wrap;">
-      <a href="#why" style="color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500;" style-hover="color:var(--accent)">Miért a gépészet</a>
-      <a href="#folyamat" style="color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500;" style-hover="color:var(--accent)">Folyamat</a>
+    <nav style="display: flex; align-items: center; gap: clamp(10px, 2.4vw, 26px);">
+      <a class="hide-sm" href="#why" style="color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500;" style-hover="color:var(--accent)">Miért a gépészet</a>
+      <a class="hide-sm" href="#folyamat" style="color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500;" style-hover="color:var(--accent)">Folyamat</a>
       <a href="#configurator" style="background: transparent; color: var(--accent); text-decoration: none; font-size: 13.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 10px 20px; border-radius: 999px; border: 1px solid var(--accent); white-space: nowrap;" style-hover="background:var(--accent);color:#0B0B0C">Ajánlatkérés</a>
+      <a class="only-sm" href="tel:+36308442694" aria-label="Hívás: +36 30 844 2694" style="width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--accent); align-items: center; justify-content: center; flex-shrink: 0;"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="#5B9CFF" stroke-width="1.6"></path></svg></a>
       <button sc-camel-on-click="{{ toggleTheme }}" aria-label="Téma váltása" style="width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: none; color: var(--ink); cursor: pointer; font-size: 15px; display: flex; align-items: center; justify-content: center;" style-hover="border-color:var(--accent);color:var(--accent)">{{ themeIcon }}</button>
     </nav>
   </header>
@@ -1452,14 +1483,14 @@ html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}
     </nav>
   </sc-if>
 
-  <section id="cover" style="position: relative; min-height: 92vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 60px 24px; background: #0B0B0C; overflow: hidden;">
-    <video aria-hidden="true" src="assets/media/cover.mp4" sc-camel-auto-play="{{ true }}" muted="{{ true }}" loop="{{ true }}" sc-camel-plays-inline="{{ true }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></video>
+  <section id="cover" style="position: relative; min-height: 92vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 60px 24px; background: linear-gradient(170deg, #1f7f9f, #2d9db0); overflow: hidden;">
+    <video id="cover-video" aria-hidden="true" preload="none" muted="{{ true }}" loop="{{ true }}" sc-camel-plays-inline="{{ true }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.8s ease;"></video>
     <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(11,26,46,0.6) 0%, rgba(18,48,72,0.5) 45%, rgba(14,61,58,0.6) 100%);"></div>
     <div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px;">
-      <img src="assets/media/aquailla-lockup-negativ.svg" alt="Aqua Illa" style="height: 52px; width: auto;">
+      <img sc-camel-src="assets/media/aquailla-lockup-negativ.svg" alt="Aqua Illa" style="height: 52px; width: auto;">
       <h1 style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 400; font-size: 12px; letter-spacing: 0.05em; color: #D8D8D2; text-transform: uppercase; text-align: center;">Medencegépészet és kivitelezés Baján és környékén</h1>
     </div>
-    <button sc-camel-on-click="{{ scrollToHero }}" style="position: relative; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(91,156,255,0.5); background: none; color: var(--accent); cursor: pointer; font-size: 16px; animation: bounce 2s ease-in-out infinite;" style-hover="border-color:var(--accent);background:rgba(91,156,255,0.1)">↓</button>
+    <button sc-camel-on-click="{{ scrollToHero }}" aria-label="Tovább a tartalomra" style="position: relative; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(91,156,255,0.5); background: none; color: var(--accent); cursor: pointer; font-size: 16px; animation: bounce 2s ease-in-out infinite;" style-hover="border-color:var(--accent);background:rgba(91,156,255,0.1)">↓</button>
   </section>
 
   
@@ -1499,15 +1530,15 @@ html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}
 
       <div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 24px;">
         <div style="flex: 0 0 auto; width: min(100%, 300px); aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; border: 1px solid var(--border); background: #0B0B0C; box-shadow: 0 24px 60px rgba(0,0,0,0.35);">
-          <video src="assets/media/munkafolyamat.mp4" poster="assets/media/munkafolyamat-poster.jpg" controls="{{ true }}" sc-camel-plays-inline="{{ true }}" preload="none" aria-label="Egy medence kivitelezése a medencetesttől a kész medencéig" style="width: 100%; height: 100%; display: block; object-fit: cover;"></video>
+          <video sc-camel-src="assets/media/munkafolyamat.mp4" sc-camel-poster="assets/media/munkafolyamat-poster.webp" controls="{{ true }}" sc-camel-plays-inline="{{ true }}" preload="none" aria-label="Egy medence kivitelezése a medencetesttől a kész medencéig" style="width: 100%; height: 100%; display: block; object-fit: cover;"></video>
         </div>
         <div id="process-tl" style="flex: 1 1 420px; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 34px; padding: 4px 0;">
           <div style="position: absolute; left: 22px; top: 27px; width: 2px; height: {{ tlSpanPx }}; background: var(--border); border-radius: 2px;"></div>
-          <div style="position: absolute; left: 21px; top: 27px; width: 4px; height: {{ tlFillPx }}; background: linear-gradient(180deg, #2b7bff, #5B9CFF); border-radius: 4px; box-shadow: 0 0 14px rgba(91,156,255,0.55); transition: height 0.12s linear;"></div>
-          <div style="position: absolute; left: 17px; top: {{ tlDropTop }}; width: 12px; height: 12px; border-radius: 50%; background: #5B9CFF; box-shadow: 0 0 0 5px rgba(91,156,255,0.18), 0 0 18px rgba(91,156,255,0.8); opacity: {{ tlDropOpacity }}; transition: top 0.12s linear, opacity 0.3s;"></div>
+          <div id="tl-water" style="position: absolute; left: 21px; top: 27px; width: 4px; height: {{ tlSpanPx }}; transform: scaleY(0); transform-origin: top; background: linear-gradient(180deg, #2b7bff, #5B9CFF); border-radius: 4px; box-shadow: 0 0 14px rgba(91,156,255,0.55); transition: transform 0.12s linear;"></div>
+          <div id="tl-drop" style="position: absolute; left: 17px; top: 21px; width: 12px; height: 12px; border-radius: 50%; background: #5B9CFF; box-shadow: 0 0 0 5px rgba(91,156,255,0.18), 0 0 18px rgba(91,156,255,0.8); opacity: 0; transition: transform 0.12s linear, opacity 0.3s;"></div>
           <sc-for list="{{ processSteps }}" as="step" hint-placeholder-count="4">
             <div style="position: relative; display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 24px; align-items: start; opacity: {{ step.op }}; transition: opacity 0.5s ease;">
-              <div data-tl-node="1" style="width: 46px; height: 46px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid {{ step.bc }}; background: {{ step.bg }}; color: {{ step.fg }}; box-shadow: {{ step.glow }}; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; transition: all 0.5s ease;"><img src="{{ step.icon }}" alt="" aria-hidden="true" style="width: 22px; height: 22px; display: block;"></div>
+              <div data-tl-node="1" style="width: 46px; height: 46px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid {{ step.bc }}; background: {{ step.bg }}; color: {{ step.fg }}; box-shadow: {{ step.glow }}; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; transition: all 0.5s ease;"><img sc-camel-src="{{ step.icon }}" alt="" aria-hidden="true" style="width: 22px; height: 22px; display: block;"></div>
               <div style="padding-top: 2px; transform: translateX({{ step.shift }}); transition: transform 0.5s ease;">
                 <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -0.01em; margin-bottom: 8px;">{{ step.title }}</div>
                 <div style="font-size: 14.5px; line-height: 1.65; color: var(--muted); max-width: 440px;">{{ step.body }}</div>
@@ -1527,7 +1558,8 @@ html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}
 
       <div style="display: flex; flex-wrap: wrap; width: 100vw; max-width: 100vw; margin-left: calc(-1 * ((100vw - min(1160px, 100vw)) / 2 + {{ mainPadLeft }}));">
         <sc-for list="{{ referenceCards }}" as="ref" hint-placeholder-count="4">
-          <div style="flex: 1 1 260px; height: clamp(340px, 60vh, 560px); position: relative; overflow: hidden; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: {{ ref.bg }};">
+          <div class="{{ ref.cls }}" style="flex: 1 1 260px; height: clamp(340px, 60vh, 560px); position: relative; overflow: hidden; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: {{ ref.bg }};">
+            <sc-if value="{{ ref.image }}"><img sc-camel-src="{{ ref.image }}" alt="{{ ref.alt }}" loading="lazy" decoding="async" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></sc-if>
             <div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11,11,12,0.9) 0%, rgba(11,11,12,0.15) 60%);"></div>
             <sc-if value="{{ ref.placeholder }}"><span style="position: absolute; top: 18px; right: 18px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--muted); background: rgba(11,11,12,0.5); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border);">kép helye</span></sc-if>
             <div style="position: absolute; left: 20px; right: 16px; bottom: 22px; display: flex; align-items: flex-start; gap: 10px;">
@@ -1564,7 +1596,7 @@ html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}
         </sc-if>
 
         <div style="background: var(--surface); border-radius: 24px; border: 1px solid rgba(91,156,255,0.35); box-shadow: 0 30px 70px rgba(0,0,0,0.55), 0 0 60px rgba(91,156,255,0.12); overflow: hidden; height: {{ cardHeightPx }}; transition: height 0.35s cubic-bezier(0.22,1,0.36,1);">
-        <div id="config-card-measure" style="padding: 38px;">
+        <div id="config-card-measure" style="padding: clamp(22px, 6vw, 38px);">
           <sc-if value="{{ !isResultStep }}" hint-placeholder-val="{{ true }}">
             <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); margin-bottom: 8px;">{{ stepLabel }}</div>
             <div style="width: 100%; height: 4px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 22px;">
@@ -1576,7 +1608,7 @@ html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}
               <div style="display: grid; grid-template-columns: {{ optionColumns }}; gap: 12px; margin-bottom: 22px;">
                 <sc-for list="{{ currentOptions }}" as="opt" hint-placeholder-count="2">
                   <button sc-camel-on-click="{{ opt.onSelect }}" style="display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 22px; min-height: 120px; text-align: left; padding: 18px; border-radius: 16px; border: 1.5px solid {{ opt.borderColor }}; background: {{ opt.bg }}; color: var(--ink); font-size: 14.5px; font-weight: 500; line-height: 1.35; font-family: 'IBM Plex Sans', sans-serif; cursor: pointer; transition: all 0.15s ease;" style-hover="border-color:var(--accent);transform:translateY(-2px)">
-                    <img src="{{ opt.icon }}" alt="" style="width: 38px; height: 38px; display: block;">
+                    <img sc-camel-src="{{ opt.icon }}" alt="" style="width: 38px; height: 38px; display: block;">
                     <span>{{ opt.label }}</span>
                   </button>
                 </sc-for>
@@ -1585,20 +1617,20 @@ html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}
 
             <sc-if value="{{ isSizeStep }}" hint-placeholder-val="{{ false }}">
               <div style="background: rgba(91,156,255,0.05); border: 1px solid var(--border); border-radius: 16px; padding: 12px; margin-bottom: 18px;">
-                <img src="{{ sizeDiagram }}" alt="Medence vázlat a megadott méretekkel" style="width: 100%; height: 190px; object-fit: contain; display: block;">
+                <img sc-camel-src="{{ sizeDiagram }}" alt="Medence vázlat a megadott méretekkel" style="width: 100%; height: 190px; object-fit: contain; display: block;">
               </div>
               <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px;">
                 <div>
                   <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px;">Szélesség (m)</div>
-                  <input value="{{ sizeW }}" sc-camel-on-change="{{ onSizeW }}" sc-camel-input-mode="decimal" placeholder="pl. 4" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
+                  <input value="{{ sizeW }}" aria-label="Szélesség méterben" sc-camel-on-change="{{ onSizeW }}" sc-camel-input-mode="decimal" placeholder="pl. 4" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
                 </div>
                 <div>
                   <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px;">Hosszúság (m)</div>
-                  <input value="{{ sizeL }}" sc-camel-on-change="{{ onSizeL }}" sc-camel-input-mode="decimal" placeholder="pl. 8" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
+                  <input value="{{ sizeL }}" aria-label="Hosszúság méterben" sc-camel-on-change="{{ onSizeL }}" sc-camel-input-mode="decimal" placeholder="pl. 8" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
                 </div>
                 <div>
                   <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px;">Mélység (m, nem kötelező)</div>
-                  <input value="{{ sizeD }}" sc-camel-on-change="{{ onSizeD }}" sc-camel-input-mode="decimal" placeholder="pl. 1,5" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
+                  <input value="{{ sizeD }}" aria-label="Mélység méterben" sc-camel-on-change="{{ onSizeD }}" sc-camel-input-mode="decimal" placeholder="pl. 1,5" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
                 </div>
               </div>
               <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--accent); margin-bottom: 6px;">{{ sizeReadout }}</div>
@@ -1614,7 +1646,7 @@ html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}
                 <sc-for list="{{ extraCards }}" as="ex" hint-placeholder-count="4">
                   <button sc-camel-on-click="{{ ex.onToggle }}" style="position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; text-align: left; padding: 18px; border-radius: 16px; border: 1.5px solid {{ ex.borderColor }}; background: {{ ex.bg }}; color: var(--ink); font-size: 14.5px; font-weight: 500; font-family: 'IBM Plex Sans', sans-serif; cursor: pointer; transition: all 0.15s ease;" style-hover="border-color:var(--accent)">
                     <span style="position: absolute; top: 14px; right: 14px; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid {{ ex.checkBorder }}; background: {{ ex.checkBg }}; color: #0B0B0C; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{ ex.check }}</span>
-                    <img src="{{ ex.icon }}" alt="" style="width: 34px; height: 34px; display: block;">
+                    <img sc-camel-src="{{ ex.icon }}" alt="" style="width: 34px; height: 34px; display: block;">
                     <span>{{ ex.label }}</span>
                   </button>
                 </sc-for>
@@ -1654,24 +1686,25 @@ html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}
               <div style="animation: expandIn 0.45s cubic-bezier(0.22,1,0.36,1) both;">
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
                   <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 18px;">Kérjük az elérhetőségét</div>
-                  <div style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 15px; color: var(--accent);">{{ estimateRange }}</div>
+                  <div style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 15px; white-space: nowrap; color: var(--accent);">{{ estimateRange }}</div>
                 </div>
                 <div style="font-size: 13.5px; color: var(--muted); margin-bottom: 22px;">Ezután 1-2 munkanapon belül egyeztetünk egy helyszíni felmérésről.</div>
                 <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px;">
-                  <input value="{{ contactName }}" sc-camel-on-change="{{ onNameChange }}" placeholder="Név" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
-                  <input value="{{ contactPhone }}" sc-camel-on-change="{{ onPhoneChange }}" placeholder="Telefonszám" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
-                  <input value="{{ contactEmail }}" sc-camel-on-change="{{ onEmailChange }}" placeholder="E-mail" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
+                  <input class="hp" value="{{ hp }}" sc-camel-on-change="{{ onHp }}" name="_gotcha" sc-camel-tab-index="-1" sc-camel-auto-complete="off" aria-hidden="true">
+                  <input value="{{ contactName }}" name="name" aria-label="Név" sc-camel-auto-complete="name" sc-camel-max-length="100" sc-camel-on-change="{{ onNameChange }}" placeholder="Név" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
+                  <input value="{{ contactPhone }}" type="tel" name="tel" aria-label="Telefonszám" sc-camel-auto-complete="tel" sc-camel-max-length="40" sc-camel-on-change="{{ onPhoneChange }}" placeholder="Telefonszám" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
+                  <input value="{{ contactEmail }}" type="email" name="email" aria-label="E-mail" sc-camel-auto-complete="email" sc-camel-max-length="150" sc-camel-on-change="{{ onEmailChange }}" placeholder="E-mail" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
                 </div>
                 <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; margin-top: 8px;">A medence helyszíne</div>
                 <div style="display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; margin-bottom: 8px;">
-                  <input value="{{ contactZip }}" sc-camel-on-change="{{ onZipChange }}" sc-camel-input-mode="numeric" placeholder="Irányítószám" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
-                  <input value="{{ contactTown }}" sc-camel-on-change="{{ onTownChange }}" placeholder="Település" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
+                  <input value="{{ contactZip }}" name="postal-code" aria-label="Irányítószám" sc-camel-auto-complete="postal-code" sc-camel-max-length="10" sc-camel-on-change="{{ onZipChange }}" sc-camel-input-mode="numeric" placeholder="Ir. szám" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
+                  <input value="{{ contactTown }}" name="city" aria-label="Település" sc-camel-auto-complete="address-level2" sc-camel-max-length="80" sc-camel-on-change="{{ onTownChange }}" placeholder="Település" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
                 </div>
                 <sc-if value="{{ areaMsg.show }}" hint-placeholder-val="{{ false }}">
                   <div style="font-size: 13px; color: {{ areaMsg.color }}; margin-bottom: 14px;">{{ areaMsg.text }}</div>
                 </sc-if>
                 <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; margin-top: 8px;">Megjegyzés (nem kötelező)</div>
-                <textarea value="{{ contactNote }}" sc-camel-on-change="{{ onNoteChange }}" rows="3" placeholder="pl. fólia színe, szegélykő, térburkolat, egyéb kérés" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%; resize: vertical;" style-focus="border-color:var(--accent)"></textarea>
+                <textarea value="{{ contactNote }}" aria-label="Megjegyzés" sc-camel-max-length="3000" sc-camel-on-change="{{ onNoteChange }}" rows="3" placeholder="pl. fólia színe, szegélykő, térburkolat, egyéb kérés" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%; resize: vertical;" style-focus="border-color:var(--accent)"></textarea>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
                   <button sc-camel-on-click="{{ submitContactForm }}" disabled="{{ submitDisabled }}" style="background: var(--accent); color: #0B0B0C; border: none; font-weight: 700; font-size: 14.5px; padding: 12px 24px; border-radius: 999px; cursor: pointer; opacity: {{ submitOpacity }};" style-hover="background:var(--accent-strong)">{{ submitLabel }}</button>
                   <button sc-camel-on-click="{{ closeContactForm }}" style="background: none; border: 1px solid var(--border); color: var(--ink); font-size: 14px; padding: 12px 20px; border-radius: 999px; cursor: pointer; font-family: 'IBM Plex Sans', sans-serif;">Vissza</button>
@@ -1738,15 +1771,16 @@ html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}
         <h2 style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 2.6rem); letter-spacing: -0.01em; margin: 0 0 16px; max-width: 640px;">Baja körül 100 kilométeres körben</h2>
         <p style="font-size: 15.5px; line-height: 1.65; color: var(--muted); margin: 0 0 44px; max-width: 640px;">Pécstől Szegedig és Kecskemétig dolgozunk, hogy a felmérés, a kivitelezés és az utókövetés is valóban személyes tudjon maradni.</p>
 
-        <div style="display: grid; grid-template-columns: minmax(0,1fr) minmax(280px, 440px); gap: 28px; align-items: stretch;">
-          <div style="background: var(--surface); border-radius: 24px; border: 1px solid rgba(91,156,255,0.3); box-shadow: 0 30px 70px rgba(0,0,0,0.5), 0 0 50px rgba(91,156,255,0.1); padding: 40px; display: flex; flex-direction: column;">
+        <div class="contact-grid">
+          <div style="background: var(--surface); border-radius: 24px; border: 1px solid rgba(91,156,255,0.3); box-shadow: 0 30px 70px rgba(0,0,0,0.5), 0 0 50px rgba(91,156,255,0.1); padding: clamp(24px, 6vw, 40px); display: flex; flex-direction: column;">
             <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 6px;">Írjon nekünk</div>
             <div style="font-size: 13.5px; color: var(--muted); margin-bottom: 26px;">Néhány sorban vázolja a projektet — visszajelzünk, mielőtt időpontot egyeztetnénk.</div>
             <sc-if value="{{ msgShowForm }}" hint-placeholder-val="{{ true }}">
               <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px; flex: 1;">
-                <input value="{{ msgName }}" sc-camel-on-change="{{ onMsgName }}" placeholder="Név" style="background: rgba(245,245,242,0.04); border: 1.5px solid var(--border); border-radius: 12px; padding: 15px 18px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; transition: border-color 0.15s ease;" style-focus="border-color:var(--accent)">
-                <input value="{{ msgEmail }}" sc-camel-on-change="{{ onMsgEmail }}" placeholder="E-mail" style="background: rgba(245,245,242,0.04); border: 1.5px solid var(--border); border-radius: 12px; padding: 15px 18px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; transition: border-color 0.15s ease;" style-focus="border-color:var(--accent)">
-                <textarea value="{{ msgText }}" sc-camel-on-change="{{ onMsgText }}" placeholder="Üzenet" rows="4" style="background: rgba(245,245,242,0.04); border: 1.5px solid var(--border); border-radius: 12px; padding: 15px 18px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; transition: border-color 0.15s ease; resize: none; flex: 1;" style-focus="border-color:var(--accent)"></textarea>
+                <input class="hp" value="{{ hp }}" sc-camel-on-change="{{ onHp }}" name="_gotcha" sc-camel-tab-index="-1" sc-camel-auto-complete="off" aria-hidden="true">
+                <input value="{{ msgName }}" name="name" aria-label="Név" sc-camel-auto-complete="name" sc-camel-max-length="100" sc-camel-on-change="{{ onMsgName }}" placeholder="Név" style="background: rgba(245,245,242,0.04); border: 1.5px solid var(--border); border-radius: 12px; padding: 15px 18px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; transition: border-color 0.15s ease;" style-focus="border-color:var(--accent)">
+                <input value="{{ msgEmail }}" type="email" name="email" aria-label="E-mail" sc-camel-auto-complete="email" sc-camel-max-length="150" sc-camel-on-change="{{ onMsgEmail }}" placeholder="E-mail" style="background: rgba(245,245,242,0.04); border: 1.5px solid var(--border); border-radius: 12px; padding: 15px 18px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; transition: border-color 0.15s ease;" style-focus="border-color:var(--accent)">
+                <textarea value="{{ msgText }}" aria-label="Üzenet" sc-camel-max-length="3000" sc-camel-on-change="{{ onMsgText }}" placeholder="Üzenet" rows="4" style="background: rgba(245,245,242,0.04); border: 1.5px solid var(--border); border-radius: 12px; padding: 15px 18px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; transition: border-color 0.15s ease; resize: none; flex: 1;" style-focus="border-color:var(--accent)"></textarea>
               </div>
               <sc-if value="{{ msgHasError }}" hint-placeholder-val="{{ false }}">
                 <div style="font-size: 13px; line-height: 1.5; color: #E5726F; margin-bottom: 14px;">{{ msgError }}</div>
@@ -1804,13 +1838,13 @@ html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}
                 <span style="width: 34px; height: 34px; border-radius: 50%; background: rgba(91,156,255,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                   <svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="#5B9CFF" stroke-width="1.6"></path></svg>
                 </span>
-                <span style="font-size: 14px; color: var(--ink);">+36 30 844 2694</span>
+                <a href="tel:+36308442694" style="font-size: 14px; color: var(--ink); text-decoration: none;" style-hover="color:var(--accent)">+36 30 844 2694</a>
               </div>
               <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0;">
                 <span style="width: 34px; height: 34px; border-radius: 50%; background: rgba(91,156,255,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                   <svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none"><path d="M4 4h16v16H4z" stroke="#5B9CFF" stroke-width="1.6"></path><path d="M4 6l8 7 8-7" stroke="#5B9CFF" stroke-width="1.6"></path></svg>
                 </span>
-                <span style="font-size: 14px; color: var(--ink);">illaitalia2021@gmail.com</span>
+                <a href="mailto:illaitalia2021@gmail.com" style="font-size: 14px; color: var(--ink); text-decoration: none;" style-hover="color:var(--accent)">illaitalia2021@gmail.com</a>
               </div>
             </div>
           </div>
@@ -1841,7 +1875,7 @@ html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 40px 32px; padding: 52px 0;">
         <div>
-          <img src="{{ logoLockup }}" alt="Aqua Illa" style="height: 30px; width: auto; display: block; margin-bottom: 18px;">
+          <img sc-camel-src="{{ logoLockup }}" alt="Aqua Illa" style="height: 30px; width: auto; display: block; margin-bottom: 18px;">
           <div style="font-size: 14px; line-height: 1.65; color: var(--muted); max-width: 280px;">Medencegépészet és kivitelezés Baján és 100 km-es környékén — felméréstől az átadásig.</div>
         </div>
         <div>
@@ -1880,7 +1914,6 @@ class Component extends DCLogic {
   state = {
     scrolled: false,
     tlSpan: 0,
-    tlFill: 0,
     tlActive: 0,
     windowWidth: 1200,
     activeSection: 'cover',
@@ -1896,6 +1929,7 @@ class Component extends DCLogic {
     contactNote: '',
     copied: false,
     sendError: false,
+    hp: '',
     msgName: '',
     msgEmail: '',
     msgText: '',
@@ -1924,8 +1958,10 @@ class Component extends DCLogic {
   ];
 
   componentDidMount() {
-    this._onScroll = () => {
-      this.setState({ scrolled: window.scrollY > 12 });
+    this._scrollUpdate = () => {
+      this._raf = 0;
+      const scrolled = window.scrollY > 12;
+      if (scrolled !== this.state.scrolled) this.setState({ scrolled });
       this.updateTimeline();
       let active = this.sections[0].id;
       for (const s of this.sections) {
@@ -1934,11 +1970,27 @@ class Component extends DCLogic {
       }
       if (active !== this.state.activeSection) this.setState({ activeSection: active });
     };
+    this._onScroll = () => { if (!this._raf) this._raf = requestAnimationFrame(this._scrollUpdate); };
     this._onResize = () => { this.setState({ windowWidth: window.innerWidth }); this.measureCard(); this.updateTimeline(); };
-    window.addEventListener('scroll', this._onScroll);
+    window.addEventListener('scroll', this._onScroll, { passive: true });
     window.addEventListener('resize', this._onResize);
     this._onResize();
     this.measureCard();
+    // A borítóvideó csak a teljes betöltés után, takarékos módban és mozgáscsökkentésnél egyáltalán nem töltődik.
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if (!saveData && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      this._loadCover = () => {
+        const v = document.getElementById('cover-video');
+        if (!v) return;
+        v.muted = true;
+        v.addEventListener('playing', () => { v.style.opacity = '1'; }, { once: true });
+        v.src = 'assets/media/cover.mp4';
+        const pl = v.play();
+        if (pl) pl.catch(() => {});
+      };
+      if (document.readyState === 'complete') this._loadCover();
+      else window.addEventListener('load', this._loadCover, { once: true });
+    }
   }
   updateTimeline() {
     const nodes = document.querySelectorAll('[data-tl-node]');
@@ -1948,9 +2000,11 @@ class Component extends DCLogic {
     const span = Math.round(c[c.length - 1] - c[0]);
     const fill = Math.round(Math.max(0, Math.min(span, mark - c[0])));
     const active = c.filter(y => y <= mark).length;
-    if (span !== this.state.tlSpan || fill !== this.state.tlFill || active !== this.state.tlActive) {
-      this.setState({ tlSpan: span, tlFill: fill, tlActive: active });
-    }
+    // A víz szintje közvetlenül a DOM-ba íródik, hogy görgetéskor ne rajzolódjon újra az egész oldal.
+    const water = document.getElementById('tl-water'), drop = document.getElementById('tl-drop');
+    if (water) water.style.transform = 'scaleY(' + (span ? fill / span : 0) + ')';
+    if (drop) { drop.style.transform = 'translateY(' + fill + 'px)'; drop.style.opacity = fill > 0 && fill < span ? '1' : '0'; }
+    if (span !== this.state.tlSpan || active !== this.state.tlActive) this.setState({ tlSpan: span, tlActive: active });
   }
   measureCard() {
     requestAnimationFrame(() => {
@@ -2093,11 +2147,11 @@ class Component extends DCLogic {
   ];
 
   referenceCards = [
-    { caption: 'Medence felújítás — Baja', image: 'assets/media/ref-baja-felujitas.jpg', alt: 'Felújított fóliás medence Baján: kék mintás fólia, a szegélykő fektetése folyamatban' },
+    { caption: 'Medence felújítás — Baja', image: 'assets/media/ref-baja-felujitas.webp', alt: 'Felújított fóliás medence Baján: kék mintás fólia, a szegélykő fektetése folyamatban' },
     { caption: 'Újabb referencia hamarosan' },
     { caption: 'Újabb referencia hamarosan' },
     { caption: 'Újabb referencia hamarosan' }
-  ].map((r, i) => ({ ...r, placeholder: !r.image, bg: r.image ? 'url(' + r.image + ') center / cover no-repeat' : this.bgs[i] }));
+  ].map((r, i) => ({ ...r, placeholder: !r.image, cls: r.image ? '' : 'hide-sm', bg: this.bgs[i] }));
 
   filmstrip = [0, 1, 2].map(i => ({ bg: this.bgs[i] }));
 
@@ -2142,7 +2196,7 @@ class Component extends DCLogic {
       location: (s.contactZip.trim() + ' ' + s.contactTown.trim()).trim(),
       estimate: this.computeEstimate(),
       message: this.summaryText(),
-      _gotcha: ''
+      _gotcha: s.hp
     };
     if (/^\S+@\S+\.\S+$/.test(email)) payload.email = email;
     this.setState({ contactStage: 'sending', sendError: false });
@@ -2172,7 +2226,7 @@ class Component extends DCLogic {
     fetch('https://formspree.io/f/' + this.formspreeId, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ _subject: 'Üzenet az oldalról — ' + s.msgName.trim(), name: s.msgName.trim(), email, message: s.msgText.trim(), _gotcha: '' })
+      body: JSON.stringify({ _subject: 'Üzenet az oldalról — ' + s.msgName.trim(), name: s.msgName.trim(), email, message: s.msgText.trim(), _gotcha: s.hp })
     }).then(r => {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       this.setState({ msgStage: 'sent', msgName: '', msgEmail: '', msgText: '' });
@@ -2274,7 +2328,7 @@ class Component extends DCLogic {
         color: activeSection === s.id ? 'var(--accent)' : 'var(--muted)',
         onClick: () => this.goToSection(s.id)
       })),
-      scrollToHero: () => this.goToSection('hero'),
+      scrollToHero: () => this.goToSection('why'),
 
       referenceCards: this.referenceCards,
       filmstrip: this.filmstrip,
@@ -2289,9 +2343,6 @@ class Component extends DCLogic {
         return { ...st, icon: this.iconUri(['ruler', 'plan', 'wrench', 'check'][i], on ? '#ffffff' : '#8a8a86'), op: on ? 1 : 0.42, shift: on ? '0px' : '10px', bc: on ? '#5B9CFF' : 'var(--border)', bg: on ? '#2b7bff' : 'var(--bg)', fg: on ? '#fff' : 'var(--muted)', glow: on ? '0 0 0 6px rgba(91,156,255,0.16), 0 0 22px rgba(91,156,255,0.5)' : 'none' };
       }),
       tlSpanPx: this.state.tlSpan + 'px',
-      tlFillPx: this.state.tlFill + 'px',
-      tlDropTop: (this.state.tlFill + 21) + 'px',
-      tlDropOpacity: this.state.tlFill > 0 && this.state.tlFill < this.state.tlSpan ? 1 : 0,
 
       isResultStep,
       isChoiceStep: !!q && q.kind === 'choice',
@@ -2356,6 +2407,8 @@ class Component extends DCLogic {
       onNoteChange: e => this.setState({ contactNote: e.target.value }),
       mailtoHref: contactStage === 'submitted' ? this.mailtoHref() : '#',
       summaryText: contactStage === 'submitted' ? this.summaryText() : '',
+      hp: this.state.hp,
+      onHp: e => this.setState({ hp: e.target.value }),
       msgName: this.state.msgName,
       msgEmail: this.state.msgEmail,
       msgText: this.state.msgText,

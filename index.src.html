@@ -135,7 +135,10 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/favicon-192.png">
-<script src="assets/support.js"></script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" as="script" href="assets/vendor/react.production.min.js">
+<link rel="preload" as="script" href="assets/vendor/react-dom.production.min.js">
+<script src="assets/support.js" defer></script>
 </head>
 <body>
 <x-dc>
@@ -546,6 +549,17 @@
   @keyframes expandIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
   @keyframes rippleOut { from { transform: scale(1); opacity: 0.7; } to { transform: scale(4); opacity: 0; } }
   @keyframes successPop { 0% { transform: scale(0.4); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
+  .contact-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(280px, 440px); gap: 28px; align-items: stretch; }
+  .only-sm { display: none !important; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 760px) {
+    .contact-grid { grid-template-columns: minmax(0,1fr); }
+    .hide-sm { display: none !important; }
+    .only-sm { display: flex !important; }
+    input, textarea { font-size: 16px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </helmet>
 
@@ -553,12 +567,13 @@
 
   <header style="position: sticky; top: 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; padding: {{ headerPad }}; background: {{ headerBg }}; backdrop-filter: blur(10px); border-bottom: 1px solid {{ headerBorder }}; transition: all 0.3s ease;">
     <div style="display: flex; align-items: center;">
-      <img src="{{ logoLockup }}" alt="Aqua Illa" style="height: 27px; width: auto; display: block;">
+      <img sc-camel-src="{{ logoLockup }}" alt="Aqua Illa" style="height: 27px; width: auto; display: block;">
     </div>
-    <nav style="display: flex; align-items: center; gap: 26px; flex-wrap: wrap;">
-      <a href="#why" style="color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500;" style-hover="color:var(--accent)">Miért a gépészet</a>
-      <a href="#folyamat" style="color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500;" style-hover="color:var(--accent)">Folyamat</a>
+    <nav style="display: flex; align-items: center; gap: clamp(10px, 2.4vw, 26px);">
+      <a class="hide-sm" href="#why" style="color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500;" style-hover="color:var(--accent)">Miért a gépészet</a>
+      <a class="hide-sm" href="#folyamat" style="color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500;" style-hover="color:var(--accent)">Folyamat</a>
       <a href="#configurator" style="background: transparent; color: var(--accent); text-decoration: none; font-size: 13.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 10px 20px; border-radius: 999px; border: 1px solid var(--accent); white-space: nowrap;" style-hover="background:var(--accent);color:#0B0B0C">Ajánlatkérés</a>
+      <a class="only-sm" href="tel:+36308442694" aria-label="Hívás: +36 30 844 2694" style="width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--accent); align-items: center; justify-content: center; flex-shrink: 0;"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="#5B9CFF" stroke-width="1.6"></path></svg></a>
       <button sc-camel-on-click="{{ toggleTheme }}" aria-label="Téma váltása" style="width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: none; color: var(--ink); cursor: pointer; font-size: 15px; display: flex; align-items: center; justify-content: center;" style-hover="border-color:var(--accent);color:var(--accent)">{{ themeIcon }}</button>
     </nav>
   </header>
@@ -574,14 +589,14 @@
     </nav>
   </sc-if>
 
-  <section id="cover" style="position: relative; min-height: 92vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 60px 24px; background: #0B0B0C; overflow: hidden;">
-    <video aria-hidden="true" src="assets/media/cover.mp4" sc-camel-auto-play="{{ true }}" muted="{{ true }}" loop="{{ true }}" sc-camel-plays-inline="{{ true }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></video>
+  <section id="cover" style="position: relative; min-height: 92vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 60px 24px; background: linear-gradient(170deg, #1f7f9f, #2d9db0); overflow: hidden;">
+    <video id="cover-video" aria-hidden="true" preload="none" muted="{{ true }}" loop="{{ true }}" sc-camel-plays-inline="{{ true }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.8s ease;"></video>
     <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(11,26,46,0.6) 0%, rgba(18,48,72,0.5) 45%, rgba(14,61,58,0.6) 100%);"></div>
     <div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px;">
-      <img src="assets/media/aquailla-lockup-negativ.svg" alt="Aqua Illa" style="height: 52px; width: auto;">
+      <img sc-camel-src="assets/media/aquailla-lockup-negativ.svg" alt="Aqua Illa" style="height: 52px; width: auto;">
       <h1 style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 400; font-size: 12px; letter-spacing: 0.05em; color: #D8D8D2; text-transform: uppercase; text-align: center;">Medencegépészet és kivitelezés Baján és környékén</h1>
     </div>
-    <button sc-camel-on-click="{{ scrollToHero }}" style="position: relative; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(91,156,255,0.5); background: none; color: var(--accent); cursor: pointer; font-size: 16px; animation: bounce 2s ease-in-out infinite;" style-hover="border-color:var(--accent);background:rgba(91,156,255,0.1)">↓</button>
+    <button sc-camel-on-click="{{ scrollToHero }}" aria-label="Tovább a tartalomra" style="position: relative; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(91,156,255,0.5); background: none; color: var(--accent); cursor: pointer; font-size: 16px; animation: bounce 2s ease-in-out infinite;" style-hover="border-color:var(--accent);background:rgba(91,156,255,0.1)">↓</button>
   </section>
 
   
@@ -621,15 +636,15 @@
 
       <div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 24px;">
         <div style="flex: 0 0 auto; width: min(100%, 300px); aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; border: 1px solid var(--border); background: #0B0B0C; box-shadow: 0 24px 60px rgba(0,0,0,0.35);">
-          <video src="assets/media/munkafolyamat.mp4" poster="assets/media/munkafolyamat-poster.jpg" controls="{{ true }}" sc-camel-plays-inline="{{ true }}" preload="none" aria-label="Egy medence kivitelezése a medencetesttől a kész medencéig" style="width: 100%; height: 100%; display: block; object-fit: cover;"></video>
+          <video sc-camel-src="assets/media/munkafolyamat.mp4" sc-camel-poster="assets/media/munkafolyamat-poster.webp" controls="{{ true }}" sc-camel-plays-inline="{{ true }}" preload="none" aria-label="Egy medence kivitelezése a medencetesttől a kész medencéig" style="width: 100%; height: 100%; display: block; object-fit: cover;"></video>
         </div>
         <div id="process-tl" style="flex: 1 1 420px; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 34px; padding: 4px 0;">
           <div style="position: absolute; left: 22px; top: 27px; width: 2px; height: {{ tlSpanPx }}; background: var(--border); border-radius: 2px;"></div>
-          <div style="position: absolute; left: 21px; top: 27px; width: 4px; height: {{ tlFillPx }}; background: linear-gradient(180deg, #2b7bff, #5B9CFF); border-radius: 4px; box-shadow: 0 0 14px rgba(91,156,255,0.55); transition: height 0.12s linear;"></div>
-          <div style="position: absolute; left: 17px; top: {{ tlDropTop }}; width: 12px; height: 12px; border-radius: 50%; background: #5B9CFF; box-shadow: 0 0 0 5px rgba(91,156,255,0.18), 0 0 18px rgba(91,156,255,0.8); opacity: {{ tlDropOpacity }}; transition: top 0.12s linear, opacity 0.3s;"></div>
+          <div id="tl-water" style="position: absolute; left: 21px; top: 27px; width: 4px; height: {{ tlSpanPx }}; transform: scaleY(0); transform-origin: top; background: linear-gradient(180deg, #2b7bff, #5B9CFF); border-radius: 4px; box-shadow: 0 0 14px rgba(91,156,255,0.55); transition: transform 0.12s linear;"></div>
+          <div id="tl-drop" style="position: absolute; left: 17px; top: 21px; width: 12px; height: 12px; border-radius: 50%; background: #5B9CFF; box-shadow: 0 0 0 5px rgba(91,156,255,0.18), 0 0 18px rgba(91,156,255,0.8); opacity: 0; transition: transform 0.12s linear, opacity 0.3s;"></div>
           <sc-for list="{{ processSteps }}" as="step" hint-placeholder-count="4">
             <div style="position: relative; display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 24px; align-items: start; opacity: {{ step.op }}; transition: opacity 0.5s ease;">
-              <div data-tl-node="1" style="width: 46px; height: 46px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid {{ step.bc }}; background: {{ step.bg }}; color: {{ step.fg }}; box-shadow: {{ step.glow }}; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; transition: all 0.5s ease;"><img src="{{ step.icon }}" alt="" aria-hidden="true" style="width: 22px; height: 22px; display: block;"></div>
+              <div data-tl-node="1" style="width: 46px; height: 46px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid {{ step.bc }}; background: {{ step.bg }}; color: {{ step.fg }}; box-shadow: {{ step.glow }}; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; transition: all 0.5s ease;"><img sc-camel-src="{{ step.icon }}" alt="" aria-hidden="true" style="width: 22px; height: 22px; display: block;"></div>
               <div style="padding-top: 2px; transform: translateX({{ step.shift }}); transition: transform 0.5s ease;">
                 <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -0.01em; margin-bottom: 8px;">{{ step.title }}</div>
                 <div style="font-size: 14.5px; line-height: 1.65; color: var(--muted); max-width: 440px;">{{ step.body }}</div>
@@ -649,7 +664,8 @@
 
       <div style="display: flex; flex-wrap: wrap; width: 100vw; max-width: 100vw; margin-left: calc(-1 * ((100vw - min(1160px, 100vw)) / 2 + {{ mainPadLeft }}));">
         <sc-for list="{{ referenceCards }}" as="ref" hint-placeholder-count="4">
-          <div style="flex: 1 1 260px; height: clamp(340px, 60vh, 560px); position: relative; overflow: hidden; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: {{ ref.bg }};">
+          <div class="{{ ref.cls }}" style="flex: 1 1 260px; height: clamp(340px, 60vh, 560px); position: relative; overflow: hidden; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: {{ ref.bg }};">
+            <sc-if value="{{ ref.image }}"><img sc-camel-src="{{ ref.image }}" alt="{{ ref.alt }}" loading="lazy" decoding="async" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></sc-if>
             <div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11,11,12,0.9) 0%, rgba(11,11,12,0.15) 60%);"></div>
             <sc-if value="{{ ref.placeholder }}"><span style="position: absolute; top: 18px; right: 18px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--muted); background: rgba(11,11,12,0.5); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border);">kép helye</span></sc-if>
             <div style="position: absolute; left: 20px; right: 16px; bottom: 22px; display: flex; align-items: flex-start; gap: 10px;">
@@ -686,7 +702,7 @@
         </sc-if>
 
         <div style="background: var(--surface); border-radius: 24px; border: 1px solid rgba(91,156,255,0.35); box-shadow: 0 30px 70px rgba(0,0,0,0.55), 0 0 60px rgba(91,156,255,0.12); overflow: hidden; height: {{ cardHeightPx }}; transition: height 0.35s cubic-bezier(0.22,1,0.36,1);">
-        <div id="config-card-measure" style="padding: 38px;">
+        <div id="config-card-measure" style="padding: clamp(22px, 6vw, 38px);">
           <sc-if value="{{ !isResultStep }}" hint-placeholder-val="{{ true }}">
             <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); margin-bottom: 8px;">{{ stepLabel }}</div>
             <div style="width: 100%; height: 4px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 22px;">
@@ -698,7 +714,7 @@
               <div style="display: grid; grid-template-columns: {{ optionColumns }}; gap: 12px; margin-bottom: 22px;">
                 <sc-for list="{{ currentOptions }}" as="opt" hint-placeholder-count="2">
                   <button sc-camel-on-click="{{ opt.onSelect }}" style="display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 22px; min-height: 120px; text-align: left; padding: 18px; border-radius: 16px; border: 1.5px solid {{ opt.borderColor }}; background: {{ opt.bg }}; color: var(--ink); font-size: 14.5px; font-weight: 500; line-height: 1.35; font-family: 'IBM Plex Sans', sans-serif; cursor: pointer; transition: all 0.15s ease;" style-hover="border-color:var(--accent);transform:translateY(-2px)">
-                    <img src="{{ opt.icon }}" alt="" style="width: 38px; height: 38px; display: block;">
+                    <img sc-camel-src="{{ opt.icon }}" alt="" style="width: 38px; height: 38px; display: block;">
                     <span>{{ opt.label }}</span>
                   </button>
                 </sc-for>
@@ -707,20 +723,20 @@
 
             <sc-if value="{{ isSizeStep }}" hint-placeholder-val="{{ false }}">
               <div style="background: rgba(91,156,255,0.05); border: 1px solid var(--border); border-radius: 16px; padding: 12px; margin-bottom: 18px;">
-                <img src="{{ sizeDiagram }}" alt="Medence vázlat a megadott méretekkel" style="width: 100%; height: 190px; object-fit: contain; display: block;">
+                <img sc-camel-src="{{ sizeDiagram }}" alt="Medence vázlat a megadott méretekkel" style="width: 100%; height: 190px; object-fit: contain; display: block;">
               </div>
               <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px;">
                 <div>
                   <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px;">Szélesség (m)</div>
-                  <input value="{{ sizeW }}" sc-camel-on-change="{{ onSizeW }}" sc-camel-input-mode="decimal" placeholder="pl. 4" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
+                  <input value="{{ sizeW }}" aria-label="Szélesség méterben" sc-camel-on-change="{{ onSizeW }}" sc-camel-input-mode="decimal" placeholder="pl. 4" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
                 </div>
                 <div>
                   <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px;">Hosszúság (m)</div>
-                  <input value="{{ sizeL }}" sc-camel-on-change="{{ onSizeL }}" sc-camel-input-mode="decimal" placeholder="pl. 8" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
+                  <input value="{{ sizeL }}" aria-label="Hosszúság méterben" sc-camel-on-change="{{ onSizeL }}" sc-camel-input-mode="decimal" placeholder="pl. 8" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
                 </div>
                 <div>
                   <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px;">Mélység (m, nem kötelező)</div>
-                  <input value="{{ sizeD }}" sc-camel-on-change="{{ onSizeD }}" sc-camel-input-mode="decimal" placeholder="pl. 1,5" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
+                  <input value="{{ sizeD }}" aria-label="Mélység méterben" sc-camel-on-change="{{ onSizeD }}" sc-camel-input-mode="decimal" placeholder="pl. 1,5" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
                 </div>
               </div>
               <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--accent); margin-bottom: 6px;">{{ sizeReadout }}</div>
@@ -736,7 +752,7 @@
                 <sc-for list="{{ extraCards }}" as="ex" hint-placeholder-count="4">
                   <button sc-camel-on-click="{{ ex.onToggle }}" style="position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; text-align: left; padding: 18px; border-radius: 16px; border: 1.5px solid {{ ex.borderColor }}; background: {{ ex.bg }}; color: var(--ink); font-size: 14.5px; font-weight: 500; font-family: 'IBM Plex Sans', sans-serif; cursor: pointer; transition: all 0.15s ease;" style-hover="border-color:var(--accent)">
                     <span style="position: absolute; top: 14px; right: 14px; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid {{ ex.checkBorder }}; background: {{ ex.checkBg }}; color: #0B0B0C; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{ ex.check }}</span>
-                    <img src="{{ ex.icon }}" alt="" style="width: 34px; height: 34px; display: block;">
+                    <img sc-camel-src="{{ ex.icon }}" alt="" style="width: 34px; height: 34px; display: block;">
                     <span>{{ ex.label }}</span>
                   </button>
                 </sc-for>
@@ -776,24 +792,25 @@
               <div style="animation: expandIn 0.45s cubic-bezier(0.22,1,0.36,1) both;">
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
                   <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 18px;">Kérjük az elérhetőségét</div>
-                  <div style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 15px; color: var(--accent);">{{ estimateRange }}</div>
+                  <div style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 15px; white-space: nowrap; color: var(--accent);">{{ estimateRange }}</div>
                 </div>
                 <div style="font-size: 13.5px; color: var(--muted); margin-bottom: 22px;">Ezután 1-2 munkanapon belül egyeztetünk egy helyszíni felmérésről.</div>
                 <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px;">
-                  <input value="{{ contactName }}" sc-camel-on-change="{{ onNameChange }}" placeholder="Név" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
-                  <input value="{{ contactPhone }}" sc-camel-on-change="{{ onPhoneChange }}" placeholder="Telefonszám" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
-                  <input value="{{ contactEmail }}" sc-camel-on-change="{{ onEmailChange }}" placeholder="E-mail" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
+                  <input class="hp" value="{{ hp }}" sc-camel-on-change="{{ onHp }}" name="_gotcha" sc-camel-tab-index="-1" sc-camel-auto-complete="off" aria-hidden="true">
+                  <input value="{{ contactName }}" name="name" aria-label="Név" sc-camel-auto-complete="name" sc-camel-max-length="100" sc-camel-on-change="{{ onNameChange }}" placeholder="Név" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
+                  <input value="{{ contactPhone }}" type="tel" name="tel" aria-label="Telefonszám" sc-camel-auto-complete="tel" sc-camel-max-length="40" sc-camel-on-change="{{ onPhoneChange }}" placeholder="Telefonszám" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
+                  <input value="{{ contactEmail }}" type="email" name="email" aria-label="E-mail" sc-camel-auto-complete="email" sc-camel-max-length="150" sc-camel-on-change="{{ onEmailChange }}" placeholder="E-mail" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
                 </div>
                 <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; margin-top: 8px;">A medence helyszíne</div>
                 <div style="display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; margin-bottom: 8px;">
-                  <input value="{{ contactZip }}" sc-camel-on-change="{{ onZipChange }}" sc-camel-input-mode="numeric" placeholder="Irányítószám" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
-                  <input value="{{ contactTown }}" sc-camel-on-change="{{ onTownChange }}" placeholder="Település" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
+                  <input value="{{ contactZip }}" name="postal-code" aria-label="Irányítószám" sc-camel-auto-complete="postal-code" sc-camel-max-length="10" sc-camel-on-change="{{ onZipChange }}" sc-camel-input-mode="numeric" placeholder="Ir. szám" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
+                  <input value="{{ contactTown }}" name="city" aria-label="Település" sc-camel-auto-complete="address-level2" sc-camel-max-length="80" sc-camel-on-change="{{ onTownChange }}" placeholder="Település" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%;" style-focus="border-color:var(--accent)">
                 </div>
                 <sc-if value="{{ areaMsg.show }}" hint-placeholder-val="{{ false }}">
                   <div style="font-size: 13px; color: {{ areaMsg.color }}; margin-bottom: 14px;">{{ areaMsg.text }}</div>
                 </sc-if>
                 <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; margin-top: 8px;">Megjegyzés (nem kötelező)</div>
-                <textarea value="{{ contactNote }}" sc-camel-on-change="{{ onNoteChange }}" rows="3" placeholder="pl. fólia színe, szegélykő, térburkolat, egyéb kérés" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%; resize: vertical;" style-focus="border-color:var(--accent)"></textarea>
+                <textarea value="{{ contactNote }}" aria-label="Megjegyzés" sc-camel-max-length="3000" sc-camel-on-change="{{ onNoteChange }}" rows="3" placeholder="pl. fólia színe, szegélykő, térburkolat, egyéb kérés" style="background: rgba(245,245,242,0.05); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; width: 100%; resize: vertical;" style-focus="border-color:var(--accent)"></textarea>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
                   <button sc-camel-on-click="{{ submitContactForm }}" disabled="{{ submitDisabled }}" style="background: var(--accent); color: #0B0B0C; border: none; font-weight: 700; font-size: 14.5px; padding: 12px 24px; border-radius: 999px; cursor: pointer; opacity: {{ submitOpacity }};" style-hover="background:var(--accent-strong)">{{ submitLabel }}</button>
                   <button sc-camel-on-click="{{ closeContactForm }}" style="background: none; border: 1px solid var(--border); color: var(--ink); font-size: 14px; padding: 12px 20px; border-radius: 999px; cursor: pointer; font-family: 'IBM Plex Sans', sans-serif;">Vissza</button>
@@ -860,15 +877,16 @@
         <h2 style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 2.6rem); letter-spacing: -0.01em; margin: 0 0 16px; max-width: 640px;">Baja körül 100 kilométeres körben</h2>
         <p style="font-size: 15.5px; line-height: 1.65; color: var(--muted); margin: 0 0 44px; max-width: 640px;">Pécstől Szegedig és Kecskemétig dolgozunk, hogy a felmérés, a kivitelezés és az utókövetés is valóban személyes tudjon maradni.</p>
 
-        <div style="display: grid; grid-template-columns: minmax(0,1fr) minmax(280px, 440px); gap: 28px; align-items: stretch;">
-          <div style="background: var(--surface); border-radius: 24px; border: 1px solid rgba(91,156,255,0.3); box-shadow: 0 30px 70px rgba(0,0,0,0.5), 0 0 50px rgba(91,156,255,0.1); padding: 40px; display: flex; flex-direction: column;">
+        <div class="contact-grid">
+          <div style="background: var(--surface); border-radius: 24px; border: 1px solid rgba(91,156,255,0.3); box-shadow: 0 30px 70px rgba(0,0,0,0.5), 0 0 50px rgba(91,156,255,0.1); padding: clamp(24px, 6vw, 40px); display: flex; flex-direction: column;">
             <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 6px;">Írjon nekünk</div>
             <div style="font-size: 13.5px; color: var(--muted); margin-bottom: 26px;">Néhány sorban vázolja a projektet — visszajelzünk, mielőtt időpontot egyeztetnénk.</div>
             <sc-if value="{{ msgShowForm }}" hint-placeholder-val="{{ true }}">
               <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px; flex: 1;">
-                <input value="{{ msgName }}" sc-camel-on-change="{{ onMsgName }}" placeholder="Név" style="background: rgba(245,245,242,0.04); border: 1.5px solid var(--border); border-radius: 12px; padding: 15px 18px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; transition: border-color 0.15s ease;" style-focus="border-color:var(--accent)">
-                <input value="{{ msgEmail }}" sc-camel-on-change="{{ onMsgEmail }}" placeholder="E-mail" style="background: rgba(245,245,242,0.04); border: 1.5px solid var(--border); border-radius: 12px; padding: 15px 18px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; transition: border-color 0.15s ease;" style-focus="border-color:var(--accent)">
-                <textarea value="{{ msgText }}" sc-camel-on-change="{{ onMsgText }}" placeholder="Üzenet" rows="4" style="background: rgba(245,245,242,0.04); border: 1.5px solid var(--border); border-radius: 12px; padding: 15px 18px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; transition: border-color 0.15s ease; resize: none; flex: 1;" style-focus="border-color:var(--accent)"></textarea>
+                <input class="hp" value="{{ hp }}" sc-camel-on-change="{{ onHp }}" name="_gotcha" sc-camel-tab-index="-1" sc-camel-auto-complete="off" aria-hidden="true">
+                <input value="{{ msgName }}" name="name" aria-label="Név" sc-camel-auto-complete="name" sc-camel-max-length="100" sc-camel-on-change="{{ onMsgName }}" placeholder="Név" style="background: rgba(245,245,242,0.04); border: 1.5px solid var(--border); border-radius: 12px; padding: 15px 18px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; transition: border-color 0.15s ease;" style-focus="border-color:var(--accent)">
+                <input value="{{ msgEmail }}" type="email" name="email" aria-label="E-mail" sc-camel-auto-complete="email" sc-camel-max-length="150" sc-camel-on-change="{{ onMsgEmail }}" placeholder="E-mail" style="background: rgba(245,245,242,0.04); border: 1.5px solid var(--border); border-radius: 12px; padding: 15px 18px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; transition: border-color 0.15s ease;" style-focus="border-color:var(--accent)">
+                <textarea value="{{ msgText }}" aria-label="Üzenet" sc-camel-max-length="3000" sc-camel-on-change="{{ onMsgText }}" placeholder="Üzenet" rows="4" style="background: rgba(245,245,242,0.04); border: 1.5px solid var(--border); border-radius: 12px; padding: 15px 18px; color: var(--ink); font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; transition: border-color 0.15s ease; resize: none; flex: 1;" style-focus="border-color:var(--accent)"></textarea>
               </div>
               <sc-if value="{{ msgHasError }}" hint-placeholder-val="{{ false }}">
                 <div style="font-size: 13px; line-height: 1.5; color: #E5726F; margin-bottom: 14px;">{{ msgError }}</div>
@@ -926,13 +944,13 @@
                 <span style="width: 34px; height: 34px; border-radius: 50%; background: rgba(91,156,255,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                   <svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="#5B9CFF" stroke-width="1.6"></path></svg>
                 </span>
-                <span style="font-size: 14px; color: var(--ink);">+36 30 844 2694</span>
+                <a href="tel:+36308442694" style="font-size: 14px; color: var(--ink); text-decoration: none;" style-hover="color:var(--accent)">+36 30 844 2694</a>
               </div>
               <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0;">
                 <span style="width: 34px; height: 34px; border-radius: 50%; background: rgba(91,156,255,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                   <svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none"><path d="M4 4h16v16H4z" stroke="#5B9CFF" stroke-width="1.6"></path><path d="M4 6l8 7 8-7" stroke="#5B9CFF" stroke-width="1.6"></path></svg>
                 </span>
-                <span style="font-size: 14px; color: var(--ink);">illaitalia2021@gmail.com</span>
+                <a href="mailto:illaitalia2021@gmail.com" style="font-size: 14px; color: var(--ink); text-decoration: none;" style-hover="color:var(--accent)">illaitalia2021@gmail.com</a>
               </div>
             </div>
           </div>
@@ -963,7 +981,7 @@
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 40px 32px; padding: 52px 0;">
         <div>
-          <img src="{{ logoLockup }}" alt="Aqua Illa" style="height: 30px; width: auto; display: block; margin-bottom: 18px;">
+          <img sc-camel-src="{{ logoLockup }}" alt="Aqua Illa" style="height: 30px; width: auto; display: block; margin-bottom: 18px;">
           <div style="font-size: 14px; line-height: 1.65; color: var(--muted); max-width: 280px;">Medencegépészet és kivitelezés Baján és 100 km-es környékén — felméréstől az átadásig.</div>
         </div>
         <div>
@@ -1002,7 +1020,6 @@ class Component extends DCLogic {
   state = {
     scrolled: false,
     tlSpan: 0,
-    tlFill: 0,
     tlActive: 0,
     windowWidth: 1200,
     activeSection: 'cover',
@@ -1018,6 +1035,7 @@ class Component extends DCLogic {
     contactNote: '',
     copied: false,
     sendError: false,
+    hp: '',
     msgName: '',
     msgEmail: '',
     msgText: '',
@@ -1046,8 +1064,10 @@ class Component extends DCLogic {
   ];
 
   componentDidMount() {
-    this._onScroll = () => {
-      this.setState({ scrolled: window.scrollY > 12 });
+    this._scrollUpdate = () => {
+      this._raf = 0;
+      const scrolled = window.scrollY > 12;
+      if (scrolled !== this.state.scrolled) this.setState({ scrolled });
       this.updateTimeline();
       let active = this.sections[0].id;
       for (const s of this.sections) {
@@ -1056,11 +1076,27 @@ class Component extends DCLogic {
       }
       if (active !== this.state.activeSection) this.setState({ activeSection: active });
     };
+    this._onScroll = () => { if (!this._raf) this._raf = requestAnimationFrame(this._scrollUpdate); };
     this._onResize = () => { this.setState({ windowWidth: window.innerWidth }); this.measureCard(); this.updateTimeline(); };
-    window.addEventListener('scroll', this._onScroll);
+    window.addEventListener('scroll', this._onScroll, { passive: true });
     window.addEventListener('resize', this._onResize);
     this._onResize();
     this.measureCard();
+    // A borítóvideó csak a teljes betöltés után, takarékos módban és mozgáscsökkentésnél egyáltalán nem töltődik.
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if (!saveData && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      this._loadCover = () => {
+        const v = document.getElementById('cover-video');
+        if (!v) return;
+        v.muted = true;
+        v.addEventListener('playing', () => { v.style.opacity = '1'; }, { once: true });
+        v.src = 'assets/media/cover.mp4';
+        const pl = v.play();
+        if (pl) pl.catch(() => {});
+      };
+      if (document.readyState === 'complete') this._loadCover();
+      else window.addEventListener('load', this._loadCover, { once: true });
+    }
   }
   updateTimeline() {
     const nodes = document.querySelectorAll('[data-tl-node]');
@@ -1070,9 +1106,11 @@ class Component extends DCLogic {
     const span = Math.round(c[c.length - 1] - c[0]);
     const fill = Math.round(Math.max(0, Math.min(span, mark - c[0])));
     const active = c.filter(y => y <= mark).length;
-    if (span !== this.state.tlSpan || fill !== this.state.tlFill || active !== this.state.tlActive) {
-      this.setState({ tlSpan: span, tlFill: fill, tlActive: active });
-    }
+    // A víz szintje közvetlenül a DOM-ba íródik, hogy görgetéskor ne rajzolódjon újra az egész oldal.
+    const water = document.getElementById('tl-water'), drop = document.getElementById('tl-drop');
+    if (water) water.style.transform = 'scaleY(' + (span ? fill / span : 0) + ')';
+    if (drop) { drop.style.transform = 'translateY(' + fill + 'px)'; drop.style.opacity = fill > 0 && fill < span ? '1' : '0'; }
+    if (span !== this.state.tlSpan || active !== this.state.tlActive) this.setState({ tlSpan: span, tlActive: active });
   }
   measureCard() {
     requestAnimationFrame(() => {
@@ -1215,11 +1253,11 @@ class Component extends DCLogic {
   ];
 
   referenceCards = [
-    { caption: 'Medence felújítás — Baja', image: 'assets/media/ref-baja-felujitas.jpg', alt: 'Felújított fóliás medence Baján: kék mintás fólia, a szegélykő fektetése folyamatban' },
+    { caption: 'Medence felújítás — Baja', image: 'assets/media/ref-baja-felujitas.webp', alt: 'Felújított fóliás medence Baján: kék mintás fólia, a szegélykő fektetése folyamatban' },
     { caption: 'Újabb referencia hamarosan' },
     { caption: 'Újabb referencia hamarosan' },
     { caption: 'Újabb referencia hamarosan' }
-  ].map((r, i) => ({ ...r, placeholder: !r.image, bg: r.image ? 'url(' + r.image + ') center / cover no-repeat' : this.bgs[i] }));
+  ].map((r, i) => ({ ...r, placeholder: !r.image, cls: r.image ? '' : 'hide-sm', bg: this.bgs[i] }));
 
   filmstrip = [0, 1, 2].map(i => ({ bg: this.bgs[i] }));
 
@@ -1264,7 +1302,7 @@ class Component extends DCLogic {
       location: (s.contactZip.trim() + ' ' + s.contactTown.trim()).trim(),
       estimate: this.computeEstimate(),
       message: this.summaryText(),
-      _gotcha: ''
+      _gotcha: s.hp
     };
     if (/^\S+@\S+\.\S+$/.test(email)) payload.email = email;
     this.setState({ contactStage: 'sending', sendError: false });
@@ -1294,7 +1332,7 @@ class Component extends DCLogic {
     fetch('https://formspree.io/f/' + this.formspreeId, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ _subject: 'Üzenet az oldalról — ' + s.msgName.trim(), name: s.msgName.trim(), email, message: s.msgText.trim(), _gotcha: '' })
+      body: JSON.stringify({ _subject: 'Üzenet az oldalról — ' + s.msgName.trim(), name: s.msgName.trim(), email, message: s.msgText.trim(), _gotcha: s.hp })
     }).then(r => {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       this.setState({ msgStage: 'sent', msgName: '', msgEmail: '', msgText: '' });
@@ -1396,7 +1434,7 @@ class Component extends DCLogic {
         color: activeSection === s.id ? 'var(--accent)' : 'var(--muted)',
         onClick: () => this.goToSection(s.id)
       })),
-      scrollToHero: () => this.goToSection('hero'),
+      scrollToHero: () => this.goToSection('why'),
 
       referenceCards: this.referenceCards,
       filmstrip: this.filmstrip,
@@ -1411,9 +1449,6 @@ class Component extends DCLogic {
         return { ...st, icon: this.iconUri(['ruler', 'plan', 'wrench', 'check'][i], on ? '#ffffff' : '#8a8a86'), op: on ? 1 : 0.42, shift: on ? '0px' : '10px', bc: on ? '#5B9CFF' : 'var(--border)', bg: on ? '#2b7bff' : 'var(--bg)', fg: on ? '#fff' : 'var(--muted)', glow: on ? '0 0 0 6px rgba(91,156,255,0.16), 0 0 22px rgba(91,156,255,0.5)' : 'none' };
       }),
       tlSpanPx: this.state.tlSpan + 'px',
-      tlFillPx: this.state.tlFill + 'px',
-      tlDropTop: (this.state.tlFill + 21) + 'px',
-      tlDropOpacity: this.state.tlFill > 0 && this.state.tlFill < this.state.tlSpan ? 1 : 0,
 
       isResultStep,
       isChoiceStep: !!q && q.kind === 'choice',
@@ -1478,6 +1513,8 @@ class Component extends DCLogic {
       onNoteChange: e => this.setState({ contactNote: e.target.value }),
       mailtoHref: contactStage === 'submitted' ? this.mailtoHref() : '#',
       summaryText: contactStage === 'submitted' ? this.summaryText() : '',
+      hp: this.state.hp,
+      onHp: e => this.setState({ hp: e.target.value }),
       msgName: this.state.msgName,
       msgEmail: this.state.msgEmail,
       msgText: this.state.msgText,
