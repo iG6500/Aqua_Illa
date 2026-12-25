@@ -138,6 +138,8 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preload" as="script" href="assets/vendor/react.production.min.js">
 <link rel="preload" as="script" href="assets/vendor/react-dom.production.min.js">
+<script src="assets/icons.js" defer></script>
+<script src="assets/site.js" defer></script>
 <script src="assets/support.js" defer></script>
 </head>
 <body>
@@ -618,17 +620,17 @@
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px;">
         <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px; transition: all 0.25s ease;" style-hover="border-color:var(--accent);box-shadow:0 0 30px rgba(91,156,255,0.12);transform:translateY(-4px)">
-          <svg sc-camel-view-box="0 0 24 24" width="22" height="22" fill="none" style="margin-bottom: 18px;"><path d="M12 3C12 3 5 11 5 15.5C5 19.09 8.13 22 12 22C15.87 22 19 19.09 19 15.5C19 11 12 3 12 3Z" stroke="#5B9CFF" stroke-width="1.6"></path></svg>
+          <img sc-camel-src="{{ iconWater }}" alt="" style="width: 48px; height: 48px; display: block; margin-bottom: 18px;">
           <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 17px; margin-bottom: 8px;">Vízminőség</div>
           <div style="font-size: 14px; line-height: 1.6; color: var(--muted);">A szűrés és a keringés méretezése dönti el, tiszta marad-e a víz kánikulában is — nem a beleöntött vegyszer mennyisége.</div>
         </div>
         <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px; transition: all 0.25s ease;" style-hover="border-color:var(--accent);box-shadow:0 0 30px rgba(91,156,255,0.12);transform:translateY(-4px)">
-          <svg sc-camel-view-box="0 0 24 24" width="22" height="22" fill="none" style="margin-bottom: 18px;"><circle cx="12" cy="13" r="8" stroke="#5B9CFF" stroke-width="1.6"></circle><path d="M12 13L15 9M4 13H2M22 13H20M12 5V3" stroke="#5B9CFF" stroke-width="1.6" stroke-linecap="round"></path></svg>
+          <img sc-camel-src="{{ iconCost }}" alt="" style="width: 48px; height: 48px; display: block; margin-bottom: 18px;">
           <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 17px; margin-bottom: 8px;">Üzemeltetési költség</div>
           <div style="font-size: 14px; line-height: 1.6; color: var(--muted);">Egy jól méretezett szivattyú és automata vízkezelés évekre csökkenti a rezsit — ez a tervezésnél dől el, nem utólag.</div>
         </div>
         <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px; transition: all 0.25s ease;" style-hover="border-color:var(--accent);box-shadow:0 0 30px rgba(91,156,255,0.12);transform:translateY(-4px)">
-          <svg sc-camel-view-box="0 0 24 24" width="22" height="22" fill="none" style="margin-bottom: 18px;"><path d="M12 3L19 6V11C19 16 16 19.5 12 21C8 19.5 5 16 5 11V6L12 3Z" stroke="#5B9CFF" stroke-width="1.6"></path><path d="M9 12L11 14L15 10" stroke="#5B9CFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <img sc-camel-src="{{ iconLife }}" alt="" style="width: 48px; height: 48px; display: block; margin-bottom: 18px;">
           <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 17px; margin-bottom: 8px;">Élettartam</div>
           <div style="font-size: 14px; line-height: 1.6; color: var(--muted);">A gépészeti hibák 3–5 év múlva jönnek elő, drágán. Ezt előre kiszámoljuk — nem utólag javítjuk.</div>
         </div>
@@ -646,13 +648,13 @@
           <video sc-camel-src="assets/media/munkafolyamat.mp4" sc-camel-poster="assets/media/munkafolyamat-poster.webp" controls="{{ true }}" sc-camel-plays-inline="{{ true }}" preload="none" aria-label="Egy medence kivitelezése a medencetesttől a kész medencéig" style="width: 100%; height: 100%; display: block; object-fit: cover;"></video>
         </div>
         <div id="process-tl" style="flex: 1 1 420px; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 34px; padding: 4px 0;">
-          <div style="position: absolute; left: 22px; top: 27px; width: 2px; height: {{ tlSpanPx }}; background: var(--border); border-radius: 2px;"></div>
-          <div id="tl-water" style="position: absolute; left: 21px; top: 27px; width: 4px; height: {{ tlSpanPx }}; transform: scaleY(0); transform-origin: top; background: linear-gradient(180deg, #2b7bff, #5B9CFF); border-radius: 4px; box-shadow: 0 0 14px rgba(91,156,255,0.55); transition: transform 0.12s linear;"></div>
-          <div id="tl-drop" style="position: absolute; left: 17px; top: 21px; width: 12px; height: 12px; border-radius: 50%; background: #5B9CFF; box-shadow: 0 0 0 5px rgba(91,156,255,0.18), 0 0 18px rgba(91,156,255,0.8); opacity: 0; transition: transform 0.12s linear, opacity 0.3s;"></div>
+          <div style="position: absolute; left: 28px; top: 33px; width: 2px; height: {{ tlSpanPx }}; background: var(--border); border-radius: 2px;"></div>
+          <div id="tl-water" style="position: absolute; left: 27px; top: 33px; width: 4px; height: {{ tlSpanPx }}; transform: scaleY(0); transform-origin: top; background: linear-gradient(180deg, #2b7bff, #5B9CFF); border-radius: 4px; box-shadow: 0 0 14px rgba(91,156,255,0.55); transition: transform 0.12s linear;"></div>
+          <div id="tl-drop" style="position: absolute; left: 23px; top: 27px; width: 12px; height: 12px; border-radius: 50%; background: #5B9CFF; box-shadow: 0 0 0 5px rgba(91,156,255,0.18), 0 0 18px rgba(91,156,255,0.8); opacity: 0; transition: transform 0.12s linear, opacity 0.3s;"></div>
           <sc-for list="{{ processSteps }}" as="step" hint-placeholder-count="4">
-            <div style="position: relative; display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 24px; align-items: start; opacity: {{ step.op }}; transition: opacity 0.5s ease;">
-              <div data-tl-node="1" style="width: 46px; height: 46px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid {{ step.bc }}; background: {{ step.bg }}; color: {{ step.fg }}; box-shadow: {{ step.glow }}; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; transition: all 0.5s ease;"><img sc-camel-src="{{ step.icon }}" alt="" aria-hidden="true" style="width: 22px; height: 22px; display: block;"></div>
-              <div style="padding-top: 2px; transform: translateX({{ step.shift }}); transition: transform 0.5s ease;">
+            <div style="position: relative; display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 22px; align-items: start; opacity: {{ step.op }}; transition: opacity 0.5s ease;">
+              <div data-tl-node="1" style="width: 58px; height: 58px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid {{ step.bc }}; background: {{ step.bg }}; color: {{ step.fg }}; box-shadow: {{ step.glow }}; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; transition: all 0.5s ease;"><img sc-camel-src="{{ step.icon }}" alt="" aria-hidden="true" style="width: 32px; height: 32px; display: block;"></div>
+              <div style="padding-top: 5px; transform: translateX({{ step.shift }}); transition: transform 0.5s ease;">
                 <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -0.01em; margin-bottom: 8px;">{{ step.title }}</div>
                 <div style="font-size: 14.5px; line-height: 1.65; color: var(--muted); max-width: 440px;">{{ step.body }}</div>
               </div>
@@ -696,6 +698,27 @@
         <p style="font-size: 15.5px; line-height: 1.65; color: var(--muted); margin: 0;">Nyolc rövid lépés. A végén egy tájékozódó sávot kap — a pontos árajánlatot mindig helyszíni felmérés után adjuk.</p>
       </div>
 
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; padding: 22px clamp(20px, 4vw, 28px); margin-bottom: 28px; border-radius: 20px; border: 1px solid var(--border); background: var(--bg);">
+        <img sc-camel-src="{{ iconPhone }}" alt="" style="width: 44px; height: 44px; flex-shrink: 0;">
+        <div style="flex: 1 1 220px;">
+          <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 4px;">Inkább beszélne róla?</div>
+          <div style="font-size: 14px; line-height: 1.55; color: var(--muted);">Adja meg a telefonszámát, és visszahívjuk. Mást nem kell kitöltenie.</div>
+        </div>
+        <sc-if value="{{ cbShowForm }}" hint-placeholder-val="{{ true }}">
+          <div style="flex: 1 1 320px; max-width: 460px;">
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <input class="hp" value="{{ hp }}" sc-camel-on-change="{{ onHp }}" name="_gotcha" sc-camel-tab-index="-1" sc-camel-auto-complete="off" aria-hidden="true">
+              <input value="{{ cbPhone }}" sc-camel-on-change="{{ onCbPhone }}" sc-camel-on-key-down="{{ onCbKey }}" type="tel" name="tel" aria-label="Telefonszám visszahíváshoz" placeholder="+36 30 123 4567" sc-camel-auto-complete="tel" sc-camel-max-length="40" style="flex: 1 1 170px; min-width: 0; background: rgba(127,127,127,0.08); border: 1.5px solid var(--border); border-radius: 999px; padding: 13px 20px; color: var(--ink); font-size: 15px; font-family: 'IBM Plex Sans', sans-serif; outline: none;" style-focus="border-color:var(--accent)">
+              <button sc-camel-on-click="{{ submitCallback }}" disabled="{{ cbBusy }}" style="flex: 1 0 auto; background: var(--accent); color: #0B0B0C; border: none; font-weight: 700; font-size: 14.5px; font-family: 'IBM Plex Sans', sans-serif; padding: 13px 24px; border-radius: 999px; cursor: pointer;" style-hover="background:var(--accent-strong)">{{ cbLabel }}</button>
+            </div>
+            <div role="status" style="font-size: 12.5px; line-height: 1.5; margin-top: 8px; color: {{ cbNoteColor }};">{{ cbNote }}</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ cbSent }}" hint-placeholder-val="{{ false }}">
+          <div role="status" style="flex: 1 1 320px; font-size: 15px; font-weight: 600; color: var(--accent);">✓ Köszönjük! Hamarosan hívjuk a megadott számon.</div>
+        </sc-if>
+      </div>
+
       <div style="display: grid; grid-template-columns: {{ configCols }}; gap: 28px; align-items: start;">
         <sc-if value="{{ showStepRail }}" hint-placeholder-val="{{ true }}">
           <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 6px;">
@@ -721,7 +744,7 @@
               <div style="display: grid; grid-template-columns: {{ optionColumns }}; gap: 12px; margin-bottom: 22px;">
                 <sc-for list="{{ currentOptions }}" as="opt" hint-placeholder-count="2">
                   <button sc-camel-on-click="{{ opt.onSelect }}" style="display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 22px; min-height: 120px; text-align: left; padding: 18px; border-radius: 16px; border: 1.5px solid {{ opt.borderColor }}; background: {{ opt.bg }}; color: var(--ink); font-size: 14.5px; font-weight: 500; line-height: 1.35; font-family: 'IBM Plex Sans', sans-serif; cursor: pointer; transition: all 0.15s ease;" style-hover="border-color:var(--accent);transform:translateY(-2px)">
-                    <img sc-camel-src="{{ opt.icon }}" alt="" style="width: 38px; height: 38px; display: block;">
+                    <img sc-camel-src="{{ opt.icon }}" alt="" style="width: 48px; height: 48px; display: block;">
                     <span>{{ opt.label }}</span>
                   </button>
                 </sc-for>
@@ -759,7 +782,7 @@
                 <sc-for list="{{ extraCards }}" as="ex" hint-placeholder-count="4">
                   <button sc-camel-on-click="{{ ex.onToggle }}" style="position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; text-align: left; padding: 18px; border-radius: 16px; border: 1.5px solid {{ ex.borderColor }}; background: {{ ex.bg }}; color: var(--ink); font-size: 14.5px; font-weight: 500; font-family: 'IBM Plex Sans', sans-serif; cursor: pointer; transition: all 0.15s ease;" style-hover="border-color:var(--accent)">
                     <span style="position: absolute; top: 14px; right: 14px; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid {{ ex.checkBorder }}; background: {{ ex.checkBg }}; color: #0B0B0C; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{ ex.check }}</span>
-                    <img sc-camel-src="{{ ex.icon }}" alt="" style="width: 34px; height: 34px; display: block;">
+                    <img sc-camel-src="{{ ex.icon }}" alt="" style="width: 44px; height: 44px; display: block;">
                     <span>{{ ex.label }}</span>
                   </button>
                 </sc-for>
@@ -1002,6 +1025,14 @@
           </div>
         </div>
         <div>
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px;">Szolgáltatások</div>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <a href="folias-medence-epites-baja/" style="color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.4;" style-hover="color:var(--accent)">Fóliás medence építés</a>
+            <a href="medence-felujitas-szekszard/" style="color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.4;" style-hover="color:var(--accent)">Medencefelújítás</a>
+            <a href="medencegepeszet-vizkezeles/" style="color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.4;" style-hover="color:var(--accent)">Medencegépészet, vízkezelés</a>
+          </div>
+        </div>
+        <div>
           <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px;">Kapcsolat</div>
           <div style="display: flex; flex-direction: column; gap: 14px;">
             <div style="display: flex; align-items: center; gap: 12px;"><span style="width: 34px; height: 34px; border-radius: 50%; background: rgba(91,156,255,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="#5B9CFF" stroke-width="1.6"></path></svg></span><a href="tel:+36308442694" style="color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.4;" style-hover="color:var(--accent)">+36 30 844 2694</a></div>
@@ -1043,6 +1074,9 @@ class Component extends DCLogic {
     copied: false,
     sendError: false,
     hp: '',
+    cbPhone: '',
+    cbStage: 'idle',
+    cbErr: '',
     msgName: '',
     msgEmail: '',
     msgText: '',
@@ -1089,7 +1123,22 @@ class Component extends DCLogic {
     window.addEventListener('resize', this._onResize);
     this._onResize();
     // Az előre renderelt másolat ekkorra tűnik el: utána újra mérünk.
-    requestAnimationFrame(this._onResize);
+    requestAnimationFrame(() => {
+      this._onResize();
+    });
+    // Másik oldalról #horgonnyal érkezve a betűtípusok betöltése után, a végleges
+    // elrendezéshez igazítjuk a görgetést — hacsak a látogató közben nem mozdult el.
+    if (location.hash.length > 1) {
+      let moved = false;
+      const mark = () => { moved = true; };
+      ['wheel', 'touchstart', 'keydown'].forEach(t => window.addEventListener(t, mark, { passive: true, once: true }));
+      const align = () => requestAnimationFrame(() => {
+        const target = !moved && document.querySelector('#dc-root [id="' + CSS.escape(location.hash.slice(1)) + '"]');
+        if (target) target.scrollIntoView({ behavior: 'instant' });
+      });
+      align();
+      if (document.fonts) document.fonts.ready.then(align);
+    }
     // A borítóvideó csak a teljes betöltés után, takarékos módban és mozgáscsökkentésnél egyáltalán nem töltődik.
     const saveData = navigator.connection && navigator.connection.saveData;
     if (!saveData && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -1141,10 +1190,10 @@ class Component extends DCLogic {
 
   steps = [
     { key: 'location', label: 'Helyszín', kind: 'choice', q: 'Hol épülne a medence?', options: [['Kertben (kültér)', 'garden'], ['Beltérben', 'indoor']] },
-    { key: 'type', label: 'Típus', kind: 'choice', q: 'Új építés vagy felújítás?', options: [['Új építés', 'plus'], ['Meglévő medence felújítása', 'wrench']] },
-    { key: 'build', label: 'Kivitel', kind: 'choice', q: 'Milyen kivitelű medencét szeretne?', options: [['Épített, fóliás medence', 'layers'], ['Előre gyártott medence', 'box'], ['Még nem tudom', 'help']] },
+    { key: 'type', label: 'Típus', kind: 'choice', q: 'Új építés vagy felújítás?', options: [['Új építés', 'plus'], ['Meglévő medence felújítása', 'renew']] },
+    { key: 'build', label: 'Kivitel', kind: 'choice', q: 'Milyen kivitelű medencét szeretne?', options: [['Épített, fóliás medence', 'liner'], ['Előre gyártott medence', 'shell'], ['Még nem tudom', 'help']] },
     { key: 'size', label: 'Méret', kind: 'size', q: 'Mekkora medencét képzel el?' },
-    { key: 'treatment', label: 'Vízkezelés', kind: 'choice', q: 'Milyen vízkezelést képzel el?', options: [['Kézi, klóros vegyszerezés', 'drop'], ['Automata klór- és pH-adagolás', 'sliders'], ['Sós víz (sóbontóval)', 'cube']] },
+    { key: 'treatment', label: 'Vízkezelés', kind: 'choice', q: 'Milyen vízkezelést képzel el?', options: [['Kézi, klóros vegyszerezés', 'hand'], ['Automata klór- és pH-adagolás', 'auto'], ['Sós víz (sóbontóval)', 'salt']] },
     { key: 'comfort', label: 'Gépészet', kind: 'multi', group: 'comfort', q: 'Milyen gépészeti kiegészítőkre lenne szüksége?', skip: 'Nincs szükségem kiegészítőkre' },
     { key: 'fun', label: 'Élményelemek', kind: 'multi', group: 'fun', q: 'Szeretne élményelemeket?', skip: 'Nincs szükségem élményelemekre' },
     { key: 'cover', label: 'Takarás', kind: 'multi', group: 'cover', q: 'Hogyan védené a medencét?', skip: 'Egyelőre nem kérek takarást' }
@@ -1153,22 +1202,19 @@ class Component extends DCLogic {
 
   // Tájékoztató tételsávok (M Ft). Helyőrző értékek — a végleges árakat a cég adja meg.
   extraOptions = [
-    { id: 'heat', group: 'comfort', label: 'Hőszivattyús fűtés', icon: 'thermo', lo: 0.5, hi: 1.3 },
-    { id: 'led', group: 'comfort', label: 'Medencevilágítás (LED)', icon: 'bulb', lo: 0.2, hi: 0.6 },
+    { id: 'heat', group: 'comfort', label: 'Hőszivattyús fűtés', icon: 'heat', lo: 0.5, hi: 1.3 },
+    { id: 'led', group: 'comfort', label: 'Medencevilágítás (LED)', icon: 'light', lo: 0.2, hi: 0.6 },
     { id: 'uvc', group: 'comfort', label: 'UV-C víztisztító', icon: 'uvc', lo: 0.15, hi: 0.25 },
     { id: 'robot', group: 'comfort', label: 'Porszívórobot', icon: 'robot', lo: 0.2, hi: 0.5 },
-    { id: 'counter', group: 'fun', label: 'Ellenáramoltató', icon: 'waves', lo: 0.45, hi: 0.65 },
-    { id: 'spout', group: 'fun', label: 'Vízköpő', icon: 'tap', lo: 0.4, hi: 0.6 },
-    { id: 'hydro', group: 'fun', label: 'Hidromasszázs sarok', icon: 'bubbles', lo: 0.4, hi: 0.55 },
+    { id: 'counter', group: 'fun', label: 'Ellenáramoltató', icon: 'current', lo: 0.45, hi: 0.65 },
+    { id: 'spout', group: 'fun', label: 'Vízköpő', icon: 'spout', lo: 0.4, hi: 0.6 },
+    { id: 'hydro', group: 'fun', label: 'Hidromasszázs sarok', icon: 'massage', lo: 0.4, hi: 0.55 },
     { id: 'bubble', group: 'fun', label: 'Pezsgőlap', icon: 'fizz', lo: 0.35, hi: 0.45 },
-    { id: 'solar', group: 'cover', label: 'Solar fólia', icon: 'sun', lo: 0.06, hi: 0.18 },
-    { id: 'winter', group: 'cover', label: 'Téli takaró', icon: 'snow', lo: 0.1, hi: 0.25 },
-    { id: 'safety', group: 'cover', label: 'Biztonsági takaró', icon: 'shield', lo: 0.6, hi: 0.9 },
+    { id: 'solar', group: 'cover', label: 'Solar fólia', icon: 'solar', lo: 0.06, hi: 0.18 },
+    { id: 'winter', group: 'cover', label: 'Téli takaró', icon: 'winter', lo: 0.1, hi: 0.25 },
+    { id: 'safety', group: 'cover', label: 'Biztonsági takaró', icon: 'safety', lo: 0.6, hi: 0.9 },
     { id: 'poly', group: 'cover', label: 'Polikarbonát fedés', icon: 'dome', lo: 1.7, hi: 2.6 }
   ];
-  // Formspree űrlap-azonosító (https://formspree.io/f/<azonosító>). Amíg üres, az ajánlatkérés
-  // az e-mail-vázlatos tartalékot használja.
-  formspreeId = 'maeoalvo';
   treatmentAdd = { 'Automata klór- és pH-adagolás': [0.4, 0.5], 'Sós víz (sóbontóval)': [0.65, 0.85] };
 
   // Nem teljes lista: a kiszállási körzetben (kb. 100 km Baja körül) lévő települések.
@@ -1178,37 +1224,7 @@ class Component extends DCLogic {
   parseNum(s) { const n = parseFloat(String(s).replace(',', '.')); return isFinite(n) ? n : NaN; }
   fmt(n) { return String(Math.round(n * 10) / 10).replace('.', ','); }
 
-  iconUri(name, color) {
-    const paths = {
-      garden: '<circle cx="12" cy="9" r="3.5"/><path d="M12 2v2M12 14v2M5 9H3M21 9h-2M7 4l1.4 1.4M16.6 4l-1.4 1.4"/><path d="M3 20c3-2 6-2 9 0s6 2 9 0"/>',
-      indoor: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
-      plus: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
-      wrench: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.7 2.7-2.3-.7-.7-2.3z"/>',
-      drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
-      cube: '<path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/>',
-      sliders: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
-      thermo: '<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/>',
-      bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
-      waves: '<path d="M3 9c3-3 6 3 9 0s6 3 9 0"/><path d="M3 15c3-3 6 3 9 0s6 3 9 0"/>',
-      bubbles: '<circle cx="8" cy="15" r="2.5"/><circle cx="16" cy="17" r="1.8"/><circle cx="13" cy="8" r="3"/><circle cx="19" cy="12" r="1.2"/>',
-      layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
-      box: '<rect x="3" y="8" width="18" height="11" rx="3"/><path d="M7 13c2-2 4 2 6 0s3-1 4 0"/>',
-      help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>',
-      uvc: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
-      robot: '<rect x="4" y="9" width="16" height="9" rx="3"/><circle cx="9" cy="13.5" r="1.2"/><circle cx="15" cy="13.5" r="1.2"/><path d="M12 9V5M10 5h4"/>',
-      tap: '<path d="M4 8h8a4 4 0 0 1 4 4v1"/><path d="M4 6v4"/><path d="M16 17v3M14 20h4"/>',
-      fizz: '<circle cx="6" cy="18" r="1.5"/><circle cx="11" cy="14" r="1.8"/><circle cx="16" cy="17" r="1.3"/><circle cx="13" cy="8" r="2"/><circle cx="18" cy="11" r="1"/>',
-      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',
-      snow: '<path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11"/>',
-      shield: '<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/>',
-      ruler: '<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',
-      plan: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/>',
-      check: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
-      dome: '<path d="M3 18h18"/><path d="M4 18a8 8 0 0 1 16 0"/>'
-    };
-    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="' + color + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + (paths[name] || '') + '</svg>';
-    return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
-  }
+  iconUri(name, color) { return window.AquaIcons.uri(name, color); }
 
   poolDiagram(w, l, accent, muted, ink, placeholder) {
     // izometrikus medence-váz, az arányokat a megadott méretek adják
@@ -1271,18 +1287,22 @@ class Component extends DCLogic {
 
   selectAnswer(key, value) {
     const answers = { ...this.state.answers, [key]: value };
+    this.trackStep(this.state.step + 1);
     this.setState({ answers, step: this.state.step + 1 });
     this.remeasureSoon();
   }
+  // Mérés: melyik lépésig jutnak el a látogatók (egy betöltésen belül lépésenként egyszer).
+  trackStep(step) { window.AquaSite.track(step >= this.steps.length ? 'kalkulator-eredmeny' : 'kalkulator-lepes-' + (step + 1)); }
   goBack() { if (this.state.step > 0) this.setState({ step: this.state.step - 1, contactStage: 'summary' }); this.remeasureSoon(); }
   goToStep(i) { if (i < this.state.step || (this.state.step >= this.steps.length && i < this.steps.length)) { this.setState({ step: i, contactStage: 'summary' }); this.remeasureSoon(); } }
-  nextStep() { this.setState({ step: this.state.step + 1 }); this.remeasureSoon(); }
+  nextStep() { this.trackStep(this.state.step + 1); this.setState({ step: this.state.step + 1 }); this.remeasureSoon(); }
   setSize(key, value) { this.setState({ [key]: value }); this.remeasureSoon(); }
   toggleExtra(id) {
     const cur = this.state.extras;
     this.setState({ extras: cur.includes(id) ? cur.filter(x => x !== id) : [...cur, id] });
   }
   noExtras() {
+    this.trackStep(this.state.step + 1);
     const g = this.steps[this.state.step].group;
     const ids = this.extraOptions.filter(e => e.group === g).map(e => e.id);
     this.setState({ extras: this.state.extras.filter(x => !ids.includes(x)), step: this.state.step + 1 });
@@ -1295,12 +1315,6 @@ class Component extends DCLogic {
   submitContactForm() {
     if (!this.state.contactName.trim() || (!this.state.contactPhone.trim() && !this.state.contactEmail.trim())) return;
     if (this.state.contactStage === 'sending') return;
-    if (!this.formspreeId) {
-      this.setState({ contactStage: 'submitted', copied: false, sendError: false });
-      this.remeasureSoon();
-      try { window.location.href = this.mailtoHref(); } catch (e) { /* a vázlat a következő képernyőn kézzel is megnyitható */ }
-      return;
-    }
     const s = this.state;
     const email = s.contactEmail.trim();
     const payload = {
@@ -1315,18 +1329,22 @@ class Component extends DCLogic {
     if (/^\S+@\S+\.\S+$/.test(email)) payload.email = email;
     this.setState({ contactStage: 'sending', sendError: false });
     this.remeasureSoon();
-    fetch('https://formspree.io/f/' + this.formspreeId, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
-    }).then(r => {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
+    window.AquaSite.send(payload).then(() => {
+      window.AquaSite.track('ajanlatkeres-elkuldve');
       this.setState({ contactStage: 'sent' });
       this.remeasureSoon();
     }).catch(() => {
       this.setState({ contactStage: 'submitted', sendError: true, copied: false });
       this.remeasureSoon();
     });
+  }
+  submitCallback() {
+    if (this.state.cbStage === 'sending') return;
+    if (!window.AquaSite.validPhone(this.state.cbPhone)) { this.setState({ cbErr: 'Kérjük, adjon meg egy érvényes telefonszámot.' }); return; }
+    this.setState({ cbStage: 'sending', cbErr: '' });
+    window.AquaSite.sendCallback(this.state.cbPhone, this.state.hp)
+      .then(() => this.setState({ cbStage: 'sent', cbPhone: '' }))
+      .catch(() => this.setState({ cbStage: 'idle', cbErr: 'Most nem sikerült elküldeni. Kérjük, hívjon minket: +36 30 844 2694.' }));
   }
   submitMessage() {
     const s = this.state;
@@ -1337,12 +1355,8 @@ class Component extends DCLogic {
       return;
     }
     this.setState({ msgStage: 'sending', msgErr: '' });
-    fetch('https://formspree.io/f/' + this.formspreeId, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ _subject: 'Üzenet az oldalról — ' + s.msgName.trim(), name: s.msgName.trim(), email, message: s.msgText.trim(), _gotcha: s.hp })
-    }).then(r => {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
+    window.AquaSite.send({ _subject: 'Üzenet az oldalról — ' + s.msgName.trim(), name: s.msgName.trim(), email, message: s.msgText.trim(), _gotcha: s.hp }).then(() => {
+      window.AquaSite.track('uzenet-elkuldve');
       this.setState({ msgStage: 'sent', msgName: '', msgEmail: '', msgText: '' });
     }).catch(() => {
       this.setState({ msgStage: 'idle', msgErr: 'Az üzenetet most nem sikerült elküldeni. Kérjük, írjon közvetlenül az illaitalia2021@gmail.com címre.' });
@@ -1428,6 +1442,10 @@ class Component extends DCLogic {
 
     return {
       themeVarsStyle,
+      iconWater: this.iconUri('water', accent),
+      iconCost: this.iconUri('cost', accent),
+      iconLife: this.iconUri('life', accent),
+      iconPhone: this.iconUri('phone', accent),
       theme,
       logoLockup: (window.__resources || {})[theme === 'dark' ? 'logoNeg' : 'logoPrim'] || (theme === 'dark' ? 'uploads/aquailla-lockup-nagy-negativ.svg' : 'uploads/aquailla-lockup-nagy-elsodleges.svg'),
       toggleTheme: () => this.toggleTheme(),
@@ -1454,7 +1472,7 @@ class Component extends DCLogic {
         { num: '04', title: 'Átadás és beüzemelés', body: 'A vízkezelést Önnel együtt állítjuk be élesben, hogy az első naptól kezdve értse, mit hogyan kezel.' }
       ].map((st, i) => {
         const on = i < this.state.tlActive;
-        return { ...st, icon: this.iconUri(['ruler', 'plan', 'wrench', 'check'][i], on ? '#ffffff' : '#8a8a86'), op: on ? 1 : 0.42, shift: on ? '0px' : '10px', bc: on ? '#5B9CFF' : 'var(--border)', bg: on ? '#2b7bff' : 'var(--bg)', fg: on ? '#fff' : 'var(--muted)', glow: on ? '0 0 0 6px rgba(91,156,255,0.16), 0 0 22px rgba(91,156,255,0.5)' : 'none' };
+        return { ...st, icon: this.iconUri(['survey', 'plan', 'build', 'handover'][i], on ? '#ffffff' : '#8a8a86'), op: on ? 1 : 0.42, shift: on ? '0px' : '10px', bc: on ? '#5B9CFF' : 'var(--border)', bg: on ? '#2b7bff' : 'var(--bg)', fg: on ? '#fff' : 'var(--muted)', glow: on ? '0 0 0 6px rgba(91,156,255,0.16), 0 0 22px rgba(91,156,255,0.5)' : 'none' };
       }),
       tlSpanPx: this.state.tlSpan + 'px',
 
@@ -1522,6 +1540,16 @@ class Component extends DCLogic {
       mailtoHref: contactStage === 'submitted' ? this.mailtoHref() : '#',
       summaryText: contactStage === 'submitted' ? this.summaryText() : '',
       hp: this.state.hp,
+      cbPhone: this.state.cbPhone,
+      onCbPhone: e => this.setState({ cbPhone: e.target.value, cbErr: '' }),
+      onCbKey: e => { if (e.key === 'Enter') this.submitCallback(); },
+      submitCallback: () => this.submitCallback(),
+      cbShowForm: this.state.cbStage !== 'sent',
+      cbSent: this.state.cbStage === 'sent',
+      cbBusy: this.state.cbStage === 'sending',
+      cbLabel: this.state.cbStage === 'sending' ? 'Küldés…' : 'Kérek visszahívást',
+      cbNote: this.state.cbErr || 'A számot csak a visszahíváshoz használjuk.',
+      cbNoteColor: this.state.cbErr ? '#E5726F' : 'var(--muted)',
       onHp: e => this.setState({ hp: e.target.value }),
       msgName: this.state.msgName,
       msgEmail: this.state.msgEmail,

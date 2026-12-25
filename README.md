@@ -40,3 +40,11 @@ A `scripts/prerender.js` böngészőben megnyitja az `index.src.html`-t, kiolvas
 - A build Content-Security-Policy-t tesz az `index.html`-be: csak a saját fájlok futhatnak, adat csak a Formspree felé mehet. Külső szolgáltatás (pl. statisztika, térkép) bekötésekor a `scripts/prerender.js` `addCsp` függvényét is bővíteni kell.
 - A sablonban a képek és videók `sc-camel-src`-t használnak `src` helyett, hogy a böngésző ne töltse le őket feleslegesen a nyers sablonból.
 - A borítóvideó az oldal teljes betöltése után indul; legyen 2 MB alatt.
+
+## Szolgáltatásoldalak, ikonok, mérés
+
+- **Build:** `npm run build` — a főoldalt (`scripts/prerender.js`), a szolgáltatásoldalakat és a `sitemap.xml`-t (`scripts/pages.js`) is legenerálja. A `*/index.html` fájlokat ne kézzel szerkeszd.
+- **Szolgáltatásoldalak:** a szövegek a `scripts/pages.js` `PAGES` listájában vannak. Új oldal csak önálló tartalommal készüljön, ne településnév-cserével.
+- **Ikonok:** `assets/icons.js` (közös készlet a főoldalhoz és a szolgáltatásoldalakhoz).
+- **Mérés:** `assets/site.js` elején a `GOATCOUNTER` értéke. Amíg üres, a mérés ki van kapcsolva. Bekapcsolás: ingyenes regisztráció a goatcounter.com-on, a kapott kód beírása, majd `npm run build` (a CSP-t is ez engedélyezi).
+  Mért események: `hivas-gomb`, `email-link`, `kalkulator-gomb`, `kalkulator-lepes-2…8`, `kalkulator-eredmeny`, `visszahivas-elkuldve`, `ajanlatkeres-elkuldve`, `uzenet-elkuldve`.

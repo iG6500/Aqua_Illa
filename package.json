@@ -3,7 +3,7 @@
   "private": true,
   "description": "Aqua Illa weboldal",
   "scripts": {
-    "build": "node scripts/prerender.js",
+    "build": "node scripts/prerender.js && node scripts/pages.js",
     "serve": "python3 -m http.server 8000"
   },
   "devDependencies": {

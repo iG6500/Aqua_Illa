@@ -15,6 +15,7 @@ const fs = require('fs');
 const http = require('http');
 const path = require('path');
 const { chromium } = require('playwright-core');
+const { connectSrc } = require('./csp');
 
 const ROOT = path.join(__dirname, '..');
 const SRC = path.join(ROOT, 'index.src.html');
@@ -56,7 +57,7 @@ function addCsp(html) {
     "img-src 'self' data:",
     "media-src 'self'",
     "font-src 'self'",
-    "connect-src 'self' https://formspree.io",
+    connectSrc,
     "base-uri 'none'",
     "form-action 'none'"
   ].join('; ');
