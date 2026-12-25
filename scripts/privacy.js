@@ -6,9 +6,9 @@
 const { goatcounter } = require('./csp');
 
 const COMPANY = {
-  seat: '',       // székhely, pl. '6500 Baja, …'
+  seat: '6500 Baja, Érsekcsanádi utca 5.',       // székhely, pl. '6500 Baja, …'
   regNo: '',      // cégjegyzékszám
-  taxNo: ''       // adószám
+  taxNo: '29137983-2-03'       // adószám
 };
 const EFFECTIVE = '2026. december 25.';
 const RETENTION = '1 év'; // ajánlatkérés, visszahívás, üzenet megőrzése, ha nem lesz belőle szerződés
